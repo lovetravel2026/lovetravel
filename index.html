@@ -301,6 +301,7 @@
     .avif-thumb img { width: 100%; height: 52px; object-fit: cover; border-radius: 5px; }
     .admin-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .token-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
 
     @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, 1fr); } .modal-grid, .admin-grid { grid-template-columns: 1fr; } }
     @media (max-width: 680px) { .search-bar { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .months-grid, .form-row { grid-template-columns: 1fr; } }
@@ -500,6 +501,8 @@
           </div>
           <div id="admTasaStatus" style="font-size:11px;color:var(--muted);">Se aplica automáticamente cuando el cliente paga en bolívares.</div>
         </div>
+
+        <div id="admTokenBanner" class="token-banner" style="display:none;margin-top:10px;"></div>
 
         <div class="admin-tabs">
           <button type="button" class="tab-btn active" data-tab="tabProveedores" onclick="ltCambiarTabAdmin(this)">Proveedores</button>
@@ -1273,7 +1276,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       status.textContent = `${ltBorradorFotos.length} foto(s) convertidas y listas.`;
     }
 
-    function ltGuardarPropiedadAdmin() {
+    async function ltGuardarPropiedadAdmin() {
       const editId = document.getElementById("admEditId").value.trim();
       const paquetes = document.getElementById("admPaquetes").value.split("\n").map(l => {
         const [label, precioUsd, noches] = l.split("|");
@@ -1327,6 +1330,23 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         habitaciones
       };
 
+      try {
+        const res = await fetch(LT_API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.calendar_id) prop.calendar_id = data.calendar_id;
+          if (data.proveedor_token) prop.proveedor_token = data.proveedor_token;
+          const banner = document.getElementById("admTokenBanner");
+          if (banner && prop.proveedor_token) {
+            banner.style.display = "block";
+            banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Calendario sincronizado.`;
+          }
+        }
+      } catch (_) {}
+
       const idx = ltPropiedades.findIndex(x => x.id === prop.id);
       if (idx >= 0) ltPropiedades[idx] = prop;
       else ltPropiedades.unshift(prop);
@@ -1335,7 +1355,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       ltAplicarFiltros();
       ltRenderAdminLista();
       ltNuevoFormularioAdmin();
-      alert("Proveedor guardado.");
+      alert(prop.proveedor_token ? `Proveedor guardado. Token APK: ${prop.proveedor_token}` : "Proveedor guardado.");
     }
 
     function ltEditarPropiedadAdmin(id) {
@@ -1395,7 +1415,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         <div class="admin-item">
           <div>
             <strong style="font-size:13px;">${p.nombre}</strong>
-            <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}</div>
+            <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}${p.proveedor_token ? ` · Token: <code>${p.proveedor_token}</code>` : ""}</div>
           </div>
           <div class="admin-item-actions">
             <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, -1)" title="Subir">↑</button>
