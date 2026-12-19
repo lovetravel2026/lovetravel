@@ -864,10 +864,37 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       });
     });
 
+    function ltDiasRangoSeleccionado() {
+      if (!ltFechaInicio || !ltFechaFin) return 0;
+      const diff = Math.round((ltFechaFin.getTime() - ltFechaInicio.getTime()) / 86400000);
+      return Math.max(1, diff + 1);
+    }
+
+    function ltSincronizarPlanPorDias() {
+      const sel = document.getElementById("cotPaquete");
+      if (!sel || !ltPropActual) return;
+      const dias = ltDiasRangoSeleccionado();
+      const paquetes = ltPropActual.paquetes || [];
+      if (dias === 3) {
+        const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
+        if (idx >= 0) sel.value = String(idx);
+      } else if (dias === 2) {
+        const idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días"));
+        if (idx >= 0) sel.value = String(idx);
+      } else if (dias > 3) {
+        sel.value = "ASESOR";
+      }
+    }
+
     function ltCalcularCotizacion(p) {
+      const dias = ltDiasRangoSeleccionado();
+      const selVal = document.getElementById("cotPaquete").value;
+      const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
+
       const paquetes = (p.paquetes && p.paquetes.length) ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
-      const paqIdx = parseInt(document.getElementById("cotPaquete").value, 10) || 0;
-      const paq = paquetes[paqIdx] || paquetes[0];
+      const paqIdx = parseInt(selVal, 10);
+      const paq = (!isNaN(paqIdx) && paquetes[paqIdx]) ? paquetes[paqIdx] : paquetes[0];
+
       const huespedes = Math.max(1, parseInt(document.getElementById("cotHuespedes").value, 10) || 1);
       const contrato = p.contrato || { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50 };
       const capBase = Number(contrato.capacidadBase) || 10;
@@ -875,17 +902,50 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0);
       const baseUsd = Number(paq.precioUsd) || 0;
       const totalUsd = baseUsd + recargoUsd;
-      const reservaUsd = contrato.reservaTipo === "fijo" ? Math.min(totalUsd, Number(contrato.reservaValor) || 50) : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
+      const reservaUsd = contrato.reservaTipo === "fijo"
+        ? Math.min(totalUsd, Number(contrato.reservaValor) || 50)
+        : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
       const saldoUsd = Math.max(0, totalUsd - reservaUsd);
       const tasaKey = document.getElementById("cotTasa").value || "EURO";
       const tasaVal = LT_TASAS[tasaKey] || 1;
-      return { paq, huespedes, capBase, extra, baseUsd, recargoUsd, totalUsd, reservaUsd, saldoUsd, tasaKey, tasaVal, refTotal: totalUsd * tasaVal, refReserva: reservaUsd * tasaVal };
+
+      return {
+        dias,
+        aCotizarAsesor,
+        paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
+        huespedes,
+        capBase,
+        extra,
+        baseUsd: aCotizarAsesor ? 0 : baseUsd,
+        recargoUsd: aCotizarAsesor ? 0 : recargoUsd,
+        totalUsd: aCotizarAsesor ? 0 : totalUsd,
+        reservaUsd: aCotizarAsesor ? 0 : reservaUsd,
+        saldoUsd: aCotizarAsesor ? 0 : saldoUsd,
+        tasaKey,
+        tasaVal,
+        refTotal: aCotizarAsesor ? 0 : totalUsd * tasaVal,
+        refReserva: aCotizarAsesor ? 0 : reservaUsd * tasaVal
+      };
     }
 
     function ltRenderCotizacion() {
       if (!ltPropActual) return;
       const c = ltCalcularCotizacion(ltPropActual);
-      document.getElementById("cotResultado").innerHTML = `
+      const resEl = document.getElementById("cotResultado");
+      const btn = document.querySelector('#modalBackdrop .btn-primary');
+
+      if (c.aCotizarAsesor) {
+        resEl.innerHTML = `
+          <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
+          <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
+          <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
+        `;
+        if (btn) btn.textContent = "Enviar a Asesor";
+        return;
+      }
+
+      if (btn) btn.textContent = "Enviar Solicitud de Cotización";
+      resEl.innerHTML = `
         <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
         <div class="quote-row"><span>Extras (${c.extra} pers. sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
         <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
@@ -901,7 +961,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null;
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       ltFechaInicio = new Date(hoy.getTime() + 86400000);
-      ltFechaFin = new Date(hoy.getTime() + 4 * 86400000);
+      ltFechaFin = new Date(hoy.getTime() + 3 * 86400000);
 
       document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
       document.getElementById("modalTitle").textContent = ltPropActual.nombre;
@@ -913,7 +973,10 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
 
       const paqSel = document.getElementById("cotPaquete");
       const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
-      paqSel.innerHTML = paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("");
+      paqSel.innerHTML =
+        paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
+        `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
+
       document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
       ltActualizarUiTasaEuro();
 
@@ -935,6 +998,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         </div>
       `).join("");
 
+      ltSincronizarPlanPorDias();
       ltRenderCalendario40Dias();
       ltRenderCotizacion();
       document.getElementById("modalBackdrop").classList.add("open");
@@ -980,9 +1044,17 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       if (estado === "sold") return;
       const [y, m, d] = iso.split("-").map(Number);
       const dt = new Date(y, m - 1, d);
-      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt <= ltFechaInicio) { ltFechaInicio = dt; ltFechaFin = null; }
-      else { ltFechaFin = dt; }
-      if (ltFechaInicio && ltFechaFin) ltRenderCalendario40Dias();
+      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt <= ltFechaInicio) {
+        ltFechaInicio = dt;
+        ltFechaFin = null;
+      } else {
+        ltFechaFin = dt;
+      }
+      if (ltFechaInicio && ltFechaFin) {
+        ltSincronizarPlanPorDias();
+        ltRenderCalendario40Dias();
+        ltRenderCotizacion();
+      }
     }
 
     async function ltEnviarSolicitudCotizacion() {
@@ -1007,6 +1079,8 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         checkout: ltFechaFin.toISOString().slice(0, 10),
         checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
         checkoutLabel: ltFechaFin.toLocaleDateString("es-VE"),
+        dias: c.dias,
+        aCotizarAsesor: c.aCotizarAsesor,
         paquete: c.paq.label,
         huespedes: c.huespedes,
         tasaKey: c.tasaKey,
@@ -1016,7 +1090,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         saldoUsd: c.saldoUsd,
         refTotal: c.refTotal,
         facturaRef: "",
-        estado: "Nueva"
+        estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "Nueva"
       };
       ltCotizaciones.unshift(nueva);
       ltGuardarCotizaciones();
@@ -1028,7 +1102,11 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         });
       } catch (_) {}
 
-      alert(`¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.\nEn breves momentos te contactaremos por WhatsApp.`);
+      alert(
+        c.aCotizarAsesor
+          ? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} días). Nuestro asesor te enviará el monto por WhatsApp.`
+          : `¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.\nEn breves momentos te contactaremos por WhatsApp.`
+      );
       document.getElementById("cotNombre").value = "";
       document.getElementById("cotWhatsApp").value = "";
       ltCerrarModal();
@@ -1040,7 +1118,10 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel;
       const fIni = c.checkinLabel || c.checkin;
       const fFin = c.checkoutLabel || c.checkout;
-      const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, total $${c.totalUsd.toFixed(2)}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
+      const parteMonto = c.aCotizarAsesor
+        ? "plan extendido por cotizar"
+        : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
+      const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
       return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
     }
 
@@ -1050,19 +1131,24 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aún no hay cotizaciones registradas.</div>`;
         return;
       }
-      box.innerHTML = ltCotizaciones.map(c => `
-        <div class="admin-item">
-          <div>
-            <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
-            <div style="font-size:12px;color:#334155;">${c.propiedadNombre} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
-            <div style="font-size:11px;color:var(--muted);">Total $${c.totalUsd.toFixed(2)} · Reserva $${c.reservaUsd.toFixed(2)} · ${c.tasaKey === "USD" ? "Divisas/USDT" : "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 })}</div>
+      box.innerHTML = ltCotizaciones.map(c => {
+        const montoTxt = c.aCotizarAsesor
+          ? `Por cotizar por asesor (${c.dias || "4+"} días)`
+          : `Total $${Number(c.totalUsd || 0).toFixed(2)} · Reserva $${Number(c.reservaUsd || 0).toFixed(2)} · ${c.tasaKey === "USD" ? "Divisas/USDT" : "Bs. " + Number(c.refTotal || 0).toLocaleString("es-VE", { minimumFractionDigits: 2 })}`;
+        return `
+          <div class="admin-item">
+            <div>
+              <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
+              <div style="font-size:12px;color:#334155;">${c.propiedadNombre} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
+              <div style="font-size:11px;color:var(--muted);">${montoTxt}</div>
+            </div>
+            <div class="admin-item-actions">
+              <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
+              <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
+            </div>
           </div>
-          <div class="admin-item-actions">
-            <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
-            <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function ltEliminarCotizacion(id) {
@@ -1082,7 +1168,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       box.innerHTML = ltCotizaciones.map(c => `
         <div class="admin-item">
           <div style="flex:1;min-width:220px;">
-            <strong>${c.nombre}</strong> — ${c.propiedadNombre} ($${c.totalUsd.toFixed(2)})
+            <strong>${c.nombre}</strong> — ${c.propiedadNombre} (${c.aCotizarAsesor ? "Por asesor" : "$" + Number(c.totalUsd || 0).toFixed(2)})
             <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
               <input id="fac_${c.id}" value="${c.facturaRef || ""}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
               <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button>
