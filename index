@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lovetravel.lat — Las Mejores Posadas en Venezuela</title>
+  <style>
+    :root {
+      --primary: #e87755;
+      --primary-hover: #d46543;
+      --teal: #3f9ca8;
+      --navy: #1f2937;
+      --text: #1f2937;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --avail-bg: #d1f4e0;
+      --avail-dot: #10b981;
+      --avail-text: #065f46;
+      --low-bg: #fef3c7;
+      --low-dot: #f59e0b;
+      --low-text: #92400e;
+      --sold-bg: #fee2e2;
+      --sold-text: #dc2626;
+      --sel-bg: #3b9aa6;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #3f9ca8 55%, #e87755 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(63, 156, 168, 0.25);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+    }
+    .nav-links a.active, .nav-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-meta {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 10px;
+      padding: 9px 14px;
+      transition: 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+
+    .stats-strip {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 500;
+    }
+    .stats-strip .badge-green {
+      background: var(--avail-bg);
+      color: var(--avail-text);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 20px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.58) 100%),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      line-height: 1.15;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+    }
+    .search-bar {
+      margin-top: 26px;
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 8px;
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.9fr auto;
+      gap: 8px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+    }
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-right: 1px solid var(--border);
+      text-align: left;
+    }
+    .search-field:last-of-type { border-right: none; }
+    .search-field input, .search-field select {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+      font-family: inherit;
+    }
+    .search-field label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--avail-dot);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #334155;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f8fafc; }
+    .chip.active {
+      background: #2c3e50;
+      color: #fff;
+      border-color: #2c3e50;
+    }
+    .chip-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+    .card-img-wrap {
+      position: relative;
+      height: 175px;
+      background: #e2e8f0;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-low { background: #fef3c7; color: #92400e; }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .card-rating { font-weight: 700; color: var(--navy); }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-block strong { font-size: 18px; color: var(--navy); }
+    .price-block span { font-size: 12px; color: var(--muted); }
+    .price-abono {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .card-actions { display: flex; gap: 6px; }
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer-bar {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-bar strong { color: var(--navy); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--navy);
+    }
+    .modal-close:hover { background: #f1f5f9; }
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-right: 40px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .modal-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .modal-head-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .verified-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .cal-panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    .cal-panel h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .cal-panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+    .months-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .month-box h4 {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .dow-row, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+    .dow-row span {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 4px;
+    }
+    .day-cell {
+      height: 30px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .day-cell.empty { cursor: default; }
+    .day-cell.avail { background: var(--avail-bg); color: var(--avail-text); }
+    .day-cell.avail::after {
+      content: "";
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--avail-dot); margin-top: 1px;
+    }
+    .day-cell.low { background: var(--low-bg); color: var(--low-text); }
+    .day-cell.low::after {
+      content: "";
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--low-dot); margin-top: 1px;
+    }
+    .day-cell.sold {
+      background: var(--sold-bg);
+      color: var(--sold-text);
+      text-decoration: line-through;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+    .day-cell.selected {
+      background: var(--sel-bg) !important;
+      color: #fff !important;
+    }
+    .day-cell.selected::after { background: #fff !important; }
+    .date-summary-bar {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .rooms-panel h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .room-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      transition: 0.15s;
+    }
+    .room-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(232, 119, 85, 0.18);
+      background: #fffaf8;
+    }
+    .room-card img {
+      width: 110px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .room-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .room-avail { font-size: 11px; font-weight: 700; margin: 2px 0; }
+    .room-amenities { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .room-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-price { font-size: 12px; color: var(--navy); }
+    .room-price strong { font-size: 14px; }
+    .room-abono {
+      display: inline-block;
+      margin-top: 2px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .info-box {
+      background: #fff8f1;
+      border: 1px solid #fde2c4;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: #7c4a1d;
+      margin-top: 6px;
+      display: grid;
+      gap: 4px;
+    }
+    .modal-cta-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1040px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .search-bar { grid-template-columns: 1fr; }
+      .search-field { border-right: none; border-bottom: 1px solid var(--border); }
+      .grid { grid-template-columns: 1fr; }
+      .months-grid { grid-template-columns: 1fr; }
+      .room-card { grid-template-columns: 1fr; }
+      .room-card img { width: 100%; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">LT</div>
+        <div class="brand-text">
+          <strong>lovetravel.lat</strong>
+          <span>Tu portal de posadas en Venezuela</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalogo" class="active">Inicio</a>
+        <a href="#catalogo">Posadas en La Guaira</a>
+        <a href="#catalogo">Destinos</a>
+        <a href="#catalogo">Reservas</a>
+        <a href="#catalogo">Publica tu Posada</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="pill-meta">ES · USD</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="alert('Acceso de Administrador / Asociado listo para conectar al APK / Apps Script.')">Ingresar</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats-strip">
+    <span>Visitas hoy: <strong id="visitasHoy">1.420</strong></span>
+    <span>Reservas hoy: <strong>148</strong></span>
+    <span class="badge-green" id="totalPosadasBadge">4 Posadas Disponibles (La Guaira)</span>
+  </div>
+
+  <section class="hero">
+    <h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
+    <p>Disponibilidad en tiempo real · Reserva directa · Abono del 50% · Confirmación inmediata</p>
+
+    <form class="search-bar" id="searchForm" onsubmit="event.preventDefault(); aplicarFiltros();">
+      <div class="search-field">
+        <div>
+          <label for="searchInput">Destino o Posada</label>
+          <input id="searchInput" type="text" placeholder="Ej: Chuspa, Caruao, Casa del Mar..." />
+        </div>
+      </div>
+      <div class="search-field">
+        <div>
+          <label for="checkSemana">Disponibilidad</label>
+          <select id="checkSemana">
+            <option value="todas">Cualquier fecha</option>
+            <option value="semana">Disponibles esta semana</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-field">
+        <div>
+          <label for="guestsInput">Huéspedes</label>
+          <select id="guestsInput">
+            <option value="1">1+ huéspedes</option>
+            <option value="2" selected>2+ huéspedes</option>
+            <option value="4">4+ huéspedes</option>
+            <option value="6">6+ huéspedes</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Buscar Posadas</button>
+    </form>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="dot-live"></span>
+        <span>Disponibilidad en tiempo real en La Guaira</span>
+      </div>
+      <span style="font-size:12px;color:var(--muted);" id="resultCount">Mostrando 4 posadas</span>
+    </div>
+
+    <div class="filters-row" id="filtersRow">
+      <button type="button" class="chip active" data-filter="todas">Todas</button>
+      <button type="button" class="chip" data-filter="semana">Disponibles esta semana</button>
+      <button type="button" class="chip" data-filter="frente_mar">Frente al Mar</button>
+      <button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min de Playa</button>
+      <button type="button" class="chip" data-filter="piscina">Con Piscina</button>
+      <button type="button" class="chip" data-filter="cocina">Permite Cocinar</button>
+      <button type="button" class="chip" data-filter="mascotas">Mascotas Permitidas</button>
+      <button type="button" class="chip" data-filter="wifi">WiFi Gratis</button>
+      <button type="button" class="chip" data-filter="estacionamiento">Estacionamiento</button>
+      <span class="chip-divider"></span>
+      <button type="button" class="chip" data-zone="Chuspa">Chuspa</button>
+      <button type="button" class="chip" data-zone="Caruao">Caruao</button>
+      <button type="button" class="chip" data-zone="Los Caracas">Los Caracas</button>
+      <button type="button" class="chip" data-zone="Galipán">Galipán</button>
+    </div>
+
+    <div class="grid" id="posadasGrid"></div>
+  </main>
+
+  <footer class="footer-bar">
+    <strong>lovetravel.lat</strong> · Borrador inicial con 4 posadas simuladas de La Guaira, Venezuela · Sincronización en tiempo real lista para Google Sheets, Drive y Calendar · Abono del 50% vía Pago Móvil (Mercantil) o Binance Pay (USDT).
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) cerrarModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+      <div class="breadcrumb" id="modalBreadcrumb">Inicio &gt; La Guaira</div>
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Posada</h2>
+          <div class="modal-head-sub" id="modalSubtitle"></div>
+        </div>
+        <span class="verified-pill"><span class="dot-live"></span> Disponibilidad en tiempo real verificada hoy</span>
+      </div>
+
+      <div class="modal-grid">
+        <div class="cal-panel">
+          <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
+          <p class="cal-panel-sub" id="calSubtitle">Selecciona tu fecha de entrada y salida en el calendario.</p>
+          <div class="months-grid" id="monthsContainer"></div>
+          <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas para calcular noches</div>
+          <div class="cal-legend">
+            <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);border:1px solid #86efac;"></i> Disponible</span>
+            <span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);border:1px solid #fca5a5;"></i> Agotado / Reservado</span>
+            <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);border:1px solid #fcd34d;"></i> Últimas habitaciones</span>
+          </div>
+        </div>
+
+        <div class="rooms-panel">
+          <h3 id="roomsHeading">Habitaciones Disponibles</h3>
+          <div id="roomsList"></div>
+
+          <div class="info-box">
+            <div><strong>Abono del 50%:</strong> Pago Móvil (Mercantil) o Binance Pay (USDT).</div>
+            <div><strong>Factura digital:</strong> generación automática al confirmar la reserva.</div>
+            <div><strong>Sincronización:</strong> Google Calendar y notificación inmediata al administrador y asociado.</div>
+          </div>
+
+          <div class="modal-cta-row">
+            <button type="button" class="btn btn-outline" onclick="cerrarModal()">Seguir viendo</button>
+            <button type="button" class="btn btn-primary" onclick="continuarReserva()">Continuar con la Reserva</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const POSADAS_DEMO = [
+      {
+        id: "POS-01",
+        nombre: "Posada Casa del Mar - Chuspa",
+        zona: "Chuspa",
+        ubicacion: "Frente al Mar, Chuspa, La Guaira",
+        distancia: "A 3 min de la playa",
+        rating: 4.9,
+        resenas: 124,
+        precioNoche: 85,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        notaPie: "Últimas 2 habitaciones",
+        capacidadMax: 6,
+        imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
+        beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "estacionamiento"],
+        tagsCortos: "Piscina · Cocina · Mascotas",
+        diasAgotados: [4, 5, 6, 7, 18, 19, 20, 21, 32, 33],
+        diasUltimas: [8, 22, 23, 24],
+        habitaciones: [
+          {
+            id: "HAB-1A",
+            nombre: "Habitación Matrimonial Vista al Mar (Tipo 1)",
+            estado: "2 disponibles para estas fechas",
+            estadoColor: "#166534",
+            detalle: "1 Cama Queen · Aire Acondicionado · Balcón · Baño privado",
+            precio: 85,
+            imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80"
+          },
+          {
+            id: "HAB-1B",
+            nombre: "Habitación Familiar Frente a Piscina (Tipo 2)",
+            estado: "Solo 1 disponible — Alta demanda",
+            estadoColor: "#b45309",
+            detalle: "1 Cama King + 1 Litera · Terraza · Nevera ejecutiva",
+            precio: 120,
+            imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80"
+          },
+          {
+            id: "HAB-1C",
+            nombre: "Cabaña Ejecutiva Jardín (Tipo 3)",
+            estado: "3 disponibles",
+            estadoColor: "#166534",
+            detalle: "1 Cama King · Cocina equipada · Hamaca en porche · Mascotas bienvenidas",
+            precio: 105,
+            imagen: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=500&q=80"
+          }
+        ]
+      },
+      {
+        id: "POS-02",
+        nombre: "Posada Vista al Caribe - Caruao",
+        zona: "Caruao",
+        ubicacion: "Colina del Mar, Caruao, La Guaira",
+        distancia: "A 2 min de la playa",
+        rating: 4.8,
+        resenas: 89,
+        precioNoche: 95,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        notaPie: "",
+        capacidadMax: 4,
+        imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
+        beneficios: ["piscina", "cocina", "wifi", "cerca_playa", "frente_mar"],
+        tagsCortos: "Piscina · Cocina · WiFi",
+        diasAgotados: [2, 3, 12, 13, 25, 26],
+        diasUltimas: [9, 10, 14, 15],
+        habitaciones: [
+          {
+            id: "HAB-2A",
+            nombre: "Suite Panorámica Caribe",
+            estado: "3 disponibles",
+            estadoColor: "#166534",
+            detalle: "1 Cama King · Piscina infinity · WiFi satelital · Desayuno opcional",
+            precio: 95,
+            imagen: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=80"
+          },
+          {
+            id: "HAB-2B",
+            nombre: "Aparta-Posada con Cocina",
+            estado: "Solo 1 disponible",
+            estadoColor: "#b45309",
+            detalle: "2 Camas Matrimoniales · Cocina equipada · Terraza frente al mar",
+            precio: 135,
+            imagen: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=500&q=80"
+          }
+        ]
+      },
+      {
+        id: "POS-03",
+        nombre: "Posada Galipán Sunset - El Ávila / La Guaira",
+        zona: "Galipán",
+        ubicacion: "Sector San Antonio, Galipán, La Guaira",
+        distancia: "Vista panorámica · Clima de montaña",
+        rating: 4.9,
+        resenas: 156,
+        precioNoche: 110,
+        disponibleEstaSemana: false,
+        badge: { tipo: "low", texto: "Solo 1 disponible" },
+        notaPie: "",
+        capacidadMax: 5,
+        imagen: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80",
+        beneficios: ["mascotas", "estacionamiento", "wifi"],
+        tagsCortos: "Clima de montaña · Mascotas · Restaurante",
+        diasAgotados: [0, 1, 2, 3, 4, 10, 11, 16, 17, 28, 29],
+        diasUltimas: [5, 6, 12, 18],
+        habitaciones: [
+          {
+            id: "HAB-3A",
+            nombre: "Cabaña Mirador al Mar y Montaña",
+            estado: "Solo 1 disponible — Alta demanda",
+            estadoColor: "#b45309",
+            detalle: "1 Cama King · Chimenea · Estacionamiento privado · Pet friendly",
+            precio: 110,
+            imagen: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=500&q=80"
+          }
+        ]
+      },
+      {
+        id: "POS-04",
+        nombre: "Posada Marina Azul - Los Caracas",
+        zona: "Los Caracas",
+        ubicacion: "Orilla de Playa, Los Caracas, La Guaira",
+        distancia: "Frente al mar",
+        rating: 4.7,
+        resenas: 72,
+        precioNoche: 75,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        notaPie: "",
+        capacidadMax: 6,
+        imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
+        beneficios: ["frente_mar", "cerca_playa", "piscina", "cocina", "estacionamiento"],
+        tagsCortos: "Piscina · Cocina · Parrillera",
+        diasAgotados: [7, 8, 19, 20, 30],
+        diasUltimas: [1, 11, 21, 22],
+        habitaciones: [
+          {
+            id: "HAB-4A",
+            nombre: "Habitación Doble Frente al Mar",
+            estado: "4 disponibles",
+            estadoColor: "#166534",
+            detalle: "2 Camas Matrimoniales · Aire acondicionado · Acceso directo a playa",
+            precio: 75,
+            imagen: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=500&q=80"
+          },
+          {
+            id: "HAB-4B",
+            nombre: "Villa Familiar con Parrillera",
+            estado: "2 disponibles",
+            estadoColor: "#166534",
+            detalle: "Hasta 6 personas · Cocina completa · Piscina · Estacionamiento",
+            precio: 145,
+            imagen: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=80"
+          }
+        ]
+      }
+    ];
+
+    let filtroActivo = "todas";
+    let zonaActiva = "";
+    let posadaActual = null;
+    let habitacionSeleccionadaId = null;
+    let fechaInicioSel = null;
+    let fechaFinSel = null;
+
+    const gridEl = document.getElementById("posadasGrid");
+    const resultCountEl = document.getElementById("resultCount");
+
+    function renderPosadas(lista) {
+      resultCountEl.textContent = `Mostrando ${lista.length} posada${lista.length === 1 ? "" : "s"}`;
+      if (!lista.length) {
+        gridEl.innerHTML = `<div class="empty-state"><strong>No encontramos posadas con esos filtros.</strong><br>Prueba limpiando la búsqueda o seleccionando "Todas".</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = lista.map(p => {
+        const abono = (p.precioNoche * 0.5).toFixed(2).replace(".", ",");
+        const badgeCls = p.badge.tipo === "ok" ? "badge-ok" : "badge-low";
+        const dotColor = p.badge.tipo === "ok" ? "#10b981" : "#f59e0b";
+        return `
+          <article class="card">
+            <div class="card-img-wrap" onclick="abrirModal('${p.id}')">
+              <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+              <span class="card-badge ${badgeCls}">
+                <span style="width:7px;height:7px;border-radius:50%;background:${dotColor};display:inline-block;"></span>
+                ${p.badge.texto}
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="card-title" onclick="abrirModal('${p.id}')">${p.nombre}</div>
+              <div class="card-sub">${p.distancia} · ${p.tagsCortos}</div>
+              <div class="card-meta-row">
+                <span class="card-rating">★ ${p.rating} <span style="font-weight:400;color:var(--muted);">(${p.resenas})</span></span>
+                <span style="color:#e87755;font-weight:600;font-size:11px;">${p.notaPie}</span>
+              </div>
+              <div class="card-footer">
+                <div class="price-block">
+                  <strong>$${p.precioNoche}</strong> <span>/ noche</span>
+                  <span class="price-abono">Abono 50%: $${abono}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="abrirModal('${p.id}')">Ver Disponibilidad</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="abrirModal('${p.id}')">Reservar</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function aplicarFiltros() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const semanaSelect = document.getElementById("checkSemana").value;
+      const guests = parseInt(document.getElementById("guestsInput").value, 10) || 1;
+
+      const filtradas = POSADAS_DEMO.filter(p => {
+        if (q) {
+          const texto = `${p.nombre} ${p.zona} ${p.ubicacion} ${p.tagsCortos}`.toLowerCase();
+          if (!texto.includes(q)) return false;
+        }
+        if (guests > p.capacidadMax) return false;
+        if (semanaSelect === "semana" && !p.disponibleEstaSemana) return false;
+        if (zonaActiva && p.zona !== zonaActiva) return false;
+        if (filtroActivo === "semana" && !p.disponibleEstaSemana) return false;
+        if (filtroActivo !== "todas" && filtroActivo !== "semana" && !p.beneficios.includes(filtroActivo)) return false;
+        return true;
+      });
+
+      renderPosadas(filtradas);
+    }
+
+    document.querySelectorAll("#filtersRow .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        const z = btn.dataset.zone;
+
+        if (f) {
+          filtroActivo = f;
+          document.querySelectorAll("#filtersRow .chip[data-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        } else if (z) {
+          if (zonaActiva === z) {
+            zonaActiva = "";
+            btn.classList.remove("active");
+          } else {
+            zonaActiva = z;
+            document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+          }
+        }
+        aplicarFiltros();
+      });
+    });
+
+    function abrirModal(id) {
+      posadaActual = POSADAS_DEMO.find(p => p.id === id);
+      if (!posadaActual) return;
+
+      habitacionSeleccionadaId = posadaActual.habitaciones[0].id;
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+      fechaInicioSel = sumarDias(hoy, 1);
+      fechaFinSel = sumarDias(hoy, 4);
+
+      document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${posadaActual.zona} > ${posadaActual.nombre}`;
+      document.getElementById("modalTitle").textContent = posadaActual.nombre;
+      document.getElementById("modalSubtitle").textContent = `★ ${posadaActual.rating} (${posadaActual.resenas} reseñas) · ${posadaActual.ubicacion} · ${posadaActual.distancia}`;
+
+      renderCalendario40Dias();
+      renderHabitacionesModal();
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function sumarDias(base, dias) {
+      const d = new Date(base.getTime());
+      d.setDate(d.getDate() + dias);
+      return d;
+    }
+
+    function keyFecha(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function nochesSeleccionadas() {
+      if (!fechaInicioSel || !fechaFinSel) return 1;
+      const diff = Math.round((fechaFinSel - fechaInicioSel) / 86400000);
+      return diff > 0 ? diff : 1;
+    }
+
+    function renderCalendario40Dias() {
+      const cont = document.getElementById("monthsContainer");
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      const diasMap = new Map();
+      const mesesSet = new Map();
+      for (let i = 0; i < 40; i++) {
+        const d = sumarDias(hoy, i);
+        const k = keyFecha(d);
+        let estado = "avail";
+        if (posadaActual.diasAgotados.includes(i)) estado = "sold";
+        else if (posadaActual.diasUltimas.includes(i)) estado = "low";
+        diasMap.set(k, { date: d, estado, idx: i });
+
+        const mKey = `${d.getFullYear()}-${d.getMonth()}`;
+        if (!mesesSet.has(mKey)) mesesSet.set(mKey, { year: d.getFullYear(), month: d.getMonth() });
+      }
+
+      const meses = Array.from(mesesSet.values()).slice(0, 2);
+      const nombresMes = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+      const dows = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+
+      cont.innerHTML = meses.map(m => {
+        const primerDia = new Date(m.year, m.month, 1).getDay();
+        const totalDiasMes = new Date(m.year, m.month + 1, 0).getDate();
+        let cells = "";
+        for (let b = 0; b < primerDia; b++) cells += `<div class="day-cell empty"></div>`;
+        for (let dia = 1; dia <= totalDiasMes; dia++) {
+          const dObj = new Date(m.year, m.month, dia);
+          const k = keyFecha(dObj);
+          const info = diasMap.get(k);
+          if (!info) {
+            cells += `<div class="day-cell empty" style="color:#cbd5e1;">${dia}</div>`;
+            continue;
+          }
+          const inRange = fechaInicioSel && fechaFinSel && dObj >= fechaInicioSel && dObj <= fechaFinSel;
+          const isSingle = fechaInicioSel && !fechaFinSel && keyFecha(dObj) === keyFecha(fechaInicioSel);
+          const cls = `day-cell ${info.estado} ${(inRange || isSingle) ? "selected" : ""}`;
+          cells += `<div class="${cls}" onclick="seleccionarFecha('${k}', '${info.estado}')">${dia}</div>`;
+        }
+        return `
+          <div class="month-box">
+            <h4>${nombresMes[m.month]} ${m.year}</h4>
+            <div class="dow-row">${dows.map(x => `<span>${x}</span>`).join("")}</div>
+            <div class="days-grid">${cells}</div>
+          </div>
+        `;
+      }).join("");
+
+      const bar = document.getElementById("dateSummaryBar");
+      const opts = { day: "numeric", month: "short", year: "numeric" };
+      if (fechaInicioSel && fechaFinSel) {
+        const n = nochesSeleccionadas();
+        bar.textContent = `${fechaInicioSel.toLocaleDateString("es-VE", opts)} - ${fechaFinSel.toLocaleDateString("es-VE", opts)} (${n} noche${n === 1 ? "" : "s"})`;
+      } else if (fechaInicioSel) {
+        bar.textContent = `Entrada: ${fechaInicioSel.toLocaleDateString("es-VE", opts)} — elige fecha de salida`;
+      } else {
+        bar.textContent = "Selecciona fechas para calcular noches";
+      }
+    }
+
+    function seleccionarFecha(isoKey, estado) {
+      if (estado === "sold") return;
+      const [y, m, d] = isoKey.split("-").map(Number);
+      const clicked = new Date(y, m - 1, d);
+      if (!fechaInicioSel || (fechaInicioSel && fechaFinSel)) {
+        fechaInicioSel = clicked;
+        fechaFinSel = null;
+      } else if (clicked <= fechaInicioSel) {
+        fechaInicioSel = clicked;
+        fechaFinSel = null;
+      } else {
+        fechaFinSel = clicked;
+      }
+      renderCalendario40Dias();
+      renderHabitacionesModal();
+    }
+
+    function renderHabitacionesModal() {
+      const noches = nochesSeleccionadas();
+      document.getElementById("roomsHeading").textContent = `Habitaciones Disponibles (${noches} noche${noches === 1 ? "" : "s"}):`;
+      const list = document.getElementById("roomsList");
+      list.innerHTML = posadaActual.habitaciones.map(h => {
+        const total = h.precio * noches;
+        const abono = (total * 0.5).toFixed(2).replace(".", ",");
+        const sel = h.id === habitacionSeleccionadaId;
+        return `
+          <div class="room-card ${sel ? "selected" : ""}">
+            <img src="${h.imagen}" alt="${h.nombre}" />
+            <div>
+              <div class="room-title">${h.nombre}</div>
+              <div class="room-avail" style="color:${h.estadoColor};">${h.estado}</div>
+              <div class="room-amenities">${h.detalle}</div>
+              <div class="room-bottom">
+                <div class="room-price">
+                  <strong>$${h.precio}</strong> / noche · Total ${noches} noche${noches === 1 ? "" : "s"}: <strong>$${total}</strong>
+                  <br><span class="room-abono">Abono 50%: $${abono} para reservar</span>
+                </div>
+                <button type="button" class="btn ${sel ? "btn-primary" : "btn-outline"} btn-sm" onclick="elegirHabitacion('${h.id}')">
+                  ${sel ? "Seleccionada" : "Seleccionar Habitación"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function elegirHabitacion(habId) {
+      habitacionSeleccionadaId = habId;
+      renderHabitacionesModal();
+    }
+
+    function continuarReserva() {
+      if (!posadaActual) return;
+      const hab = posadaActual.habitaciones.find(h => h.id === habitacionSeleccionadaId) || posadaActual.habitaciones[0];
+      const noches = nochesSeleccionadas();
+      const total = hab.precio * noches;
+      const abono = (total * 0.5).toFixed(2);
+      alert(
+        `Resumen preliminar — lovetravel.lat\n\n` +
+        `Posada: ${posadaActual.nombre}\n` +
+        `Habitación: ${hab.nombre}\n` +
+        `Noches: ${noches}\n` +
+        `Total: $${total} USD\n` +
+        `Abono 50%: $${abono} USD (Pago Móvil Mercantil o Binance Pay USDT)`
+      );
+    }
+
+    renderPosadas(POSADAS_DEMO);
+  </script>
+</body>
+</html>
