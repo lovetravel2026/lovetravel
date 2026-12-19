@@ -902,18 +902,47 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       return Math.max(1, diff + 1);
     }
 
+    function ltBuscarIndicePaquetePorDias(paquetes, dias) {
+      if (!Array.isArray(paquetes) || !paquetes.length) return -1;
+      const nochesObjetivo = Math.max(0, dias - 1);
+      let idx = paquetes.findIndex(q => {
+        const lbl = String(q.label || "").toLowerCase();
+        return Number(q.noches) === nochesObjetivo || lbl.startsWith(`${dias} días`) || lbl.startsWith(`${dias} dia`);
+      });
+      if (idx >= 0) return idx;
+      if (dias === 2) {
+        idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label || "").toLowerCase().includes("1 noche"));
+        if (idx >= 0) return idx;
+      }
+      if (dias === 3) {
+        idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label || "").toLowerCase().includes("2 noche"));
+        if (idx >= 0) return idx;
+      }
+      return -1;
+    }
+
     function ltSincronizarPlanPorDias() {
       const sel = document.getElementById("cotPaquete");
+      const msgEl = document.getElementById("cotMsg");
       if (!sel || !ltPropActual) return;
       const dias = ltDiasRangoSeleccionado();
       const paquetes = ltPropActual.paquetes || [];
-      if (dias === 3) {
-        const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
-        if (idx >= 0) sel.value = String(idx);
-      } else if (dias === 2) {
-        const idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días"));
-        if (idx >= 0) sel.value = String(idx);
-      } else if (dias > 3) {
+      const minDias = Math.max(1, Number(ltPropActual.contrato?.minimoNoches) || 1);
+
+      if (msgEl) {
+        msgEl.textContent = (dias > 0 && dias < minDias)
+          ? `Nota: esta propiedad indica un mínimo de ${minDias} día(s).`
+          : "";
+      }
+
+      if (dias === 2 || dias === 3) {
+        const idx = ltBuscarIndicePaquetePorDias(paquetes, dias);
+        if (idx >= 0) {
+          sel.value = String(idx);
+          return;
+        }
+      }
+      if (dias === 1 || dias > 3) {
         sel.value = "ASESOR";
       }
     }
@@ -921,7 +950,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
     function ltCalcularCotizacion(p) {
       const dias = ltDiasRangoSeleccionado();
       const selVal = document.getElementById("cotPaquete").value;
-      const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
+      const aCotizarAsesor = (selVal === "ASESOR") || (dias === 1) || (dias > 3);
 
       const paquetes = (p.paquetes && p.paquetes.length) ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
       const paqIdx = parseInt(selVal, 10);
@@ -944,7 +973,9 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       return {
         dias,
         aCotizarAsesor,
-        paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
+        paq: aCotizarAsesor
+          ? { label: `${dias || 1} día(s) — A la espera de cotización por asesor`, precioUsd: 0, noches: Math.max(0, (dias || 1) - 1) }
+          : paq,
         huespedes,
         capBase,
         extra,
@@ -968,9 +999,9 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
 
       if (c.aCotizarAsesor) {
         resEl.innerHTML = `
-          <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
+          <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "1"} día(s)</strong></div>
           <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
-          <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
+          <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — a la espera del asesor</strong></div>
         `;
         if (btn) btn.textContent = "Enviar a Asesor";
         return;
@@ -1024,7 +1055,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
       paqSel.innerHTML =
         paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
-        `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
+        `<option value="ASESOR">1 día o más de 3 días (A cotizar por asesor)</option>`;
 
       document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
       ltActualizarUiTasaEuro();
@@ -1064,6 +1095,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       ltFechaInicio = new Date(hoy.getTime() + 86400000);
       ltFechaFin = null;
       ltFechaHover = null;
+      ltSincronizarPlanPorDias();
       ltRenderCalendario40Dias();
       ltRenderCotizacion();
     }
@@ -1132,7 +1164,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
 
       const bar = document.getElementById("dateSummaryBar");
       if (!ltFechaInicio) bar.textContent = "Selecciona fechas";
-      else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
+      else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día · asesor)`;
       else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
     }
 
@@ -1146,8 +1178,8 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       } else {
         ltFechaFin = dt;
         ltFechaHover = null;
-        ltSincronizarPlanPorDias();
       }
+      ltSincronizarPlanPorDias();
       ltRenderCalendario40Dias();
       ltRenderCotizacion();
     }
@@ -1204,7 +1236,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
 
       alert(
         c.aCotizarAsesor
-          ? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} días). Nuestro asesor te enviará el monto por WhatsApp.`
+          ? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} día(s)). Nuestro asesor te enviará el monto por WhatsApp.`
           : `¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.\nEn breves momentos te contactaremos por WhatsApp.`
       );
       document.getElementById("cotNombre").value = "";
@@ -1219,7 +1251,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       const fIni = c.checkinLabel || c.checkin;
       const fFin = c.checkoutLabel || c.checkout;
       const parteMonto = c.aCotizarAsesor
-        ? "plan extendido por cotizar"
+        ? "plan por cotizar con asesor"
         : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
       const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
       return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
@@ -1233,7 +1265,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       }
       box.innerHTML = ltCotizaciones.map(c => {
         const montoTxt = c.aCotizarAsesor
-          ? `Por cotizar por asesor (${c.dias || "4+"} días)`
+          ? `Por cotizar por asesor (${c.dias || "1"} día(s))`
           : `Total $${Number(c.totalUsd || 0).toFixed(2)} · Reserva $${Number(c.reservaUsd || 0).toFixed(2)} · ${c.tasaKey === "USD" ? "Divisas/USDT" : "Bs. " + Number(c.refTotal || 0).toLocaleString("es-VE", { minimumFractionDigits: 2 })}`;
         return `
           <div class="admin-item">
