@@ -74,23 +74,9 @@
       font-size: 16px;
       box-shadow: 0 4px 10px rgba(63, 156, 168, 0.25);
     }
-    .brand-text strong {
-      display: block;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-      color: var(--primary);
-    }
-    .brand-text span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    .brand-text strong { display: block; font-size: 18px; letter-spacing: -0.02em; color: var(--primary); }
+    .brand-text span { display: block; font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
     .nav-links a {
       text-decoration: none;
       color: var(--text);
@@ -100,15 +86,8 @@
       border-bottom: 2px solid transparent;
       transition: 0.15s;
     }
-    .nav-links a.active, .nav-links a:hover {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-links a.active, .nav-links a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
     .pill-meta {
       font-size: 12px;
       color: var(--muted);
@@ -133,12 +112,10 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--border);
-    }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
     .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fecaca; }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
 
     .stats-strip {
@@ -176,20 +153,8 @@
         linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.58) 100%),
         url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      max-width: 780px;
-      line-height: 1.15;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
-    }
-    .hero p {
-      margin-top: 10px;
-      font-size: 15px;
-      color: rgba(255,255,255,0.92);
-      font-weight: 500;
-    }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; max-width: 780px; line-height: 1.15; }
+    .hero p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.92); font-weight: 500; }
     .search-bar {
       margin-top: 26px;
       background: #fff;
@@ -203,71 +168,17 @@
       gap: 8px;
       box-shadow: 0 12px 35px rgba(0,0,0,0.22);
     }
-    .search-field {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-right: 1px solid var(--border);
-      text-align: left;
-    }
+    .search-field { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-right: 1px solid var(--border); text-align: left; }
     .search-field:last-of-type { border-right: none; }
-    .search-field input, .search-field select {
-      border: none;
-      outline: none;
-      width: 100%;
-      font-size: 14px;
-      color: var(--text);
-      background: transparent;
-      font-family: inherit;
-    }
-    .search-field label {
-      display: block;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .search-field input, .search-field select { border: none; outline: none; width: 100%; font-size: 14px; color: var(--text); background: transparent; font-family: inherit; }
+    .search-field label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #334155;
-    }
-    .dot-live {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--avail-dot);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .section-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #334155; }
+    .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--avail-dot); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2); }
 
-    .filters-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
+    .filters-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
     .chip {
       background: #fff;
       border: 1px solid var(--border);
@@ -283,23 +194,10 @@
       gap: 5px;
     }
     .chip:hover { border-color: #94a3b8; background: #f8fafc; }
-    .chip.active {
-      background: #2c3e50;
-      color: #fff;
-      border-color: #2c3e50;
-    }
-    .chip-divider {
-      width: 1px;
-      height: 22px;
-      background: var(--border);
-      margin: 0 4px;
-    }
+    .chip.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
+    .chip-divider { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -310,361 +208,100 @@
       flex-direction: column;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
-    }
-    .card-img-wrap {
-      position: relative;
-      height: 175px;
-      background: #e2e8f0;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
+    .card-img-wrap { position: relative; height: 175px; background: #e2e8f0; cursor: pointer; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
     .card:hover .card-img-wrap img { transform: scale(1.04); }
     .card-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
     }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-low { background: #fef3c7; color: #92400e; }
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
+    .card-tipo-tag {
+      position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(15,23,42,0.75); color: #fff;
     }
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      cursor: pointer;
-    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; }
     .card-sub { font-size: 12px; color: var(--muted); }
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-    }
+    .card-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .skill-pill { font-size: 10px; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+    .card-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 2px; }
     .card-rating { font-weight: 700; color: var(--navy); }
-    .card-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
     .price-block strong { font-size: 18px; color: var(--navy); }
     .price-block span { font-size: 12px; color: var(--muted); }
-    .price-abono {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
+    .price-abono { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
     .card-actions { display: flex; gap: 6px; }
-    .empty-state {
-      grid-column: 1 / -1;
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .empty-state { grid-column: 1 / -1; background: #fff; border: 1px dashed #cbd5e1; border-radius: var(--radius); padding: 40px 20px; text-align: center; color: var(--muted); }
 
-    .footer-bar {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 18px 20px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .footer-bar { background: #fff; border-top: 1px solid var(--border); padding: 18px 20px; text-align: center; font-size: 12px; color: var(--muted); }
     .footer-bar strong { color: var(--navy); }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 1060px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      box-shadow: var(--shadow-lg);
-      padding: 22px 24px 24px;
-      position: relative;
+      background: #fff; width: 100%; max-width: 1080px; max-height: 92vh; overflow-y: auto;
+      border-radius: 18px; box-shadow: var(--shadow-lg); padding: 22px 24px 24px; position: relative;
     }
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      font-size: 18px;
-      color: var(--navy);
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 18px; color: var(--navy);
     }
-    .modal-close:hover { background: #f1f5f9; }
-    .breadcrumb {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-right: 40px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .modal-head h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .modal-head-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .verified-pill {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-right: 40px; margin-bottom: 16px; flex-wrap: wrap; }
+    .modal-head h2 { font-size: 23px; font-weight: 800; color: var(--navy); }
+    .modal-head-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    .cal-panel {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      background: #fff;
-    }
-    .cal-panel h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    .cal-panel-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 4px 0 14px;
-    }
-    .months-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .month-box h4 {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-    .dow-row, .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      text-align: center;
-    }
-    .dow-row span {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 600;
-      padding-bottom: 4px;
-    }
-    .day-cell {
-      height: 30px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-      border: 1px solid transparent;
-      user-select: none;
-    }
+    .gallery-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+    .gallery-strip img { height: 74px; width: 112px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; }
+
+    .modal-grid { display: grid; grid-template-columns: 1.06fr 1fr; gap: 20px; align-items: start; }
+    .cal-panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
+    .months-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+    .month-box h4 { text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .dow-row, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    .dow-row span { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+    .day-cell { height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
     .day-cell.empty { cursor: default; }
     .day-cell.avail { background: var(--avail-bg); color: var(--avail-text); }
-    .day-cell.avail::after {
-      content: "";
-      width: 4px; height: 4px; border-radius: 50%;
-      background: var(--avail-dot); margin-top: 1px;
-    }
     .day-cell.low { background: var(--low-bg); color: var(--low-text); }
-    .day-cell.low::after {
-      content: "";
-      width: 4px; height: 4px; border-radius: 50%;
-      background: var(--low-dot); margin-top: 1px;
-    }
-    .day-cell.sold {
-      background: var(--sold-bg);
-      color: var(--sold-text);
-      text-decoration: line-through;
-      cursor: not-allowed;
-      opacity: 0.85;
-    }
-    .day-cell.selected {
-      background: var(--sel-bg) !important;
-      color: #fff !important;
-    }
-    .day-cell.selected::after { background: #fff !important; }
-    .date-summary-bar {
-      margin-top: 14px;
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 12px;
-      border-radius: 8px;
-    }
-    .cal-legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .day-cell.sold { background: var(--sold-bg); color: var(--sold-text); text-decoration: line-through; cursor: not-allowed; }
+    .day-cell.selected { background: var(--sel-bg) !important; color: #fff !important; }
+    .date-summary-bar { margin-top: 14px; background: var(--primary); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 9px 12px; border-radius: 8px; }
+    .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .leg-box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
-    .rooms-panel h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-    .room-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-      transition: 0.15s;
-    }
-    .room-card.selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(232, 119, 85, 0.18);
-      background: #fffaf8;
-    }
-    .room-card img {
-      width: 110px;
-      height: 82px;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-    }
-    .room-title { font-size: 14px; font-weight: 700; color: var(--navy); }
-    .room-avail { font-size: 11px; font-weight: 700; margin: 2px 0; }
-    .room-amenities { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-    .room-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .room-price { font-size: 12px; color: var(--navy); }
-    .room-price strong { font-size: 14px; }
-    .room-abono {
-      display: inline-block;
-      margin-top: 2px;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
+    .room-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 100px 1fr; gap: 12px; margin-bottom: 10px; }
+    .room-card.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(232, 119, 85, 0.18); background: #fffaf8; }
+    .room-card img { width: 100px; height: 76px; object-fit: cover; border-radius: 8px; }
+    .info-box { background: #fff8f1; border: 1px solid #fde2c4; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: #7c4a1d; margin-top: 10px; display: grid; gap: 5px; }
+    .quote-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 12px; display: grid; gap: 6px; }
+    .quote-row { display: flex; justify-content: space-between; gap: 8px; }
 
-    .info-box {
-      background: #fff8f1;
-      border: 1px solid #fde2c4;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 12px;
-      color: #7c4a1d;
-      margin-top: 6px;
-      display: grid;
-      gap: 4px;
+    /* ADMIN FORM */
+    .admin-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; margin-top: 12px; }
+    .form-box { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; display: grid; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
     }
-    .modal-cta-row {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .checks-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+    .avif-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .avif-thumb { width: 88px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; font-size: 10px; text-align: center; }
+    .avif-thumb img { width: 100%; height: 56px; object-fit: cover; border-radius: 5px; }
+    .admin-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    @media (max-width: 1040px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .modal-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      .search-bar { grid-template-columns: 1fr; }
-      .search-field { border-right: none; border-bottom: 1px solid var(--border); }
-      .grid { grid-template-columns: 1fr; }
-      .months-grid { grid-template-columns: 1fr; }
-      .room-card { grid-template-columns: 1fr; }
-      .room-card img { width: 100%; height: 150px; }
-    }
+    @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, 1fr); } .modal-grid, .admin-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .search-bar { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .months-grid, .form-row { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -678,18 +315,15 @@
           <span>Tu portal de posadas en Venezuela</span>
         </div>
       </a>
-
       <nav class="nav-links">
         <a href="#catalogo" class="active">Inicio</a>
         <a href="#catalogo">Posadas en La Guaira</a>
-        <a href="#catalogo">Destinos</a>
+        <a href="#catalogo">Casas Vacacionales</a>
         <a href="#catalogo">Reservas</a>
-        <a href="#catalogo">Publica tu Posada</a>
       </nav>
-
       <div class="topbar-right">
-        <span class="pill-meta">ES · USD</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="alert('Acceso de Administrador / Asociado listo para conectar al APK / Apps Script.')">Ingresar</button>
+        <span class="pill-meta" id="tasaPill">BCV 1085 · EUR 1180</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAdmin()">Ingresar</button>
       </div>
     </div>
   </header>
@@ -697,18 +331,17 @@
   <div class="stats-strip">
     <span>Visitas hoy: <strong id="visitasHoy">1.420</strong></span>
     <span>Reservas hoy: <strong>148</strong></span>
-    <span class="badge-green" id="totalPosadasBadge">4 Posadas Disponibles (La Guaira)</span>
+    <span class="badge-green" id="totalPosadasBadge">Cargando catálogo...</span>
   </div>
 
   <section class="hero">
     <h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
-    <p>Disponibilidad en tiempo real · Reserva directa · Abono del 50% · Confirmación inmediata</p>
-
-    <form class="search-bar" id="searchForm" onsubmit="event.preventDefault(); aplicarFiltros();">
+    <p>Disponibilidad en tiempo real · Casas completas y posadas · Cotización por contrato · Reserva directa</p>
+    <form class="search-bar" onsubmit="event.preventDefault(); aplicarFiltros();">
       <div class="search-field">
         <div>
-          <label for="searchInput">Destino o Posada</label>
-          <input id="searchInput" type="text" placeholder="Ej: Chuspa, Caruao, Casa del Mar..." />
+          <label for="searchInput">Destino, Casa o Posada</label>
+          <input id="searchInput" type="text" placeholder="Ej: Camurí Grande, Chuspa, piscina..." />
         </div>
       </div>
       <div class="search-field">
@@ -725,36 +358,34 @@
           <label for="guestsInput">Huéspedes</label>
           <select id="guestsInput">
             <option value="1">1+ huéspedes</option>
-            <option value="2" selected>2+ huéspedes</option>
             <option value="4">4+ huéspedes</option>
-            <option value="6">6+ huéspedes</option>
+            <option value="7">7+ huéspedes</option>
+            <option value="10" selected>10+ huéspedes</option>
+            <option value="12">12+ huéspedes</option>
           </select>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">Buscar Posadas</button>
+      <button type="submit" class="btn btn-primary">Buscar</button>
     </form>
   </section>
 
   <main class="container" id="catalogo">
     <div class="section-head">
-      <div class="section-title">
-        <span class="dot-live"></span>
-        <span>Disponibilidad en tiempo real en La Guaira</span>
-      </div>
-      <span style="font-size:12px;color:var(--muted);" id="resultCount">Mostrando 4 posadas</span>
+      <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real en La Guaira</span></div>
+      <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
     </div>
 
     <div class="filters-row" id="filtersRow">
       <button type="button" class="chip active" data-filter="todas">Todas</button>
       <button type="button" class="chip" data-filter="semana">Disponibles esta semana</button>
       <button type="button" class="chip" data-filter="frente_mar">Frente al Mar</button>
-      <button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min de Playa</button>
+      <button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min / Río</button>
       <button type="button" class="chip" data-filter="piscina">Con Piscina</button>
-      <button type="button" class="chip" data-filter="cocina">Permite Cocinar</button>
-      <button type="button" class="chip" data-filter="mascotas">Mascotas Permitidas</button>
-      <button type="button" class="chip" data-filter="wifi">WiFi Gratis</button>
-      <button type="button" class="chip" data-filter="estacionamiento">Estacionamiento</button>
+      <button type="button" class="chip" data-filter="cocina">Cocina / Parrillera</button>
+      <button type="button" class="chip" data-filter="mascotas">Pet Friendly</button>
+      <button type="button" class="chip" data-filter="wifi">Wi-Fi</button>
       <span class="chip-divider"></span>
+      <button type="button" class="chip" data-zone="Camurí Grande">Camurí Grande</button>
       <button type="button" class="chip" data-zone="Chuspa">Chuspa</button>
       <button type="button" class="chip" data-zone="Caruao">Caruao</button>
       <button type="button" class="chip" data-zone="Los Caracas">Los Caracas</button>
@@ -765,257 +396,320 @@
   </main>
 
   <footer class="footer-bar">
-    <strong>lovetravel.lat</strong> · Borrador inicial con 4 posadas simuladas de La Guaira, Venezuela · Sincronización en tiempo real lista para Google Sheets, Drive y Calendar · Abono del 50% vía Pago Móvil (Mercantil) o Binance Pay (USDT).
+    <strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro / BCV), Divisas y Binance (USDT) · Panel Admin listo para Google Sheets + Drive + Calendar.
   </footer>
 
+  <!-- MODAL DETALLE + 40 DIAS + COTIZADOR -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) cerrarModal()">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
-      <div class="breadcrumb" id="modalBreadcrumb">Inicio &gt; La Guaira</div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="cerrarModal()">&times;</button>
+      <div class="breadcrumb" id="modalBreadcrumb"></div>
       <div class="modal-head">
         <div>
-          <h2 id="modalTitle">Posada</h2>
+          <h2 id="modalTitle"></h2>
           <div class="modal-head-sub" id="modalSubtitle"></div>
         </div>
-        <span class="verified-pill"><span class="dot-live"></span> Disponibilidad en tiempo real verificada hoy</span>
+        <span class="verified-pill"><span class="dot-live"></span> Cotizador por contrato activo</span>
       </div>
+      <div class="gallery-strip" id="modalGallery"></div>
 
       <div class="modal-grid">
         <div class="cal-panel">
           <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
-          <p class="cal-panel-sub" id="calSubtitle">Selecciona tu fecha de entrada y salida en el calendario.</p>
           <div class="months-grid" id="monthsContainer"></div>
-          <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas para calcular noches</div>
+          <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas</div>
           <div class="cal-legend">
-            <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);border:1px solid #86efac;"></i> Disponible</span>
-            <span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);border:1px solid #fca5a5;"></i> Agotado / Reservado</span>
-            <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);border:1px solid #fcd34d;"></i> Últimas habitaciones</span>
+            <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);"></i> Disponible</span>
+            <span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);"></i> Reservado</span>
+            <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);"></i> Últimas</span>
           </div>
+          <div class="info-box" id="modalContratoBox"></div>
         </div>
 
-        <div class="rooms-panel">
-          <h3 id="roomsHeading">Habitaciones Disponibles</h3>
+        <div>
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">Opciones / Tipos de Habitación</h3>
           <div id="roomsList"></div>
 
-          <div class="info-box">
-            <div><strong>Abono del 50%:</strong> Pago Móvil (Mercantil) o Binance Pay (USDT).</div>
-            <div><strong>Factura digital:</strong> generación automática al confirmar la reserva.</div>
-            <div><strong>Sincronización:</strong> Google Calendar y notificación inmediata al administrador y asociado.</div>
+          <div class="quote-box">
+            <div class="form-row">
+              <div class="field">
+                <label for="cotPaquete">Paquete / Tarifa</label>
+                <select id="cotPaquete" onchange="renderCotizacion()"></select>
+              </div>
+              <div class="field">
+                <label for="cotHuespedes">Huéspedes</label>
+                <input id="cotHuespedes" type="number" min="1" max="30" value="10" onchange="renderCotizacion()" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cotTasa">Referencia / Tasa del proveedor</label>
+              <select id="cotTasa" onchange="renderCotizacion()">
+                <option value="EURO">Pago Móvil · Tasa Euro (1180)</option>
+                <option value="BCV">Pago Móvil · Tasa BCV (1085)</option>
+                <option value="USD">Divisas / Binance USDT (1:1)</option>
+              </select>
+            </div>
+            <div id="cotResultado"></div>
           </div>
 
-          <div class="modal-cta-row">
-            <button type="button" class="btn btn-outline" onclick="cerrarModal()">Seguir viendo</button>
-            <button type="button" class="btn btn-primary" onclick="continuarReserva()">Continuar con la Reserva</button>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+            <button type="button" class="btn btn-outline" onclick="cerrarModal()">Cerrar</button>
+            <button type="button" class="btn btn-primary" onclick="confirmarCotizacionDemo()">Generar Resumen de Reserva</button>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- MODAL ADMIN -->
+  <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target === this) cerrarModalAdmin()">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="cerrarModalAdmin()">&times;</button>
+      <h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Crea, edita o elimina casas y posadas, convierte fotos a AVIF y configura reglas de contrato.</p>
+
+      <div id="adminLoginBox" class="form-box" style="max-width:440px;">
+        <div class="field"><label>ID Usuario APK / Admin</label><input id="admUser" value="USR-ADMIN-1" /></div>
+        <div class="field"><label>PIN</label><input id="admPin" type="password" placeholder="LoveTravel#2026" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="loginAdminBackend()">Entrar con Backend</button>
+          <button type="button" class="btn btn-outline" onclick="entrarAdminLocal()">Modo Local (Sin API)</button>
+        </div>
+        <div id="admLoginMsg" style="font-size:12px;color:var(--muted);"></div>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="nuevoFormularioAdmin()">+ Nueva Casa / Posada</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="limpiarTodoCatalogo()">Vaciar Catálogo</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="restaurarDemos()">Restaurar Demos</button>
+        </div>
+
+        <div class="admin-grid">
+          <form class="form-box" onsubmit="event.preventDefault(); guardarPropiedadAdmin();">
+            <h3 style="font-size:15px;">Alta / Edición de Propiedad</h3>
+            <input type="hidden" id="admEditId" />
+            <div class="form-row">
+              <div class="field"><label>Tipo</label><select id="admTipo"><option value="casa">Casa Completa</option><option value="posada">Posada (hasta 5 hab.)</option></select></div>
+              <div class="field"><label>Zona</label><input id="admZona" placeholder="Camurí Grande" required /></div>
+            </div>
+            <div class="field"><label>Nombre</label><input id="admNombre" placeholder="Casa Camurí Grande - La Guaira" required /></div>
+            <div class="form-row">
+              <div class="field"><label>Check-in</label><input id="admEntrada" value="8:00 AM" /></div>
+              <div class="field"><label>Check-out</label><input id="admSalida" value="4:00 PM" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Capacidad base (personas)</label><input id="admCapBase" type="number" value="10" /></div>
+              <div class="field"><label>Recargo extra por persona ($)</label><input id="admRecargo" type="number" value="30" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Tipo de reserva</label><select id="admReservaTipo"><option value="fijo">Monto fijo ($)</option><option value="porcentaje">Porcentaje (%)</option></select></div>
+              <div class="field"><label>Valor reserva</label><input id="admReservaValor" type="number" value="50" /></div>
+            </div>
+            <div class="field">
+              <label>Paquetes (uno por línea: Etiqueta|PrecioUSD|Noches)</label>
+              <textarea id="admPaquetes">3 días / 2 noches (10 personas)|290|2
+2 días / 1 noche (10 personas)|260|1</textarea>
+            </div>
+            <div class="field">
+              <label>Etiquetas tipo LinkedIn (separadas por coma)</label>
+              <input id="admHabilidades" value="Piscina, Área de parrillera, 3 Habitaciones con A/A, 2 Baños, Cocina equipada, Wi-Fi, Pet friendly" />
+            </div>
+            <div class="field">
+              <label>Reglas del contrato (una por línea)</label>
+              <textarea id="admReglas">Niños mayores de 5 años cotizan como adultos.
+Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</textarea>
+            </div>
+            <div class="field">
+              <label>Métodos y tasas de pago</label>
+              <div class="checks-row" id="admPagosChecks">
+                <label><input type="checkbox" value="Pago Móvil (Tasa Euro)" checked /> Tasa Euro</label>
+                <label><input type="checkbox" value="Pago Móvil (Tasa BCV)" /> Tasa BCV</label>
+                <label><input type="checkbox" value="Divisas" checked /> Divisas</label>
+                <label><input type="checkbox" value="Binance (USDT)" checked /> Binance USDT</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Habitaciones / Lotes (hasta 5: Nombre|Precio|Detalle)</label>
+              <textarea id="admHabitaciones">Casa Completa (10 personas)|290|3 Hab A/A · 2 Baños · Parrillera · Piscina</textarea>
+            </div>
+            <div class="field">
+              <label>Fotos (10+ permitidas) + Conversor AVIF</label>
+              <input id="admFotosInput" type="file" accept="image/*" multiple onchange="procesarFotosAvif(this.files)" />
+              <div id="admAvifStatus" style="font-size:11px;color:var(--muted);margin-top:4px;"></div>
+              <div class="avif-thumbs" id="admAvifThumbs"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar Propiedad</button>
+          </form>
+
+          <div class="form-box">
+            <h3 style="font-size:15px;">Propiedades Actuales</h3>
+            <div id="admListaPropiedades" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const POSADAS_DEMO = [
+    const API_URL = "https://script.google.com/macros/s/AKfycbyJJmoFP0JURBckJ8lC6dJBCOfLXh1ZbZIJNOYLB4lDBV2olWK6Si6ZwxkNxodPeEtA3w/exec";
+    const STORAGE_KEY = "LOVETRAVEL_CATALOGO_V2";
+    const TASAS = { EURO: 1180, BCV: 1085, USD: 1 };
+
+    const DEMOS_INICIALES = [
+      {
+        id: "PROP-CAMURI-01",
+        tipo: "casa",
+        nombre: "Casa Camurí Grande - La Guaira",
+        zona: "Camurí Grande",
+        ubicacion: "Camurí Grande, Edo. La Guaira (a pocos metros del río Camurí Grande)",
+        distancia: "A pocos metros del río Camurí Grande",
+        rating: 4.9,
+        resenas: 48,
+        capacidadMax: 10,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        contrato: { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "fijo", reservaValor: 50, minimoNoches: 1 },
+        paquetes: [
+          { label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
+          { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
+        ],
+        tasasPagos: ["Pago Móvil (Tasa Euro)", "Divisas", "Binance (USDT)"],
+        reglas: [
+          "Niños mayores de 5 años cotizan como adultos.",
+          "Grupos familiares menores a 7 personas pagan el monto completo del alquiler."
+        ],
+        habilidades: ["Piscina", "Área de parrillera", "3 Habitaciones con A/A", "2 Baños", "Cocina equipada", "Wi-Fi", "Pet friendly"],
+        beneficios: ["piscina", "cocina", "mascotas", "wifi", "cerca_playa"],
+        horarioEntrada: "8:00 AM",
+        horarioSalida: "4:00 PM",
+        precioNoche: 260,
+        imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
+        galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"],
+        diasAgotados: [4, 5, 6, 18, 19, 32],
+        diasUltimas: [8, 22, 23],
+        habitaciones: [
+          { id: "CASA-FULL", nombre: "Casa Completa (Hasta 10 personas)", estado: "Disponible", estadoColor: "#166534", detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera", precio: 290, imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" }
+        ]
+      },
       {
         id: "POS-01",
+        tipo: "posada",
         nombre: "Posada Casa del Mar - Chuspa",
         zona: "Chuspa",
         ubicacion: "Frente al Mar, Chuspa, La Guaira",
         distancia: "A 3 min de la playa",
         rating: 4.9,
         resenas: 124,
+        capacidadMax: 6,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        contrato: { capacidadBase: 4, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50, minimoNoches: 1 },
+        paquetes: [{ label: "Por noche", precioUsd: 85, noches: 1 }],
+        tasasPagos: ["Pago Móvil (Tasa BCV)", "Divisas", "Binance (USDT)"],
+        reglas: ["Abono del 50% para bloquear cupo."],
+        habilidades: ["Frente al mar", "Piscina", "Cocina", "Wi-Fi", "Pet friendly"],
+        beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "frente_mar"],
+        horarioEntrada: "2:00 PM",
+        horarioSalida: "12:00 PM",
         precioNoche: 85,
-        disponibleEstaSemana: true,
-        badge: { tipo: "ok", texto: "Disponible hoy" },
-        notaPie: "Últimas 2 habitaciones",
-        capacidadMax: 6,
-        imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
-        beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "estacionamiento"],
-        tagsCortos: "Piscina · Cocina · Mascotas",
-        diasAgotados: [4, 5, 6, 7, 18, 19, 20, 21, 32, 33],
-        diasUltimas: [8, 22, 23, 24],
-        habitaciones: [
-          {
-            id: "HAB-1A",
-            nombre: "Habitación Matrimonial Vista al Mar (Tipo 1)",
-            estado: "2 disponibles para estas fechas",
-            estadoColor: "#166534",
-            detalle: "1 Cama Queen · Aire Acondicionado · Balcón · Baño privado",
-            precio: 85,
-            imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80"
-          },
-          {
-            id: "HAB-1B",
-            nombre: "Habitación Familiar Frente a Piscina (Tipo 2)",
-            estado: "Solo 1 disponible — Alta demanda",
-            estadoColor: "#b45309",
-            detalle: "1 Cama King + 1 Litera · Terraza · Nevera ejecutiva",
-            precio: 120,
-            imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80"
-          },
-          {
-            id: "HAB-1C",
-            nombre: "Cabaña Ejecutiva Jardín (Tipo 3)",
-            estado: "3 disponibles",
-            estadoColor: "#166534",
-            detalle: "1 Cama King · Cocina equipada · Hamaca en porche · Mascotas bienvenidas",
-            precio: 105,
-            imagen: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=500&q=80"
-          }
-        ]
-      },
-      {
-        id: "POS-02",
-        nombre: "Posada Vista al Caribe - Caruao",
-        zona: "Caruao",
-        ubicacion: "Colina del Mar, Caruao, La Guaira",
-        distancia: "A 2 min de la playa",
-        rating: 4.8,
-        resenas: 89,
-        precioNoche: 95,
-        disponibleEstaSemana: true,
-        badge: { tipo: "ok", texto: "Disponible hoy" },
-        notaPie: "",
-        capacidadMax: 4,
         imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
-        beneficios: ["piscina", "cocina", "wifi", "cerca_playa", "frente_mar"],
-        tagsCortos: "Piscina · Cocina · WiFi",
-        diasAgotados: [2, 3, 12, 13, 25, 26],
-        diasUltimas: [9, 10, 14, 15],
+        galeria: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"],
+        diasAgotados: [4, 5, 6, 7, 18, 19],
+        diasUltimas: [8, 22],
         habitaciones: [
-          {
-            id: "HAB-2A",
-            nombre: "Suite Panorámica Caribe",
-            estado: "3 disponibles",
-            estadoColor: "#166534",
-            detalle: "1 Cama King · Piscina infinity · WiFi satelital · Desayuno opcional",
-            precio: 95,
-            imagen: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=500&q=80"
-          },
-          {
-            id: "HAB-2B",
-            nombre: "Aparta-Posada con Cocina",
-            estado: "Solo 1 disponible",
-            estadoColor: "#b45309",
-            detalle: "2 Camas Matrimoniales · Cocina equipada · Terraza frente al mar",
-            precio: 135,
-            imagen: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=500&q=80"
-          }
-        ]
-      },
-      {
-        id: "POS-03",
-        nombre: "Posada Galipán Sunset - El Ávila / La Guaira",
-        zona: "Galipán",
-        ubicacion: "Sector San Antonio, Galipán, La Guaira",
-        distancia: "Vista panorámica · Clima de montaña",
-        rating: 4.9,
-        resenas: 156,
-        precioNoche: 110,
-        disponibleEstaSemana: false,
-        badge: { tipo: "low", texto: "Solo 1 disponible" },
-        notaPie: "",
-        capacidadMax: 5,
-        imagen: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80",
-        beneficios: ["mascotas", "estacionamiento", "wifi"],
-        tagsCortos: "Clima de montaña · Mascotas · Restaurante",
-        diasAgotados: [0, 1, 2, 3, 4, 10, 11, 16, 17, 28, 29],
-        diasUltimas: [5, 6, 12, 18],
-        habitaciones: [
-          {
-            id: "HAB-3A",
-            nombre: "Cabaña Mirador al Mar y Montaña",
-            estado: "Solo 1 disponible — Alta demanda",
-            estadoColor: "#b45309",
-            detalle: "1 Cama King · Chimenea · Estacionamiento privado · Pet friendly",
-            precio: 110,
-            imagen: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=500&q=80"
-          }
-        ]
-      },
-      {
-        id: "POS-04",
-        nombre: "Posada Marina Azul - Los Caracas",
-        zona: "Los Caracas",
-        ubicacion: "Orilla de Playa, Los Caracas, La Guaira",
-        distancia: "Frente al mar",
-        rating: 4.7,
-        resenas: 72,
-        precioNoche: 75,
-        disponibleEstaSemana: true,
-        badge: { tipo: "ok", texto: "Disponible hoy" },
-        notaPie: "",
-        capacidadMax: 6,
-        imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
-        beneficios: ["frente_mar", "cerca_playa", "piscina", "cocina", "estacionamiento"],
-        tagsCortos: "Piscina · Cocina · Parrillera",
-        diasAgotados: [7, 8, 19, 20, 30],
-        diasUltimas: [1, 11, 21, 22],
-        habitaciones: [
-          {
-            id: "HAB-4A",
-            nombre: "Habitación Doble Frente al Mar",
-            estado: "4 disponibles",
-            estadoColor: "#166534",
-            detalle: "2 Camas Matrimoniales · Aire acondicionado · Acceso directo a playa",
-            precio: 75,
-            imagen: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=500&q=80"
-          },
-          {
-            id: "HAB-4B",
-            nombre: "Villa Familiar con Parrillera",
-            estado: "2 disponibles",
-            estadoColor: "#166534",
-            detalle: "Hasta 6 personas · Cocina completa · Piscina · Estacionamiento",
-            precio: 145,
-            imagen: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=80"
-          }
+          { id: "HAB-1A", nombre: "Matrimonial Vista al Mar (Tipo 1)", estado: "2 disponibles", estadoColor: "#166534", detalle: "1 Cama Queen · A/A · Balcón", precio: 85, imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" },
+          { id: "HAB-1B", nombre: "Familiar Piscina (Tipo 2)", estado: "Solo 1 disponible", estadoColor: "#b45309", detalle: "1 King + 1 Litera · Terraza", precio: 120, imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80" }
         ]
       }
     ];
 
+    let sessionToken = "";
+    let propiedades = [];
     let filtroActivo = "todas";
     let zonaActiva = "";
-    let posadaActual = null;
-    let habitacionSeleccionadaId = null;
-    let fechaInicioSel = null;
-    let fechaFinSel = null;
+    let propActual = null;
+    let habActualId = null;
+    let fechaInicio = null;
+    let fechaFin = null;
+    let borradorFotos = [];
 
-    const gridEl = document.getElementById("posadasGrid");
-    const resultCountEl = document.getElementById("resultCount");
+    function cargarCatalogo() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) { propiedades = parsed; return; }
+        }
+      } catch (_) {}
+      propiedades = JSON.parse(JSON.stringify(DEMOS_INICIALES));
+      guardarCatalogo();
+    }
 
-    function renderPosadas(lista) {
-      resultCountEl.textContent = `Mostrando ${lista.length} posada${lista.length === 1 ? "" : "s"}`;
+    function guardarCatalogo() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(propiedades)); } catch (_) {}
+    }
+
+    function limpiarTodoCatalogo() {
+      propiedades = [];
+      guardarCatalogo();
+      aplicarFiltros();
+      renderAdminLista();
+    }
+
+    function restaurarDemos() {
+      propiedades = JSON.parse(JSON.stringify(DEMOS_INICIALES));
+      guardarCatalogo();
+      aplicarFiltros();
+      renderAdminLista();
+    }
+
+    function mapearBeneficios(habilidades) {
+      const t = (habilidades || []).join(" ").toLowerCase();
+      const out = [];
+      if (t.includes("piscina")) out.push("piscina");
+      if (t.includes("cocina") || t.includes("parrillera")) out.push("cocina");
+      if (t.includes("pet") || t.includes("mascota")) out.push("mascotas");
+      if (t.includes("wifi") || t.includes("wi-fi")) out.push("wifi");
+      if (t.includes("frente al mar")) out.push("frente_mar");
+      if (t.includes("playa") || t.includes("río") || t.includes("rio")) out.push("cerca_playa");
+      return out;
+    }
+
+    function renderCatalogo(lista) {
+      document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"} (La Guaira)`;
+      document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
+      const grid = document.getElementById("posadasGrid");
       if (!lista.length) {
-        gridEl.innerHTML = `<div class="empty-state"><strong>No encontramos posadas con esos filtros.</strong><br>Prueba limpiando la búsqueda o seleccionando "Todas".</div>`;
+        grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong><br>Usa <b>Ingresar</b> para cargar una casa/posada o restaurar demos.</div>`;
         return;
       }
-
-      gridEl.innerHTML = lista.map(p => {
-        const abono = (p.precioNoche * 0.5).toFixed(2).replace(".", ",");
-        const badgeCls = p.badge.tipo === "ok" ? "badge-ok" : "badge-low";
-        const dotColor = p.badge.tipo === "ok" ? "#10b981" : "#f59e0b";
+      grid.innerHTML = lista.map(p => {
+        const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.precioNoche || 0);
+        const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
+        const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
         return `
           <article class="card">
             <div class="card-img-wrap" onclick="abrirModal('${p.id}')">
               <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
-              <span class="card-badge ${badgeCls}">
-                <span style="width:7px;height:7px;border-radius:50%;background:${dotColor};display:inline-block;"></span>
-                ${p.badge.texto}
-              </span>
+              <span class="card-badge badge-ok"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
+              <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
             </div>
             <div class="card-body">
               <div class="card-title" onclick="abrirModal('${p.id}')">${p.nombre}</div>
-              <div class="card-sub">${p.distancia} · ${p.tagsCortos}</div>
+              <div class="card-sub">${p.distancia || p.zona} · Check-in ${p.horarioEntrada || "2:00 PM"}</div>
+              <div class="card-skills">${skills}</div>
               <div class="card-meta-row">
-                <span class="card-rating">★ ${p.rating} <span style="font-weight:400;color:var(--muted);">(${p.resenas})</span></span>
-                <span style="color:#e87755;font-weight:600;font-size:11px;">${p.notaPie}</span>
+                <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
+                <span style="font-size:11px;color:#e87755;font-weight:700;">+${p.contrato?.recargoExtraUsd || 30}$/extra</span>
               </div>
               <div class="card-footer">
                 <div class="price-block">
-                  <strong>$${p.precioNoche}</strong> <span>/ noche</span>
-                  <span class="price-abono">Abono 50%: $${abono}</span>
+                  <strong>$${precioBase}</strong> <span>${labelBase}</span>
+                  <span class="price-abono">Reserva: ${p.contrato?.reservaTipo === "fijo" ? "$" + p.contrato.reservaValor : (p.contrato?.reservaValor || 50) + "%"}</span>
                 </div>
                 <div class="card-actions">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="abrirModal('${p.id}')">Ver Disponibilidad</button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="abrirModal('${p.id}')">Reservar</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="abrirModal('${p.id}')">Cotizar</button>
                 </div>
               </div>
             </div>
@@ -1026,220 +720,319 @@
 
     function aplicarFiltros() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const semanaSelect = document.getElementById("checkSemana").value;
+      const sem = document.getElementById("checkSemana").value;
       const guests = parseInt(document.getElementById("guestsInput").value, 10) || 1;
-
-      const filtradas = POSADAS_DEMO.filter(p => {
+      const filtradas = propiedades.filter(p => {
         if (q) {
-          const texto = `${p.nombre} ${p.zona} ${p.ubicacion} ${p.tagsCortos}`.toLowerCase();
-          if (!texto.includes(q)) return false;
+          const txt = `${p.nombre} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
+          if (!txt.includes(q)) return false;
         }
-        if (guests > p.capacidadMax) return false;
-        if (semanaSelect === "semana" && !p.disponibleEstaSemana) return false;
-        if (zonaActiva && p.zona !== zonaActiva) return false;
+        if (sem === "semana" && !p.disponibleEstaSemana) return false;
         if (filtroActivo === "semana" && !p.disponibleEstaSemana) return false;
-        if (filtroActivo !== "todas" && filtroActivo !== "semana" && !p.beneficios.includes(filtroActivo)) return false;
+        if (zonaActiva && (p.zona || "").toLowerCase() !== zonaActiva.toLowerCase()) return false;
+        if (filtroActivo !== "todas" && filtroActivo !== "semana" && !(p.beneficios || []).includes(filtroActivo)) return false;
         return true;
       });
-
-      renderPosadas(filtradas);
+      renderCatalogo(filtradas);
     }
 
     document.querySelectorAll("#filtersRow .chip").forEach(btn => {
       btn.addEventListener("click", () => {
         const f = btn.dataset.filter;
         const z = btn.dataset.zone;
-
         if (f) {
           filtroActivo = f;
           document.querySelectorAll("#filtersRow .chip[data-filter]").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
         } else if (z) {
-          if (zonaActiva === z) {
-            zonaActiva = "";
-            btn.classList.remove("active");
-          } else {
-            zonaActiva = z;
-            document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-          }
+          if (zonaActiva === z) { zonaActiva = ""; btn.classList.remove("active"); }
+          else { zonaActiva = z; document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
         }
         aplicarFiltros();
       });
     });
 
+    function calcularCotizacion(p) {
+      const paquetes = p.paquetes && p.paquetes.length ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
+      const paqIdx = parseInt(document.getElementById("cotPaquete").value, 10) || 0;
+      const paq = paquetes[paqIdx] || paquetes[0];
+      const huespedes = Math.max(1, parseInt(document.getElementById("cotHuespedes").value, 10) || 1);
+      const contrato = p.contrato || { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50 };
+      const capBase = Number(contrato.capacidadBase) || 10;
+      const extra = (contrato.aplicaRecargoSobreBase && huespedes > capBase) ? (huespedes - capBase) : 0;
+      const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0);
+      const baseUsd = Number(paq.precioUsd) || 0;
+      const totalUsd = baseUsd + recargoUsd;
+      const reservaUsd = contrato.reservaTipo === "fijo" ? Math.min(totalUsd, Number(contrato.reservaValor) || 50) : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
+      const saldoUsd = Math.max(0, totalUsd - reservaUsd);
+      const tasaKey = document.getElementById("cotTasa").value || "BCV";
+      const tasaVal = TASAS[tasaKey] || 1;
+      return { paq, huespedes, capBase, extra, baseUsd, recargoUsd, totalUsd, reservaUsd, saldoUsd, tasaKey, refTotal: totalUsd * tasaVal, refReserva: reservaUsd * tasaVal };
+    }
+
+    function renderCotizacion() {
+      if (!propActual) return;
+      const c = calcularCotizacion(propActual);
+      document.getElementById("cotResultado").innerHTML = `
+        <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
+        <div class="quote-row"><span>Extras (${c.extra} pers. sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
+        <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
+        <div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div>
+        <div class="quote-row"><span>Saldo pendiente:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div>
+        <div class="quote-row" style="color:var(--muted);"><span>Referencia ${c.tasaKey}:</span><strong>${c.tasaKey === "USD" ? "$" + c.refTotal.toFixed(2) : "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 })}</strong></div>
+      `;
+    }
+
     function abrirModal(id) {
-      posadaActual = POSADAS_DEMO.find(p => p.id === id);
-      if (!posadaActual) return;
+      propActual = propiedades.find(p => p.id === id);
+      if (!propActual) return;
+      habActualId = propActual.habitaciones?.[0]?.id || null;
+      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      fechaInicio = new Date(hoy.getTime() + 86400000);
+      fechaFin = new Date(hoy.getTime() + 4 * 86400000);
 
-      habitacionSeleccionadaId = posadaActual.habitaciones[0].id;
-      const hoy = new Date();
-      hoy.setHours(0, 0, 0, 0);
-      fechaInicioSel = sumarDias(hoy, 1);
-      fechaFinSel = sumarDias(hoy, 4);
+      document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${propActual.zona} > ${propActual.nombre}`;
+      document.getElementById("modalTitle").textContent = propActual.nombre;
+      document.getElementById("modalSubtitle").textContent = `${propActual.ubicacion} · Entrada ${propActual.horarioEntrada || "2:00 PM"} · Salida ${propActual.horarioSalida || "12:00 PM"}`;
 
-      document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${posadaActual.zona} > ${posadaActual.nombre}`;
-      document.getElementById("modalTitle").textContent = posadaActual.nombre;
-      document.getElementById("modalSubtitle").textContent = `★ ${posadaActual.rating} (${posadaActual.resenas} reseñas) · ${posadaActual.ubicacion} · ${posadaActual.distancia}`;
+      const gal = (propActual.galeria && propActual.galeria.length) ? propActual.galeria : [propActual.imagen];
+      document.getElementById("modalGallery").innerHTML = gal.map(u => `<img src="${u}" alt="${propActual.nombre}" />`).join("");
+
+      const paqSel = document.getElementById("cotPaquete");
+      const paqs = propActual.paquetes && propActual.paquetes.length ? propActual.paquetes : [{ label: "Por noche", precioUsd: propActual.precioNoche || 80 }];
+      paqSel.innerHTML = paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("");
+      document.getElementById("cotHuespedes").value = propActual.capacidadMax || 10;
+
+      document.getElementById("modalContratoBox").innerHTML = `
+        <div><strong>Reglas del proveedor:</strong></div>
+        ${(propActual.reglas || []).map(r => `<div>• ${r}</div>`).join("") || "<div>• Sujeto a disponibilidad.</div>"}
+        <div><strong>Pagos aceptados:</strong> ${(propActual.tasasPagos || []).join(" · ")}</div>
+      `;
+
+      document.getElementById("roomsList").innerHTML = (propActual.habitaciones || []).map(h => `
+        <div class="room-card ${h.id === habActualId ? "selected" : ""}" onclick="habActualId='${h.id}';abrirModal('${propActual.id}')">
+          <img src="${h.imagen || propActual.imagen}" alt="${h.nombre}" />
+          <div>
+            <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
+            <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
+            <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
+            <div style="font-size:12px;font-weight:700;margin-top:4px;">$${h.precio}</div>
+          </div>
+        </div>
+      `).join("");
 
       renderCalendario40Dias();
-      renderHabitacionesModal();
+      renderCotizacion();
       document.getElementById("modalBackdrop").classList.add("open");
-      document.body.style.overflow = "hidden";
     }
 
-    function cerrarModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function sumarDias(base, dias) {
-      const d = new Date(base.getTime());
-      d.setDate(d.getDate() + dias);
-      return d;
-    }
-
-    function keyFecha(d) {
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    }
-
-    function nochesSeleccionadas() {
-      if (!fechaInicioSel || !fechaFinSel) return 1;
-      const diff = Math.round((fechaFinSel - fechaInicioSel) / 86400000);
-      return diff > 0 ? diff : 1;
-    }
+    function cerrarModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
 
     function renderCalendario40Dias() {
       const cont = document.getElementById("monthsContainer");
-      const hoy = new Date();
-      hoy.setHours(0, 0, 0, 0);
-
+      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       const diasMap = new Map();
-      const mesesSet = new Map();
+      const mesesMap = new Map();
       for (let i = 0; i < 40; i++) {
-        const d = sumarDias(hoy, i);
-        const k = keyFecha(d);
+        const d = new Date(hoy.getTime() + i * 86400000);
+        const k = d.toISOString().slice(0, 10);
         let estado = "avail";
-        if (posadaActual.diasAgotados.includes(i)) estado = "sold";
-        else if (posadaActual.diasUltimas.includes(i)) estado = "low";
-        diasMap.set(k, { date: d, estado, idx: i });
-
-        const mKey = `${d.getFullYear()}-${d.getMonth()}`;
-        if (!mesesSet.has(mKey)) mesesSet.set(mKey, { year: d.getFullYear(), month: d.getMonth() });
+        if ((propActual.diasAgotados || []).includes(i)) estado = "sold";
+        else if ((propActual.diasUltimas || []).includes(i)) estado = "low";
+        diasMap.set(k, { d, estado });
+        const mk = `${d.getFullYear()}-${d.getMonth()}`;
+        if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
       }
-
-      const meses = Array.from(mesesSet.values()).slice(0, 2);
-      const nombresMes = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-      const dows = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
-
+      const meses = Array.from(mesesMap.values()).slice(0, 2);
+      const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
       cont.innerHTML = meses.map(m => {
-        const primerDia = new Date(m.year, m.month, 1).getDay();
-        const totalDiasMes = new Date(m.year, m.month + 1, 0).getDate();
-        let cells = "";
-        for (let b = 0; b < primerDia; b++) cells += `<div class="day-cell empty"></div>`;
-        for (let dia = 1; dia <= totalDiasMes; dia++) {
-          const dObj = new Date(m.year, m.month, dia);
-          const k = keyFecha(dObj);
+        const firstDow = new Date(m.year, m.month, 1).getDay();
+        const total = new Date(m.year, m.month + 1, 0).getDate();
+        let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
+        for (let day = 1; day <= total; day++) {
+          const dObj = new Date(m.year, m.month, day);
+          const k = dObj.toISOString().slice(0, 10);
           const info = diasMap.get(k);
-          if (!info) {
-            cells += `<div class="day-cell empty" style="color:#cbd5e1;">${dia}</div>`;
-            continue;
-          }
-          const inRange = fechaInicioSel && fechaFinSel && dObj >= fechaInicioSel && dObj <= fechaFinSel;
-          const isSingle = fechaInicioSel && !fechaFinSel && keyFecha(dObj) === keyFecha(fechaInicioSel);
-          const cls = `day-cell ${info.estado} ${(inRange || isSingle) ? "selected" : ""}`;
-          cells += `<div class="${cls}" onclick="seleccionarFecha('${k}', '${info.estado}')">${dia}</div>`;
+          if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
+          const sel = fechaInicio && fechaFin && dObj >= fechaInicio && dObj <= fechaFin;
+          cells += `<div class="day-cell ${info.estado} ${sel ? "selected" : ""}" onclick="pickFecha('${k}','${info.estado}')">${day}</div>`;
         }
-        return `
-          <div class="month-box">
-            <h4>${nombresMes[m.month]} ${m.year}</h4>
-            <div class="dow-row">${dows.map(x => `<span>${x}</span>`).join("")}</div>
-            <div class="days-grid">${cells}</div>
-          </div>
-        `;
+        return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
       }).join("");
-
-      const bar = document.getElementById("dateSummaryBar");
-      const opts = { day: "numeric", month: "short", year: "numeric" };
-      if (fechaInicioSel && fechaFinSel) {
-        const n = nochesSeleccionadas();
-        bar.textContent = `${fechaInicioSel.toLocaleDateString("es-VE", opts)} - ${fechaFinSel.toLocaleDateString("es-VE", opts)} (${n} noche${n === 1 ? "" : "s"})`;
-      } else if (fechaInicioSel) {
-        bar.textContent = `Entrada: ${fechaInicioSel.toLocaleDateString("es-VE", opts)} — elige fecha de salida`;
-      } else {
-        bar.textContent = "Selecciona fechas para calcular noches";
-      }
+      document.getElementById("dateSummaryBar").textContent = `${fechaInicio.toLocaleDateString("es-VE")} → ${fechaFin.toLocaleDateString("es-VE")}`;
     }
 
-    function seleccionarFecha(isoKey, estado) {
+    function pickFecha(iso, estado) {
       if (estado === "sold") return;
-      const [y, m, d] = isoKey.split("-").map(Number);
-      const clicked = new Date(y, m - 1, d);
-      if (!fechaInicioSel || (fechaInicioSel && fechaFinSel)) {
-        fechaInicioSel = clicked;
-        fechaFinSel = null;
-      } else if (clicked <= fechaInicioSel) {
-        fechaInicioSel = clicked;
-        fechaFinSel = null;
-      } else {
-        fechaFinSel = clicked;
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (!fechaInicio || (fechaInicio && fechaFin) || dt <= fechaInicio) { fechaInicio = dt; fechaFin = null; }
+      else { fechaFin = dt; }
+      if (fechaInicio && fechaFin) renderCalendario40Dias();
+    }
+
+    function confirmarCotizacionDemo() {
+      const c = calcularCotizacion(propActual);
+      alert(`lovetravel.lat\n${propActual.nombre}\nPaquete: ${c.paq.label}\nHuéspedes: ${c.huespedes}\nTotal: $${c.totalUsd.toFixed(2)}\nReserva: $${c.reservaUsd.toFixed(2)}`);
+    }
+
+    function abrirModalAdmin() { document.getElementById("adminBackdrop").classList.add("open"); }
+    function cerrarModalAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
+
+    async function loginAdminBackend() {
+      const msg = document.getElementById("admLoginMsg");
+      msg.textContent = "Conectando...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "authLogin", id_usuario: document.getElementById("admUser").value.trim(), pin: document.getElementById("admPin").value.trim() })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Error");
+        sessionToken = data.session_token;
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        renderAdminLista();
+      } catch (e) { msg.textContent = e.message; }
+    }
+
+    function entrarAdminLocal() {
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanelBox").style.display = "block";
+      renderAdminLista();
+    }
+
+    function nuevoFormularioAdmin() {
+      document.getElementById("admEditId").value = "";
+      borradorFotos = [];
+      document.getElementById("admAvifThumbs").innerHTML = "";
+      document.getElementById("admAvifStatus").textContent = "";
+    }
+
+    async function procesarFotosAvif(fileList) {
+      const files = Array.from(fileList || []);
+      const status = document.getElementById("admAvifStatus");
+      const thumbs = document.getElementById("admAvifThumbs");
+      status.textContent = `Convirtiendo ${files.length} foto(s)...`;
+      for (const file of files) {
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, 1400 / bmp.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(bmp.width * scale);
+        canvas.height = Math.round(bmp.height * scale);
+        canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+
+        let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
+        let fmt = "AVIF";
+        if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78)); fmt = "WEBP"; }
+        if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82)); fmt = "JPEG"; }
+
+        const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
+        borradorFotos.push(dataUrl);
+        const kb = (blob.size / 1024).toFixed(0);
+        thumbs.innerHTML += `<div class="avif-thumb"><img src="${dataUrl}" /><div>${fmt} ${kb}KB</div></div>`;
       }
-      renderCalendario40Dias();
-      renderHabitacionesModal();
+      status.textContent = `${borradorFotos.length} foto(s) optimizadas listas.`;
     }
 
-    function renderHabitacionesModal() {
-      const noches = nochesSeleccionadas();
-      document.getElementById("roomsHeading").textContent = `Habitaciones Disponibles (${noches} noche${noches === 1 ? "" : "s"}):`;
-      const list = document.getElementById("roomsList");
-      list.innerHTML = posadaActual.habitaciones.map(h => {
-        const total = h.precio * noches;
-        const abono = (total * 0.5).toFixed(2).replace(".", ",");
-        const sel = h.id === habitacionSeleccionadaId;
-        return `
-          <div class="room-card ${sel ? "selected" : ""}">
-            <img src="${h.imagen}" alt="${h.nombre}" />
-            <div>
-              <div class="room-title">${h.nombre}</div>
-              <div class="room-avail" style="color:${h.estadoColor};">${h.estado}</div>
-              <div class="room-amenities">${h.detalle}</div>
-              <div class="room-bottom">
-                <div class="room-price">
-                  <strong>$${h.precio}</strong> / noche · Total ${noches} noche${noches === 1 ? "" : "s"}: <strong>$${total}</strong>
-                  <br><span class="room-abono">Abono 50%: $${abono} para reservar</span>
-                </div>
-                <button type="button" class="btn ${sel ? "btn-primary" : "btn-outline"} btn-sm" onclick="elegirHabitacion('${h.id}')">
-                  ${sel ? "Seleccionada" : "Seleccionar Habitación"}
-                </button>
-              </div>
-            </div>
+    async function guardarPropiedadAdmin() {
+      const editId = document.getElementById("admEditId").value.trim();
+      const paquetes = document.getElementById("admPaquetes").value.split("\n").map(l => {
+        const [label, precioUsd, noches] = l.split("|");
+        return label ? { label: label.trim(), precioUsd: Number(precioUsd) || 0, noches: Number(noches) || 1 } : null;
+      }).filter(Boolean);
+      const habilidades = document.getElementById("admHabilidades").value.split(",").map(s => s.trim()).filter(Boolean);
+      const reglas = document.getElementById("admReglas").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
+      const habitaciones = document.getElementById("admHabitaciones").value.split("\n").slice(0, 5).map((l, i) => {
+        const [nombre, precio, detalle] = l.split("|");
+        return nombre ? { id: `HAB-${Date.now()}-${i}`, nombre: nombre.trim(), estado: "Disponible", estadoColor: "#166534", detalle: (detalle || "").trim(), precio: Number(precio) || 0, imagen: borradorFotos[0] || "" } : null;
+      }).filter(Boolean);
+
+      const prop = {
+        id: editId || ("PROP-" + Date.now()),
+        tipo: document.getElementById("admTipo").value,
+        nombre: document.getElementById("admNombre").value.trim(),
+        zona: document.getElementById("admZona").value.trim(),
+        ubicacion: `${document.getElementById("admZona").value.trim()}, La Guaira, Venezuela`,
+        distancia: document.getElementById("admZona").value.trim(),
+        rating: 4.9,
+        resenas: 1,
+        capacidadMax: Number(document.getElementById("admCapBase").value) || 10,
+        disponibleEstaSemana: true,
+        badge: { tipo: "ok", texto: "Disponible hoy" },
+        contrato: {
+          capacidadBase: Number(document.getElementById("admCapBase").value) || 10,
+          recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30,
+          aplicaRecargoSobreBase: true,
+          reservaTipo: document.getElementById("admReservaTipo").value,
+          reservaValor: Number(document.getElementById("admReservaValor").value) || 50,
+          minimoNoches: 1
+        },
+        paquetes,
+        tasasPagos,
+        reglas,
+        habilidades,
+        beneficios: mapearBeneficios(habilidades),
+        horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM",
+        horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM",
+        precioNoche: paquetes[0]?.precioUsd || 80,
+        imagen: borradorFotos[0] || "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
+        galeria: borradorFotos.length ? borradorFotos.slice() : ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"],
+        diasAgotados: [],
+        diasUltimas: [],
+        habitaciones
+      };
+
+      const idx = propiedades.findIndex(x => x.id === prop.id);
+      if (idx >= 0) propiedades[idx] = prop;
+      else propiedades.unshift(prop);
+      guardarCatalogo();
+      aplicarFiltros();
+      renderAdminLista();
+
+      if (sessionToken) {
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "guardarPropiedad", session_token: sessionToken, propiedad: prop })
+          });
+        } catch (_) {}
+      }
+      alert("Propiedad guardada.");
+    }
+
+    async function eliminarPropiedad(id) {
+      propiedades = propiedades.filter(p => p.id !== id);
+      guardarCatalogo();
+      aplicarFiltros();
+      renderAdminLista();
+      if (sessionToken) {
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "eliminarPropiedad", session_token: sessionToken, id_posada: id })
+          });
+        } catch (_) {}
+      }
+    }
+
+    function renderAdminLista() {
+      const box = document.getElementById("admListaPropiedades");
+      if (!propiedades.length) { box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin propiedades.</div>`; return; }
+      box.innerHTML = propiedades.map(p => `
+        <div class="admin-item">
+          <div>
+            <strong style="font-size:13px;">${p.nombre}</strong>
+            <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}</div>
           </div>
-        `;
-      }).join("");
+          <button type="button" class="btn btn-danger btn-sm" onclick="eliminarPropiedad('${p.id}')">Eliminar</button>
+        </div>
+      `).join("");
     }
 
-    function elegirHabitacion(habId) {
-      habitacionSeleccionadaId = habId;
-      renderHabitacionesModal();
-    }
-
-    function continuarReserva() {
-      if (!posadaActual) return;
-      const hab = posadaActual.habitaciones.find(h => h.id === habitacionSeleccionadaId) || posadaActual.habitaciones[0];
-      const noches = nochesSeleccionadas();
-      const total = hab.precio * noches;
-      const abono = (total * 0.5).toFixed(2);
-      alert(
-        `Resumen preliminar — lovetravel.lat\n\n` +
-        `Posada: ${posadaActual.nombre}\n` +
-        `Habitación: ${hab.nombre}\n` +
-        `Noches: ${noches}\n` +
-        `Total: $${total} USD\n` +
-        `Abono 50%: $${abono} USD (Pago Móvil Mercantil o Binance Pay USDT)`
-      );
-    }
-
-    renderPosadas(POSADAS_DEMO);
+    cargarCatalogo();
+    aplicarFiltros();
   </script>
 </body>
 </html>
