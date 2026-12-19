@@ -24,6 +24,7 @@
       --sold-bg: #fee2e2;
       --sold-text: #dc2626;
       --sel-bg: #3b9aa6;
+      --preview-bg: rgba(59, 154, 166, 0.22);
       --radius: 14px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
@@ -260,16 +261,24 @@
 
     .modal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
     .cal-panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
+    .cal-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .months-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
     .month-box h4 { text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
     .dow-row, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
     .dow-row span { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
-    .day-cell { height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+    .day-cell {
+      height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; user-select: none; transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .day-cell:not(.empty):not(.sold):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(59, 154, 166, 0.45); }
     .day-cell.empty { cursor: default; }
     .day-cell.avail { background: var(--avail-bg); color: var(--avail-text); }
     .day-cell.low { background: var(--low-bg); color: var(--low-text); }
     .day-cell.sold { background: var(--sold-bg); color: var(--sold-text); text-decoration: line-through; cursor: not-allowed; }
+    .day-cell.preview { background: var(--preview-bg) !important; color: var(--navy) !important; }
     .day-cell.selected { background: var(--sel-bg) !important; color: #fff !important; }
+    .day-cell.endpoint { box-shadow: inset 0 0 0 2px #0f172a; }
     .date-summary-bar { margin-top: 12px; background: var(--primary); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
     .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
@@ -417,8 +426,11 @@
 
       <div class="modal-grid">
         <div class="cal-panel">
-          <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
-          <div class="months-grid" id="monthsContainer"></div>
+          <div class="cal-header-row">
+            <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ltResetRango()">Limpiar rango</button>
+          </div>
+          <div class="months-grid" id="monthsContainer" onmouseleave="ltHoverFecha(null)"></div>
           <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas</div>
           <div class="cal-legend">
             <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);"></i> Disponible</span>
@@ -466,7 +478,7 @@
 
           <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
             <button type="button" class="btn btn-outline" onclick="ltCerrarModal()">Cerrar</button>
-            <button type="button" class="btn btn-primary" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
+            <button type="button" class="btn btn-primary" id="btnEnviarCot" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
           </div>
         </div>
       </div>
@@ -690,7 +702,23 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
     let ltHabActualId = null;
     let ltFechaInicio = null;
     let ltFechaFin = null;
+    let ltFechaHover = null;
+    let ltBloqueosRemotos = new Map();
     let ltBorradorFotos = [];
+
+    function ltIsoLocal(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function ltParseIsoLocal(iso) {
+      const [y, m, d] = String(iso).split("-").map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      dt.setHours(0, 0, 0, 0);
+      return dt;
+    }
 
     function ltCargarTodo() {
       try {
@@ -868,8 +896,9 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
     });
 
     function ltDiasRangoSeleccionado() {
-      if (!ltFechaInicio || !ltFechaFin) return 0;
-      const diff = Math.round((ltFechaFin.getTime() - ltFechaInicio.getTime()) / 86400000);
+      if (!ltFechaInicio) return 0;
+      const fin = ltFechaFin || ltFechaInicio;
+      const diff = Math.round((fin.getTime() - ltFechaInicio.getTime()) / 86400000);
       return Math.max(1, diff + 1);
     }
 
@@ -935,7 +964,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       if (!ltPropActual) return;
       const c = ltCalcularCotizacion(ltPropActual);
       const resEl = document.getElementById("cotResultado");
-      const btn = document.querySelector('#modalBackdrop .btn-primary');
+      const btn = document.getElementById("btnEnviarCot");
 
       if (c.aCotizarAsesor) {
         resEl.innerHTML = `
@@ -958,6 +987,22 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       `;
     }
 
+    async function ltSincronizarBloqueosRemotos(idPosada) {
+      ltBloqueosRemotos = new Map();
+      try {
+        const res = await fetch(`${LT_API_URL}?action=disponibilidad&id_posada=${encodeURIComponent(idPosada)}`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.bloqueos)) {
+          data.bloqueos.forEach(b => {
+            if (!b.fecha) return;
+            const est = String(b.estado || "").toUpperCase();
+            ltBloqueosRemotos.set(String(b.fecha), est === "RESERVADO" ? "sold" : "low");
+          });
+          if (ltPropActual && ltPropActual.id === idPosada) ltRenderCalendario40Dias();
+        }
+      } catch (_) {}
+    }
+
     function ltAbrirModal(id) {
       ltPropActual = ltPropiedades.find(p => p.id === id);
       if (!ltPropActual) return;
@@ -965,6 +1010,7 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       ltFechaInicio = new Date(hoy.getTime() + 86400000);
       ltFechaFin = new Date(hoy.getTime() + 3 * 86400000);
+      ltFechaHover = null;
 
       document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
       document.getElementById("modalTitle").textContent = ltPropActual.nombre;
@@ -1005,59 +1051,105 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
       ltRenderCalendario40Dias();
       ltRenderCotizacion();
       document.getElementById("modalBackdrop").classList.add("open");
+      ltSincronizarBloqueosRemotos(ltPropActual.id);
     }
 
-    function ltCerrarModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function ltCerrarModal() {
+      ltFechaHover = null;
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function ltResetRango() {
+      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      ltFechaInicio = new Date(hoy.getTime() + 86400000);
+      ltFechaFin = null;
+      ltFechaHover = null;
+      ltRenderCalendario40Dias();
+      ltRenderCotizacion();
+    }
+
+    function ltHoverFecha(iso) {
+      if (!ltFechaInicio || ltFechaFin) return;
+      if (ltFechaHover === iso) return;
+      ltFechaHover = iso;
+      ltRenderCalendario40Dias();
+    }
 
     function ltRenderCalendario40Dias() {
       const cont = document.getElementById("monthsContainer");
+      if (!cont || !ltPropActual) return;
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       const diasMap = new Map();
       const mesesMap = new Map();
+
       for (let i = 0; i < 40; i++) {
         const d = new Date(hoy.getTime() + i * 86400000);
-        const k = d.toISOString().slice(0, 10);
+        const k = ltIsoLocal(d);
         let estado = "avail";
         if ((ltPropActual.diasAgotados || []).includes(i)) estado = "sold";
         else if ((ltPropActual.diasUltimas || []).includes(i)) estado = "low";
+        if (ltBloqueosRemotos.has(k)) {
+          const rem = ltBloqueosRemotos.get(k);
+          if (rem === "sold") estado = "sold";
+          else if (estado === "avail") estado = "low";
+        }
         diasMap.set(k, { d, estado });
         const mk = `${d.getFullYear()}-${d.getMonth()}`;
         if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
       }
+
       const meses = Array.from(mesesMap.values()).slice(0, 2);
       const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+      const finEfectivo = ltFechaFin || (ltFechaHover ? ltParseIsoLocal(ltFechaHover) : null);
+
       cont.innerHTML = meses.map(m => {
         const firstDow = new Date(m.year, m.month, 1).getDay();
         const total = new Date(m.year, m.month + 1, 0).getDate();
         let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
         for (let day = 1; day <= total; day++) {
-          const dObj = new Date(m.year, m.month, day);
-          const k = dObj.toISOString().slice(0, 10);
+          const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
+          const k = ltIsoLocal(dObj);
           const info = diasMap.get(k);
           if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
-          const sel = ltFechaInicio && ltFechaFin && dObj >= ltFechaInicio && dObj <= ltFechaFin;
-          cells += `<div class="day-cell ${info.estado} ${sel ? "selected" : ""}" onclick="ltPickFecha('${k}','${info.estado}')">${day}</div>`;
+
+          let selCls = "";
+          if (ltFechaInicio && !ltFechaFin && dObj.getTime() === ltFechaInicio.getTime()) {
+            selCls = "selected endpoint";
+          } else if (ltFechaInicio && finEfectivo) {
+            const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo;
+            const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio;
+            if (dObj >= minD && dObj <= maxD) {
+              selCls = ltFechaFin ? "selected" : "preview";
+              if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint";
+            }
+          }
+
+          const clickAttr = info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`;
+          cells += `<div class="day-cell ${info.estado} ${selCls}" ${clickAttr}>${day}</div>`;
         }
         return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
       }).join("");
-      document.getElementById("dateSummaryBar").textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")}`;
+
+      const bar = document.getElementById("dateSummaryBar");
+      if (!ltFechaInicio) bar.textContent = "Selecciona fechas";
+      else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
+      else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
     }
 
     function ltPickFecha(iso, estado) {
       if (estado === "sold") return;
-      const [y, m, d] = iso.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt <= ltFechaInicio) {
+      const dt = ltParseIsoLocal(iso);
+      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) {
         ltFechaInicio = dt;
         ltFechaFin = null;
+        ltFechaHover = null;
       } else {
         ltFechaFin = dt;
-      }
-      if (ltFechaInicio && ltFechaFin) {
+        ltFechaHover = null;
         ltSincronizarPlanPorDias();
-        ltRenderCalendario40Dias();
-        ltRenderCotizacion();
       }
+      ltRenderCalendario40Dias();
+      ltRenderCotizacion();
     }
 
     async function ltEnviarSolicitudCotizacion() {
@@ -1068,7 +1160,12 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         msgEl.textContent = "Por favor coloca tu nombre y tu número de WhatsApp para enviar la cotización.";
         return;
       }
+      if (!ltFechaInicio) {
+        msgEl.textContent = "Selecciona al menos una fecha en el calendario.";
+        return;
+      }
       msgEl.textContent = "";
+      const finEfectivo = ltFechaFin || ltFechaInicio;
       const c = ltCalcularCotizacion(ltPropActual);
       const nueva = {
         id: "COT-" + Date.now(),
@@ -1078,10 +1175,10 @@ Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</te
         whatsappOriginal: wa,
         propiedadId: ltPropActual.id,
         propiedadNombre: ltPropActual.nombre,
-        checkin: ltFechaInicio.toISOString().slice(0, 10),
-        checkout: ltFechaFin.toISOString().slice(0, 10),
+        checkin: ltIsoLocal(ltFechaInicio),
+        checkout: ltIsoLocal(finEfectivo),
         checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
-        checkoutLabel: ltFechaFin.toLocaleDateString("es-VE"),
+        checkoutLabel: finEfectivo.toLocaleDateString("es-VE"),
         dias: c.dias,
         aCotizarAsesor: c.aCotizarAsesor,
         paquete: c.paq.label,
