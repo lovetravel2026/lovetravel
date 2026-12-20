@@ -168,18 +168,19 @@ body {
   border-radius: 999px;
   padding: 6px 6px 6px 14px;
   width: 100%;
-  max-width: 860px;
+  max-width: 1120px;
   display: grid;
-  grid-template-columns: 1.4fr 1.1fr 0.9fr auto;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr 0.95fr 0.75fr auto;
   gap: 6px;
   box-shadow: 0 12px 35px rgba(0,0,0,0.22);
   position: relative;
 }
-.search-field { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-right: 1px solid var(--border); text-align: left; cursor: pointer; }
+.search-field { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-right: 1px solid var(--border); text-align: left; cursor: pointer; min-width: 0; }
 .search-field:last-of-type { border-right: none; }
-.search-field input, .search-field select { border: none; outline: none; width: 100%; font-size: 13px; color: var(--text); background: transparent; font-family: inherit; }
+.search-field > div { width: 100%; min-width: 0; }
+.search-field input, .search-field select { border: none; outline: none; width: 100%; font-size: 12.5px; color: var(--text); background: transparent; font-family: inherit; }
 .search-field label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-.search-bar .btn { border-radius: 999px; padding: 10px 20px; }
+.search-bar .btn { border-radius: 999px; padding: 10px 18px; }
 
 .hero-cal-pop {
   display: none;
@@ -424,7 +425,12 @@ body {
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 .token-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
 
-@media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, 1fr); } .modal-grid, .admin-layout { grid-template-columns: 1fr; } }
+@media (max-width: 1040px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .search-bar { grid-template-columns: repeat(2, 1fr); border-radius: 18px; }
+  .search-field { border-right: none; border-bottom: 1px solid var(--border); }
+  .modal-grid, .admin-layout { grid-template-columns: 1fr; }
+}
 @media (max-width: 680px) {
   .search-bar { grid-template-columns: 1fr; border-radius: 18px; }
   .grid { grid-template-columns: 1fr; }
@@ -468,8 +474,32 @@ body {
   <form class="search-bar" onsubmit="event.preventDefault(); ltAplicarFiltros();">
     <div class="search-field">
       <div>
-        <label for="searchInput">Destino, Casa o Posada</label>
-        <input id="searchInput" type="text" placeholder="Ej: Camurí Grande, Chuspa, piscina..." />
+        <label for="searchInput">Buscar</label>
+        <input id="searchInput" type="text" placeholder="Casa, posada, piscina..." />
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label for="estadoFilter">Estado</label>
+        <select id="estadoFilter" onchange="ltOnEstadoChange()">
+          <option value="">Todos los estados</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label for="municipioFilter">Municipio</label>
+        <select id="municipioFilter" onchange="ltOnMunicipioChange()" disabled>
+          <option value="">Todos los municipios</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label for="sectorFilter">Sector / Zona</label>
+        <select id="sectorFilter" onchange="ltAplicarFiltros()" disabled>
+          <option value="">Todos los sectores</option>
+        </select>
       </div>
     </div>
     <div class="search-field" onclick="ltToggleHeroCalendario(event)">
@@ -507,7 +537,7 @@ body {
 
 <main class="container" id="catalogo">
   <div class="section-head">
-    <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real en La Guaira</span></div>
+    <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real</span></div>
     <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
   </div>
 
@@ -693,13 +723,23 @@ body {
                   </select>
                 </div>
                 <div class="field">
-                  <label for="admZona">Zona / Sector</label>
-                  <input id="admZona" placeholder="Camurí Grande" required />
+                  <label for="admNombre">Nombre del proveedor / propiedad</label>
+                  <input id="admNombre" placeholder="Ej: Casa Camurí Grande - La Guaira" required />
                 </div>
               </div>
-              <div class="field">
-                <label for="admNombre">Nombre del proveedor / propiedad</label>
-                <input id="admNombre" placeholder="Ej: Casa Camurí Grande - La Guaira" required />
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="admEstado">Estado</label>
+                  <select id="admEstado" onchange="ltOnAdminEstadoChange()"></select>
+                </div>
+                <div class="field">
+                  <label for="admMunicipio">Municipio</label>
+                  <select id="admMunicipio" onchange="ltOnAdminMunicipioChange()"></select>
+                </div>
+                <div class="field">
+                  <label for="admZona">Sector / Zona</label>
+                  <input id="admZona" placeholder="Camurí Grande" required />
+                </div>
               </div>
               <div class="form-row">
                 <div class="field">
@@ -827,8 +867,8 @@ body {
     </div>
   </div>
 </div>
-<script>
-const LT_API_URL = "https://script.google.com/macros/s/AKfycbyYDQwkHI38Q0eB5o5-C3yeqWxMuJjcphp4vurOwSL6l5xNmmBvtt2VXffJwzj7iH1GUQ/exec";
+  <script>
+const LT_API_URL = "https://script.google.com/macros/s/AKfycbxTmFQse9ishJu9oD9c9hsLXQ_4rYc92x4W_Rf5wORIk5xWX0H_YKRvAIKBM-rfgOPxfQ/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
 const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
 const LT_DOCS_KEY = "LOVETRAVEL_DOCUMENTOS_V1";
@@ -836,6 +876,69 @@ const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
 const LT_VENTANA_DIAS = 40;
 const LT_MAX_FOTOS_TIRAS = 3;
+
+const LT_GEO_VZLA = {
+  "La Guaira": {
+    "Vargas": ["Camurí Grande", "Chuspa", "Caruao", "Los Caracas", "Macuto", "Catia La Mar", "Naiguatá", "Galipán"]
+  },
+  "Distrito Capital": {
+    "Libertador": ["Altamira / Este", "Sabana Grande", "La Candelaria", "Caricuao", "Galipán"]
+  },
+  "Miranda": {
+    "Brión": ["Higuerote", "Carenero", "Tacarigua"],
+    "Páez": ["Río Chico", "San José de Barlovento"],
+    "El Hatillo": ["El Hatillo", "La Unión"],
+    "Baruta": ["Las Mercedes", "El Cafetal"]
+  },
+  "Aragua": {
+    "Mario Briceño Iragorry": ["El Limón"],
+    "Ocumare de la Costa de Oro": ["Ocumare", "Cata", "Cuyagua"],
+    "Girardot": ["Maracay", "Choroní"]
+  },
+  "Nueva Esparta": {
+    "Mariño": ["Porlamar"],
+    "Maneiro": ["Pampatar", "Playa El Ángel"],
+    "Antolín del Campo": ["Playa Parguito", "El Agua"],
+    "Gómez": ["Juan Griego", "Playa Caribe"]
+  },
+  "Anzoátegui": {
+    "Urbaneja": ["Lechería", "El Morro"],
+    "Simón Bolívar": ["Barcelona"],
+    "Sotillo": ["Puerto La Cruz", "Mochima"]
+  },
+  "Sucre": {
+    "Sucre": ["Cumaná", "Mochima"],
+    "Bermúdez": ["Carúpano", "Playa Medina"]
+  },
+  "Falcón": {
+    "Carirubana": ["Punto Fijo"],
+    "Los Taques": ["Amuay", "Villa Marina"],
+    "Silva": ["Tucacas", "Cayo Sal"],
+    "Monseñor Iturriza": ["Chichiriviche"]
+  },
+  "Mérida": {
+    "Libertador": ["Mérida Centro", "Tabay"],
+    "Rangel": ["Mucuchíes", "Apartaderos"]
+  },
+  "Carabobo": {
+    "Puerto Cabello": ["Patanemo", "Isla Larga"],
+    "Valencia": ["Naguanagua", "San Diego"]
+  },
+  "Zulia": {
+    "Maracaibo": ["Bella Vista", "El Milagro"]
+  },
+  "Lara": {
+    "Iribarren": ["Barquisimeto"],
+    "Morán": ["El Tocuyo"]
+  },
+  "Táchira": {
+    "San Cristóbal": ["Barrio Obrero", "La Concordia"]
+  },
+  "Bolívar": {
+    "Caroní": ["Puerto Ordaz", "San Félix"],
+    "Heres": ["Ciudad Bolívar"]
+  }
+};
 
 const LT_TASAS = {
   EURO: Number(localStorage.getItem(LT_TASA_EURO_KEY)) || 1180,
@@ -846,6 +949,8 @@ const LT_DEMOS_INICIALES = [
   {
     id: "PROP-CAMURI-01",
     tipo: "casa",
+    estado: "La Guaira",
+    municipio: "Vargas",
     nombre: "Casa Camurí Grande - La Guaira",
     zona: "Camurí Grande",
     ubicacion: "Camurí Grande, Edo. La Guaira (a pocos metros del río Camurí Grande)",
@@ -897,6 +1002,8 @@ const LT_DEMOS_INICIALES = [
   {
     id: "POS-01",
     tipo: "posada",
+    estado: "La Guaira",
+    municipio: "Vargas",
     nombre: "Posada Casa del Mar - Chuspa",
     zona: "Chuspa",
     ubicacion: "Frente al Mar, Chuspa, La Guaira",
@@ -974,6 +1081,85 @@ let ltBorradorFotos = [];
 let ltHabFotosMap = new Map();
 let ltFiltroCheckin = null;
 let ltFiltroCheckout = null;
+
+function ltPoblarGeoSelects() {
+  const estados = Object.keys(LT_GEO_VZLA).map(s => s.trim()).sort((a, b) => a.localeCompare(b, "es"));
+  const fEst = document.getElementById("estadoFilter");
+  const aEst = document.getElementById("admEstado");
+  if (fEst) {
+    fEst.innerHTML = `<option value="">Todos los estados</option>` + estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join("");
+  }
+  if (aEst) {
+    aEst.innerHTML = estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join("");
+    ltOnAdminEstadoChange();
+  }
+}
+
+function ltOnEstadoChange() {
+  const est = document.getElementById("estadoFilter")?.value || "";
+  const munSel = document.getElementById("municipioFilter");
+  const secSel = document.getElementById("sectorFilter");
+  if (!munSel || !secSel) return;
+
+  if (!est || !LT_GEO_VZLA[est]) {
+    munSel.innerHTML = `<option value="">Todos los municipios</option>`;
+    munSel.disabled = true;
+    secSel.innerHTML = `<option value="">Todos los sectores</option>`;
+    secSel.disabled = true;
+    ltAplicarFiltros();
+    return;
+  }
+
+  const munKeys = Object.keys(LT_GEO_VZLA[est]);
+  munSel.innerHTML = `<option value="">Todos los municipios</option>` + munKeys.map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
+  munSel.disabled = false;
+  secSel.innerHTML = `<option value="">Todos los sectores</option>`;
+  secSel.disabled = true;
+  ltAplicarFiltros();
+}
+
+function ltOnMunicipioChange() {
+  const est = document.getElementById("estadoFilter")?.value || "";
+  const mun = document.getElementById("municipioFilter")?.value || "";
+  const secSel = document.getElementById("sectorFilter");
+  if (!secSel) return;
+
+  const entry = est && LT_GEO_VZLA[est]
+    ? Object.entries(LT_GEO_VZLA[est]).find(([k]) => k.trim() === mun)
+    : null;
+
+  const sectoresFromGeo = entry ? entry[1] : [];
+  const sectoresFromProps = ltPropiedades
+    .filter(p => (!est || (p.estado || "La Guaira") === est) && (!mun || (p.municipio || "Vargas") === mun))
+    .map(p => p.zona)
+    .filter(Boolean);
+
+  const sectores = Array.from(new Set([...sectoresFromGeo, ...sectoresFromProps]));
+  secSel.innerHTML = `<option value="">Todos los sectores</option>` + sectores.map(s => `<option value="${ltEscapeAttr(s)}">${s}</option>`).join("");
+  secSel.disabled = !mun && !sectores.length;
+  ltAplicarFiltros();
+}
+
+function ltOnAdminEstadoChange() {
+  const est = document.getElementById("admEstado")?.value || "La Guaira";
+  const munSel = document.getElementById("admMunicipio");
+  if (!munSel || !LT_GEO_VZLA[est]) return;
+  const munKeys = Object.keys(LT_GEO_VZLA[est]);
+  munSel.innerHTML = munKeys.map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
+  ltOnAdminMunicipioChange();
+}
+
+function ltOnAdminMunicipioChange() {
+  const est = document.getElementById("admEstado")?.value || "La Guaira";
+  const mun = document.getElementById("admMunicipio")?.value || "";
+  const zonaInput = document.getElementById("admZona");
+  const entry = LT_GEO_VZLA[est]
+    ? Object.entries(LT_GEO_VZLA[est]).find(([k]) => k.trim() === mun)
+    : null;
+  if (zonaInput && !zonaInput.value && entry && entry[1]?.[0]) {
+    zonaInput.placeholder = `Ej: ${entry[1][0]}`;
+  }
+}
 
 function ltIsoLocal(dateObj) {
   const y = dateObj.getFullYear();
@@ -1090,7 +1276,7 @@ function ltActualizarUiTasaEuro() {
   }
 }
 
-function ltGuardarTasaEuroBcv() {
+async function ltGuardarTasaEuroBcv() {
   const raw = Number(document.getElementById("admTasaEuroBcv").value);
   const status = document.getElementById("admTasaStatus");
   if (!raw || raw <= 0) { status.textContent = "Ingresa una tasa válida mayor a 0."; return; }
@@ -1098,7 +1284,27 @@ function ltGuardarTasaEuroBcv() {
   localStorage.setItem(LT_TASA_EURO_KEY, String(raw));
   ltActualizarUiTasaEuro();
   if (ltPropActual) ltRenderCotizacion();
-  status.textContent = `Tasa Euro BCV actualizada a ${raw.toFixed(2)} Bs.`;
+
+  status.textContent = "Guardando tasa en Sheets...";
+  try {
+    const res = await fetch(LT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "guardarConfig",
+        pin: LT_ADMIN_KEY_TEMP,
+        config: { tasa_bcv: raw }
+      })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      status.textContent = `Tasa Euro BCV (${raw.toFixed(2)} Bs) guardada en Sheets para móviles.`;
+    } else {
+      status.textContent = `Guardada local, pero Sheets respondió: ${data?.error || "error"}`;
+    }
+  } catch (err) {
+    status.textContent = `Guardada local; falló el envío a Sheets: ${err.message || err}`;
+  }
 }
 
 function ltAbrirModalAdmin() {
@@ -1437,7 +1643,7 @@ function ltMoverCardCarrusel(ev, id, dir) {
 }
 
 function ltRenderCatalogo(lista) {
-  document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"} (La Guaira)`;
+  document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"}`;
   document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
   const grid = document.getElementById("posadasGrid");
   if (!lista.length) {
@@ -1469,7 +1675,7 @@ function ltRenderCatalogo(lista) {
         </div>
         <div class="card-body">
           <div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div>
-          <div class="card-sub">${ubicHtml} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
+          <div class="card-sub">${ubicHtml} · ${p.estado || "La Guaira"} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
           <div class="card-skills">${skills}</div>
           <div class="card-meta-row">
             <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
@@ -1490,12 +1696,19 @@ function ltRenderCatalogo(lista) {
 
 function ltAplicarFiltros() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const estFiltro = document.getElementById("estadoFilter")?.value || "";
+  const munFiltro = document.getElementById("municipioFilter")?.value || "";
+  const secFiltro = document.getElementById("sectorFilter")?.value || "";
   const huespedesFiltro = Number(document.getElementById("guestsInput")?.value || 1);
+
   const filtradas = ltPropiedades.filter(p => {
     if (q) {
-      const txt = `${p.nombre} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
+      const txt = `${p.nombre} ${p.estado || ""} ${p.municipio || ""} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
       if (!txt.includes(q)) return false;
     }
+    if (estFiltro && (p.estado || "La Guaira") !== estFiltro) return false;
+    if (munFiltro && (p.municipio || "Vargas") !== munFiltro) return false;
+    if (secFiltro && (p.zona || "").toLowerCase() !== secFiltro.toLowerCase()) return false;
     if (huespedesFiltro > 1 && Number(p.capacidadMax || 10) < huespedesFiltro && p.tipo === "posada") return false;
     if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
     if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
@@ -1790,7 +2003,7 @@ function ltAbrirModal(id) {
   ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout)) ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
   ltFechaHover = null;
 
-  document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
+  document.getElementById("modalBreadcrumb").textContent = `Inicio > ${ltPropActual.estado || "La Guaira"} > ${ltPropActual.municipio || "Vargas"} > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
   document.getElementById("modalTitle").textContent = ltPropActual.nombre;
   const mapLink = ltPropActual.ubicacionUrl
     ? ` · <a href="${ltEscapeAttr(ltPropActual.ubicacionUrl)}" target="_blank" rel="noopener">Ver ubicación en mapa ↗</a>`
@@ -1983,6 +2196,7 @@ async function ltEnviarSolicitudCotizacion() {
   try {
     const res = await fetch(LT_API_URL, {
       method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva })
     });
     const data = await res.json();
@@ -2147,6 +2361,8 @@ function ltNuevoFormularioAdmin() {
   document.getElementById("admFormTitulo").textContent = "1. Registrar Proveedor";
   document.getElementById("admTipo").value = "casa";
   document.getElementById("admNombre").value = "";
+  document.getElementById("admEstado").value = "La Guaira";
+  ltOnAdminEstadoChange();
   document.getElementById("admZona").value = "";
   document.getElementById("admUbicacionRef").value = "";
   document.getElementById("admUbicacionUrl").value = "";
@@ -2192,6 +2408,8 @@ async function ltConvertirAvifDesdeInput() {
 async function ltGuardarPropiedadAdmin() {
   const editId = document.getElementById("admEditId").value.trim();
   const tipo = document.getElementById("admTipo").value;
+  const estado = document.getElementById("admEstado")?.value || "La Guaira";
+  const municipio = document.getElementById("admMunicipio")?.value || "Vargas";
   const paquetes = Array.from(document.querySelectorAll("#admPlanesRows .plan-row-card")).map(row => {
     const label = row.querySelector(".plan-label")?.value.trim();
     const precioUsd = Number(row.querySelector(".plan-precio")?.value) || 0;
@@ -2262,9 +2480,11 @@ async function ltGuardarPropiedadAdmin() {
   const prop = {
     id: editId || ("PROP-" + Date.now()),
     tipo,
+    estado,
+    municipio,
     nombre: document.getElementById("admNombre").value.trim(),
     zona,
-    ubicacion: ubicacionRef || `${zona}, La Guaira, Venezuela`,
+    ubicacion: ubicacionRef || `${zona}, ${municipio}, ${estado}`,
     ubicacionUrl,
     distancia: ubicacionRef || zona,
     distribucion: {
@@ -2302,22 +2522,33 @@ async function ltGuardarPropiedadAdmin() {
     habitaciones
   };
 
+  let syncMsg = "Proveedor guardado localmente.";
   try {
     const res = await fetch(LT_API_URL, {
       method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop })
     });
     const data = await res.json();
     if (data && data.ok) {
       if (data.calendar_id) prop.calendar_id = data.calendar_id;
       if (data.proveedor_token) prop.proveedor_token = data.proveedor_token;
+      if (Array.isArray(data.galeria) && data.galeria.length) prop.galeria = data.galeria;
+      if (data.imagen) prop.imagen = data.imagen;
+      syncMsg = prop.proveedor_token
+        ? `Proveedor guardado en Sheets/Drive. Token APK: ${prop.proveedor_token}`
+        : "Proveedor guardado en Sheets/Drive.";
       const banner = document.getElementById("admTokenBanner");
       if (banner && prop.proveedor_token) {
         banner.style.display = "block";
         banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Sincronizado en Sheets.`;
       }
+    } else {
+      syncMsg = `Guardado local, pero Sheets respondió: ${data?.error || "error"}`;
     }
-  } catch (_) {}
+  } catch (err) {
+    syncMsg = `Guardado local; falló el envío a Sheets/Drive: ${err.message || err}`;
+  }
 
   const idx = ltPropiedades.findIndex(x => x.id === prop.id);
   if (idx >= 0) ltPropiedades[idx] = prop;
@@ -2327,7 +2558,7 @@ async function ltGuardarPropiedadAdmin() {
   ltAplicarFiltros();
   ltRenderAdminLista();
   ltNuevoFormularioAdmin();
-  alert(prop.proveedor_token ? `Proveedor guardado. Token APK: ${prop.proveedor_token}` : "Proveedor guardado.");
+  alert(syncMsg);
 }
 
 function ltEditarPropiedadAdmin(id) {
@@ -2336,6 +2567,9 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admEditId").value = p.id;
   document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`;
   document.getElementById("admTipo").value = p.tipo || "casa";
+  document.getElementById("admEstado").value = p.estado || "La Guaira";
+  ltOnAdminEstadoChange();
+  document.getElementById("admMunicipio").value = p.municipio || "Vargas";
   document.getElementById("admZona").value = p.zona || "";
   document.getElementById("admNombre").value = p.nombre || "";
   document.getElementById("admUbicacionRef").value = p.ubicacion || "";
@@ -2399,7 +2633,7 @@ function ltRenderAdminLista() {
   const editId = document.getElementById("admEditId")?.value || "";
   const items = ltPropiedades
     .map((p, idx) => ({ p, idx }))
-    .filter(({ p }) => !q || `${p.nombre} ${p.zona} ${p.tipo}`.toLowerCase().includes(q));
+    .filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.municipio || ""} ${p.zona} ${p.tipo}`.toLowerCase().includes(q));
 
   if (!items.length) {
     box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin proveedores registrados.</div>`;
@@ -2409,7 +2643,7 @@ function ltRenderAdminLista() {
     <div class="admin-item ${p.id === editId ? "editing" : ""}">
       <div>
         <strong style="font-size:13px;">${p.nombre}</strong>
-        <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}</div>
+        <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.estado || "La Guaira"} / ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}</div>
       </div>
       <div class="admin-item-actions">
         <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, -1)" title="Subir">↑</button>
@@ -2421,6 +2655,7 @@ function ltRenderAdminLista() {
   `).join("");
 }
 
+ltPoblarGeoSelects();
 ltCargarTodo();
 ltActualizarUiTasaEuro();
 ltAplicarFiltros();
