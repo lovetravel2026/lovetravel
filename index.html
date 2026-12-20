@@ -985,10 +985,10 @@ body {
       <div id="tabComodidades" class="tab-pane">
         <div class="form-row">
           <div class="form-box">
-            <h3 style="font-size:15px;">Crear Comodidades Reutilizables</h3>
+            <h3 style="font-size:15px;">Comodidades (Actuales y Creadas)</h3>
             <div class="form-row" style="grid-template-columns:1fr auto;">
               <div class="field">
-                <label for="admNuevaComodidad">Nombre de la comodidad</label>
+                <label for="admNuevaComodidad">Crear nueva comodidad</label>
                 <input id="admNuevaComodidad" placeholder="Ej: Jacuzzi climatizado, Muelle privado..." />
               </div>
               <div style="align-self:end;">
@@ -999,7 +999,7 @@ body {
           </div>
 
           <div class="form-box">
-            <h3 style="font-size:15px;">Crear Métodos de Pago (sin tocar código)</h3>
+            <h3 style="font-size:15px;">Métodos de Pago (Actuales y Creados)</h3>
             <div class="form-row">
               <div class="field">
                 <label for="admNuevoPagoNombre">Nombre del método</label>
@@ -1067,6 +1067,7 @@ const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
 const LT_DOCS_KEY = "LOVETRAVEL_DOCUMENTOS_V1";
 const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_COMODIDADES_KEY = "LT_COMODIDADES_CUSTOM_V1";
+const LT_COMODIDADES_ACTIVAS_KEY = "LT_COMODIDADES_LISTA_V2";
 const LT_METODOS_PAGO_KEY = "LT_METODOS_PAGO_CUSTOM_V1";
 const LT_ADMIN_ATTEMPTS_KEY = "LT_ADMIN_ATTEMPTS_V1";
 const LT_ADMIN_LOCK_KEY = "LT_ADMIN_LOCK_UNTIL_V1";
@@ -1088,6 +1089,8 @@ const LT_COMODIDADES_BASE = [
   "Frente al mar",
   "Cerca del río / playa"
 ];
+
+let LT_COMODIDADES_LISTA = [...LT_COMODIDADES_BASE];
 
 const LT_METODOS_PAGO_BASE = [
   { id: "EURO", nombre: "Pago Móvil (Tasa Euro BCV)", tipo: "EURO", factor: 1 },
@@ -1248,6 +1251,12 @@ function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
+function ltGuardarListaComodidades() {
+  localStorage.setItem(LT_COMODIDADES_ACTIVAS_KEY, JSON.stringify(LT_COMODIDADES_LISTA));
+  ltComodidadesCustom = LT_COMODIDADES_LISTA.slice();
+  localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom));
+}
+
 function ltCambiarVista(viewId, linkEl) {
   document.querySelectorAll("#mainNavLinks a").forEach(a => a.classList.remove("active"));
   if (linkEl) linkEl.classList.add("active");
@@ -1349,9 +1358,10 @@ function ltObtenerTodosMetodosPago() {
 function ltRenderComodidadesChecks(selectedSet) {
   const box = document.getElementById("admServiciosChecks");
   if (!box) return;
-  const all = Array.from(new Set([...LT_COMODIDADES_BASE, ...ltComodidadesCustom]));
-  const sel = selectedSet instanceof Set ? selectedSet : new Set(LT_COMODIDADES_BASE);
-  box.innerHTML = all.map(c => `<label class="amenity-pill"><input type="checkbox" value="${ltEscapeAttr(c)}" ${sel.has(c) ? "checked" : ""} /> ${c}</label>`).join("");
+  const sel = selectedSet instanceof Set ? selectedSet : new Set(LT_COMODIDADES_LISTA);
+  box.innerHTML = LT_COMODIDADES_LISTA.map(c =>
+    `<label class="amenity-pill"><input type="checkbox" value="${ltEscapeAttr(c)}" ${sel.has(c) ? "checked" : ""} /> ${ltEscapeAttr(c)}</label>`
+  ).join("");
 }
 
 function ltRenderPagosChecks(selectedSet) {
@@ -1359,22 +1369,45 @@ function ltRenderPagosChecks(selectedSet) {
   if (!box) return;
   const metodos = ltObtenerTodosMetodosPago();
   const sel = selectedSet instanceof Set ? selectedSet : new Set(metodos.map(m => m.nombre));
-  box.innerHTML = metodos.map(m => `<label><input type="checkbox" value="${ltEscapeAttr(m.nombre)}" ${sel.has(m.nombre) ? "checked" : ""} /> ${m.nombre}</label>`).join("");
+  box.innerHTML = metodos.map(m => `<label><input type="checkbox" value="${ltEscapeAttr(m.nombre)}" ${sel.has(m.nombre) ? "checked" : ""} /> ${ltEscapeAttr(m.nombre)}</label>`).join("");
 }
 
 function ltRenderAdminComodidadesYPagos() {
   const cBox = document.getElementById("admListaComodidadesCustom");
   if (cBox) {
-    cBox.innerHTML = ltComodidadesCustom.length
-      ? ltComodidadesCustom.map((c, i) => `<div class="admin-item"><span style="font-size:13px;font-weight:600;">${c}</span><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarComodidadCustom(${i})">Quitar</button></div>`).join("")
-      : `<div style="font-size:12px;color:var(--muted);">Aún no has creado comodidades extra.</div>`;
+    cBox.innerHTML = LT_COMODIDADES_LISTA.length
+      ? LT_COMODIDADES_LISTA.map((c, i) => `
+          <div class="admin-item">
+            <span style="font-size:13px;font-weight:600;">${ltEscapeAttr(c)}</span>
+            <div class="admin-item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ltEditarComodidad(${i})">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarComodidad(${i})">Eliminar</button>
+            </div>
+          </div>
+        `).join("")
+      : `<div style="font-size:12px;color:var(--muted);">No hay comodidades registradas.</div>`;
   }
+
   const pBox = document.getElementById("admListaMetodosPagoCustom");
   if (pBox) {
-    pBox.innerHTML = ltMetodosPagoCustom.length
-      ? ltMetodosPagoCustom.map((m, i) => `<div class="admin-item"><div><strong style="font-size:13px;">${m.nombre}</strong><div style="font-size:11px;color:var(--muted);">${m.tipo} · Factor ${Number(m.factor || 1).toFixed(2)}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarMetodoPagoCustom(${i})">Quitar</button></div>`).join("")
-      : `<div style="font-size:12px;color:var(--muted);">Aún no has creado métodos de pago extra.</div>`;
+    const todosPagos = ltObtenerTodosMetodosPago();
+    pBox.innerHTML = todosPagos.map((m, i) => {
+      const esBase = i < LT_METODOS_PAGO_BASE.length;
+      const customIdx = i - LT_METODOS_PAGO_BASE.length;
+      return `
+        <div class="admin-item">
+          <div>
+            <strong style="font-size:13px;">${ltEscapeAttr(m.nombre)}</strong>
+            <div style="font-size:11px;color:var(--muted);">${m.tipo} · Factor ${Number(m.factor || 1).toFixed(2)}${esBase ? " · Base" : ""}</div>
+          </div>
+          <div class="admin-item-actions">
+            ${esBase ? "" : `<button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarMetodoPagoCustom(${customIdx})">Eliminar</button>`}
+          </div>
+        </div>
+      `;
+    }).join("");
   }
+
   ltRenderComodidadesChecks(new Set(Array.from(document.querySelectorAll("#admServiciosChecks input:checked")).map(i => i.value)));
   ltRenderPagosChecks(new Set(Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value)));
   ltActualizarUiTasaEuro();
@@ -1384,14 +1417,34 @@ function ltAgregarComodidadCustom() {
   const inp = document.getElementById("admNuevaComodidad");
   const val = (inp?.value || "").trim();
   if (!val) return;
-  if (!ltComodidadesCustom.some(x => x.toLowerCase() === val.toLowerCase())) {
-    ltComodidadesCustom.push(val);
-    localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom));
+  if (!LT_COMODIDADES_LISTA.some(x => x.toLowerCase() === val.toLowerCase())) {
+    LT_COMODIDADES_LISTA.push(val);
+    ltGuardarListaComodidades();
   }
   inp.value = "";
   ltRenderAdminComodidadesYPagos();
 }
-function ltEliminarComodidadCustom(i) { ltComodidadesCustom.splice(i, 1); localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom)); ltRenderAdminComodidadesYPagos(); }
+
+function ltEditarComodidad(i) {
+  const actual = LT_COMODIDADES_LISTA[i];
+  if (!actual) return;
+  const nuevo = prompt("Modificar comodidad:", actual);
+  if (nuevo === null) return;
+  const limpio = nuevo.trim();
+  if (!limpio) return;
+  LT_COMODIDADES_LISTA[i] = limpio;
+  ltGuardarListaComodidades();
+  ltRenderAdminComodidadesYPagos();
+}
+
+function ltEliminarComodidad(i) {
+  const actual = LT_COMODIDADES_LISTA[i];
+  if (!actual) return;
+  if (!confirm(`¿Eliminar "${actual}" de la lista de comodidades?`)) return;
+  LT_COMODIDADES_LISTA.splice(i, 1);
+  ltGuardarListaComodidades();
+  ltRenderAdminComodidadesYPagos();
+}
 
 function ltAgregarMetodoPagoCustom() {
   const nombre = (document.getElementById("admNuevoPagoNombre")?.value || "").trim();
@@ -1412,7 +1465,7 @@ async function ltGuardarConfigCatalogoRemoto() {
   try {
     const res = await fetch(LT_API_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { tasa_bcv: Number(LT_TASAS.EURO) || 1180, comodidades_custom: ltComodidadesCustom, metodos_pago_custom: ltMetodosPagoCustom } })
+      body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { tasa_bcv: Number(LT_TASAS.EURO) || 1180, comodidades_custom: LT_COMODIDADES_LISTA, metodos_pago_custom: ltMetodosPagoCustom } })
     });
     const data = await res.json();
     if (st) st.textContent = data?.ok ? "Comodidades y métodos de pago guardados en Sheets." : `Error: ${data?.error || "fallo"}`;
@@ -1459,7 +1512,18 @@ function ltCargarTodo() {
   try { ltDocumentos = JSON.parse(localStorage.getItem(LT_DOCS_KEY) || "[]"); } catch (_) { ltDocumentos = []; }
   try { ltComodidadesCustom = JSON.parse(localStorage.getItem(LT_COMODIDADES_KEY) || "[]"); } catch (_) { ltComodidadesCustom = []; }
   try { ltMetodosPagoCustom = JSON.parse(localStorage.getItem(LT_METODOS_PAGO_KEY) || "[]"); } catch (_) { ltMetodosPagoCustom = []; }
-  ltRenderComodidadesChecks(new Set(LT_COMODIDADES_BASE));
+  try {
+    const savedList = JSON.parse(localStorage.getItem(LT_COMODIDADES_ACTIVAS_KEY) || "null");
+    if (Array.isArray(savedList) && savedList.length) {
+      LT_COMODIDADES_LISTA = savedList;
+    } else {
+      LT_COMODIDADES_LISTA = Array.from(new Set([...LT_COMODIDADES_BASE, ...ltComodidadesCustom]));
+    }
+  } catch (_) {
+    LT_COMODIDADES_LISTA = [...LT_COMODIDADES_BASE];
+  }
+  ltGuardarListaComodidades();
+  ltRenderComodidadesChecks(new Set(LT_COMODIDADES_LISTA));
   ltRenderPagosChecks(new Set(ltObtenerTodosMetodosPago().map(m => m.nombre)));
   ltGuardarCatalogo();
 }
@@ -1475,7 +1539,10 @@ async function ltSincronizarCatalogoRemoto() {
     if (!data || !data.ok) return;
     if (data.config) {
       if (Number(data.config.tasa_bcv) > 0) { LT_TASAS.EURO = Number(data.config.tasa_bcv); localStorage.setItem(LT_TASA_EURO_KEY, String(LT_TASAS.EURO)); }
-      if (Array.isArray(data.config.comodidades_custom)) { ltComodidadesCustom = data.config.comodidades_custom; localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom)); }
+      if (Array.isArray(data.config.comodidades_custom) && data.config.comodidades_custom.length) {
+        LT_COMODIDADES_LISTA = Array.from(new Set(data.config.comodidades_custom));
+        ltGuardarListaComodidades();
+      }
       if (Array.isArray(data.config.metodos_pago_custom)) { ltMetodosPagoCustom = data.config.metodos_pago_custom; localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom)); }
       ltRenderAdminComodidadesYPagos();
     }
