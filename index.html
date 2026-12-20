@@ -284,7 +284,19 @@ body {
 .card-sub a { color: var(--teal); font-weight: 600; text-decoration: none; }
 .card-sub a:hover { text-decoration: underline; }
 .card-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.skill-pill { font-size: 10.5px; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+.skill-pill {
+  font-size: 10.5px;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.skill-pill:hover { border-color: #94a3b8; background: #e2e8f0; }
+.skill-pill.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
 .card-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 2px; }
 .card-rating { font-weight: 700; color: var(--navy); }
 .card-sug { font-size: 10.5px; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
@@ -605,22 +617,7 @@ body {
     <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
   </div>
 
-  <div class="filters-row" id="filtersRow">
-    <button type="button" class="chip active" data-filter="todas">Todas</button>
-    <button type="button" class="chip" data-filter="semana">Disponibles esta semana</button>
-    <button type="button" class="chip" data-filter="frente_mar">Frente al Mar</button>
-    <button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min / Río</button>
-    <button type="button" class="chip" data-filter="piscina">Con Piscina</button>
-    <button type="button" class="chip" data-filter="cocina">Cocina / Parrillera</button>
-    <button type="button" class="chip" data-filter="mascotas">Pet Friendly</button>
-    <button type="button" class="chip" data-filter="wifi">Wi-Fi</button>
-    <span class="chip-divider"></span>
-    <button type="button" class="chip" data-zone="Camurí Grande">Camurí Grande</button>
-    <button type="button" class="chip" data-zone="Chuspa">Chuspa</button>
-    <button type="button" class="chip" data-zone="Caruao">Caruao</button>
-    <button type="button" class="chip" data-zone="Los Caracas">Los Caracas</button>
-    <button type="button" class="chip" data-zone="Galipán">Galipán</button>
-  </div>
+  <div class="filters-row" id="filtersRow"></div>
 
   <div class="grid" id="posadasGrid"></div>
 </main>
@@ -1215,6 +1212,7 @@ let ltDocumentos = [];
 let ltComodidadesCustom = [];
 let ltMetodosPagoCustom = [];
 let ltFiltroActivo = "todas";
+let ltComodidadFiltro = "";
 let ltZonaActiva = "";
 let ltPropActual = null;
 let ltHabActualId = null;
@@ -1278,6 +1276,57 @@ function ltDedupReglas(reglas, edadNinos) {
     }
   });
   return out;
+}
+
+function ltRenderFiltrosDinamicos() {
+  const row = document.getElementById("filtersRow");
+  if (!row) return;
+
+  const activas = [];
+  const seen = new Set();
+  ltPropiedades.forEach(p => {
+    (p.habilidades || []).forEach(h => {
+      const txt = String(h || "").trim();
+      if (!txt) return;
+      const key = txt.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        activas.push(txt);
+      }
+    });
+  });
+
+  const baseHtml = `
+    <button type="button" class="chip ${ltFiltroActivo === "todas" && !ltComodidadFiltro && !ltZonaActiva ? "active" : ""}" onclick="ltResetChipsCatalogo()">Todas</button>
+    <button type="button" class="chip ${ltFiltroActivo === "semana" ? "active" : ""}" onclick="ltToggleSemanaFiltro()">Disponibles esta semana</button>
+    <span class="chip-divider"></span>
+  `;
+
+  const pillsHtml = activas.map(c => {
+    const isAct = ltComodidadFiltro.toLowerCase() === c.toLowerCase();
+    return `<button type="button" class="chip ${isAct ? "active" : ""}" onclick="ltToggleComodidadFiltro('${ltEscapeAttr(c)}')">${ltEscapeAttr(c)}</button>`;
+  }).join("");
+
+  row.innerHTML = baseHtml + pillsHtml;
+}
+
+function ltResetChipsCatalogo() {
+  ltFiltroActivo = "todas";
+  ltComodidadFiltro = "";
+  ltZonaActiva = "";
+  ltAplicarFiltros();
+}
+
+function ltToggleSemanaFiltro() {
+  ltFiltroActivo = ltFiltroActivo === "semana" ? "todas" : "semana";
+  ltAplicarFiltros();
+}
+
+function ltToggleComodidadFiltro(comodidad) {
+  const target = String(comodidad || "").trim();
+  ltComodidadFiltro = ltComodidadFiltro.toLowerCase() === target.toLowerCase() ? "" : target;
+  ltFiltroActivo = "todas";
+  ltAplicarFiltros();
 }
 
 function ltObtenerTodosMetodosPago() {
@@ -2028,7 +2077,10 @@ function ltRenderCatalogo(lista, presupuestoMax = 0) {
   grid.innerHTML = lista.map(p => {
     const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
-    const skills = (p.habilidades || []).map(s => `<span class="skill-pill">${s}</span>`).join("");
+    const skills = (p.habilidades || []).map(s => {
+      const active = ltComodidadFiltro && String(s).toLowerCase() === ltComodidadFiltro.toLowerCase();
+      return `<button type="button" class="skill-pill ${active ? "active" : ""}" onclick="event.stopPropagation();ltToggleComodidadFiltro('${ltEscapeAttr(s)}')">${ltEscapeAttr(s)}</button>`;
+    }).join("");
     const ubicHtml = p.ubicacionUrl
       ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>`
       : `${p.distancia || p.zona}`;
@@ -2090,7 +2142,7 @@ function ltAplicarFiltros() {
     if (huespedesFiltro > 1 && Number(p.capacidadMax || 10) < huespedesFiltro && p.tipo === "posada") return false;
     if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
     if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
-    if (ltFiltroActivo !== "todas" && ltFiltroActivo !== "semana" && !(p.beneficios || []).includes(ltFiltroActivo)) return false;
+    if (ltComodidadFiltro && !(p.habilidades || []).some(h => String(h || "").trim().toLowerCase() === ltComodidadFiltro.toLowerCase())) return false;
 
     const planesProp = (p.paquetes && p.paquetes.length)
       ? p.paquetes
@@ -2115,30 +2167,13 @@ function ltAplicarFiltros() {
     filtradas.sort((a, b) => {
       const pa = Math.min(...((a.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(a.precioNoche || 9999)])));
       const pb = Math.min(...((b.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(b.precioNoche || 9999)])));
-      const da = Math.abs(pa - presupuestoMax);
-      const db = Math.abs(pb - presupuestoMax);
-      return da - db;
+      return Math.abs(pa - presupuestoMax) - Math.abs(pb - presupuestoMax);
     });
   }
 
+  ltRenderFiltrosDinamicos();
   ltRenderCatalogo(filtradas, presupuestoMax);
 }
-
-document.querySelectorAll("#filtersRow .chip").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const f = btn.dataset.filter;
-    const z = btn.dataset.zone;
-    if (f) {
-      ltFiltroActivo = f;
-      document.querySelectorAll("#filtersRow .chip[data-filter]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    } else if (z) {
-      if (ltZonaActiva === z) { ltZonaActiva = ""; btn.classList.remove("active"); }
-      else { ltZonaActiva = z; document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
-    }
-    ltAplicarFiltros();
-  });
-});
 
 function ltDiasRangoSeleccionado() {
   if (!ltFechaInicio) return 0;
