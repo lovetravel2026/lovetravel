@@ -234,19 +234,36 @@ body {
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
-.card-img-wrap { position: relative; height: 175px; background: #e2e8f0; cursor: pointer; overflow: hidden; }
-.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-media { position: relative; height: 175px; background: #e2e8f0; overflow: hidden; }
+.card-img-wrap {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.card-img-wrap::-webkit-scrollbar { display: none; }
+.card-img-wrap img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  display: block;
+}
 .carousel-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 28px; height: 28px; border-radius: 50%; border: none;
   background: rgba(15, 23, 42, 0.65); color: #fff; font-size: 15px;
-  cursor: pointer; display: grid; place-items: center;
+  cursor: pointer; display: grid; place-items: center; z-index: 2;
 }
 .carousel-btn.prev { left: 8px; }
 .carousel-btn.next { right: 8px; }
 .carousel-dots {
   position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 4px; background: rgba(15, 23, 42, 0.45); padding: 3px 7px; border-radius: 999px;
+  display: flex; gap: 4px; background: rgba(15, 23, 42, 0.45); padding: 3px 7px; border-radius: 999px; z-index: 2;
 }
 .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); }
 .carousel-dot.active { background: #fff; }
@@ -254,11 +271,11 @@ body {
 .card-badge {
   position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
   font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
-  background: #dcfce7; color: #166534;
+  background: #dcfce7; color: #166534; z-index: 2;
 }
 .card-tipo-tag {
   position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px;
-  font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(15,23,42,0.75); color: #fff;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(15,23,42,0.75); color: #fff; z-index: 2;
 }
 .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
 .card-title { font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; }
@@ -299,7 +316,6 @@ body {
 .modal-head-sub a:hover { text-decoration: underline; }
 .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 
-/* TIRA DE HASTA 3 IMÁGENES SIN CÁPSULAS LATERALES */
 .gallery-strip-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 156px));
@@ -417,9 +433,10 @@ body {
 .field textarea { min-height: 68px; resize: vertical; }
 .checks-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
 .avif-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.avif-thumb { width: 104px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; font-size: 10px; text-align: center; background: #f8fafc; }
-.avif-thumb img { width: 100%; height: 56px; object-fit: cover; border-radius: 5px; }
+.avif-thumb { width: 112px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; font-size: 10px; text-align: center; background: #f8fafc; }
+.avif-thumb img { width: 100%; height: 58px; object-fit: cover; border-radius: 5px; }
 .avif-thumb-actions { display: flex; justify-content: center; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
+.avif-thumb .btn-cover.is-cover { background: var(--primary); color: #fff; border-color: var(--primary); }
 .admin-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .admin-item.editing { border-color: var(--primary); background: #fffaf8; }
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -752,7 +769,7 @@ body {
                 </div>
               </div>
               <div class="field">
-                <label for="admFotosInput">Fotos (hasta 3 en tira · ordena con ← / → o Quitar)</label>
+                <label for="admFotosInput">Fotos del carrusel (hasta 20 · elige Portada, ordena con ← / → o Quitar)</label>
                 <input id="admFotosInput" type="file" accept="image/*" multiple />
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Convertir a AVIF</button>
@@ -867,7 +884,7 @@ body {
     </div>
   </div>
 </div>
-  <script>
+<script>
 const LT_API_URL = "https://script.google.com/macros/s/AKfycbxTmFQse9ishJu9oD9c9hsLXQ_4rYc92x4W_Rf5wORIk5xWX0H_YKRvAIKBM-rfgOPxfQ/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
 const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
@@ -876,6 +893,7 @@ const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
 const LT_VENTANA_DIAS = 40;
 const LT_MAX_FOTOS_TIRAS = 3;
+const LT_MAX_FOTOS_CARRUSEL = 20;
 
 const LT_GEO_VZLA = {
   "La Guaira": {
@@ -1527,14 +1545,22 @@ function ltAgregarPlanHabitacion(btn) {
   list.appendChild(tmp.firstElementChild);
 }
 
+function ltSetPortadaBorrador(idx) {
+  if (idx <= 0 || idx >= ltBorradorFotos.length) return;
+  const [elegida] = ltBorradorFotos.splice(idx, 1);
+  ltBorradorFotos.unshift(elegida);
+  ltRenderThumbsBorrador();
+}
+
 function ltRenderThumbsBorrador() {
   const thumbs = document.getElementById("admAvifThumbs");
   if (!thumbs) return;
   thumbs.innerHTML = ltBorradorFotos.map((u, i) => `
     <div class="avif-thumb">
-      <img src="${u}" />
-      <div>${i === 0 ? "Portada" : "#" + (i + 1)}</div>
+      <img src="${u}" alt="Foto ${i + 1}" />
+      <div>${i === 0 ? "Portada activa" : "#" + (i + 1)}</div>
       <div class="avif-thumb-actions">
+        <button type="button" class="btn btn-outline btn-sm btn-cover ${i === 0 ? "is-cover" : ""}" onclick="ltSetPortadaBorrador(${i})">${i === 0 ? "Portada" : "Hacer portada"}</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, -1)" title="Mover izquierda">←</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, 1)" title="Mover derecha">→</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})" title="Quitar">×</button>
@@ -1634,12 +1660,31 @@ function ltMapearBeneficios(habilidades) {
 
 function ltMoverCardCarrusel(ev, id, dir) {
   ev.stopPropagation();
-  const p = ltPropiedades.find(x => x.id === id);
-  const gal = ((p?.galeria && p.galeria.length) ? p.galeria : [p?.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
-  if (gal.length <= 1) return;
-  const cur = ltCardFotoIdx.get(id) || 0;
-  ltCardFotoIdx.set(id, (cur + dir + gal.length) % gal.length);
-  ltAplicarFiltros();
+  const wrap = document.getElementById("carousel_" + id);
+  if (!wrap) return;
+  const total = wrap.querySelectorAll("img").length;
+  if (total <= 1) return;
+  const w = wrap.clientWidth || 1;
+  const cur = Math.round(wrap.scrollLeft / w);
+  const next = (cur + dir + total) % total;
+  wrap.scrollTo({ left: next * w, behavior: "smooth" });
+  ltCardFotoIdx.set(id, next);
+  ltSincronizarDotsCarrusel(id, next);
+}
+
+function ltSincronizarDotsCarrusel(id, idx) {
+  const dotsWrap = document.getElementById("dots_" + id);
+  if (!dotsWrap) return;
+  dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+}
+
+function ltOnCardScroll(id, wrap) {
+  const w = wrap.clientWidth || 1;
+  const total = wrap.querySelectorAll("img").length;
+  if (total <= 1) return;
+  const idx = Math.max(0, Math.min(total - 1, Math.round(wrap.scrollLeft / w)));
+  ltCardFotoIdx.set(id, idx);
+  ltSincronizarDotsCarrusel(id, idx);
 }
 
 function ltRenderCatalogo(lista) {
@@ -1651,24 +1696,24 @@ function ltRenderCatalogo(lista) {
     return;
   }
   grid.innerHTML = lista.map(p => {
-    const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
+    const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
-    const imgSrc = gal[idx] || p.imagen;
     const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.habitaciones?.[0]?.precio || p.precioNoche || 0);
     const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
     const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
     const ubicHtml = p.ubicacionUrl
       ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>`
       : `${p.distancia || p.zona}`;
+    const slidesHtml = gal.map(u => `<img src="${u}" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" onclick="ltAbrirModal('${p.id}')" />`).join("");
     const navHtml = gal.length > 1
       ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button>
          <button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button>
-         <div class="carousel-dots">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>`
+         <div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>`
       : "";
     return `
       <article class="card">
-        <div class="card-img-wrap" onclick="ltAbrirModal('${p.id}')">
-          <img src="${imgSrc}" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" />
+        <div class="card-media">
+          <div class="card-img-wrap" id="carousel_${p.id}" onscroll="ltOnCardScroll('${p.id}', this)">${slidesHtml}</div>
           ${navHtml}
           <span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
           <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
@@ -2380,14 +2425,14 @@ function ltNuevoFormularioAdmin() {
 }
 
 async function ltConvertirAvifDesdeInput() {
-  const files = Array.from(document.getElementById("admFotosInput").files || []).slice(0, LT_MAX_FOTOS_TIRAS);
+  const files = Array.from(document.getElementById("admFotosInput").files || []).slice(0, LT_MAX_FOTOS_CARRUSEL);
   const status = document.getElementById("admAvifStatus");
   if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
-  status.textContent = `Optimizando hasta ${LT_MAX_FOTOS_TIRAS} foto(s)...`;
+  status.textContent = `Optimizando ${files.length} foto(s)...`;
   const nextFotos = [];
   for (const file of files) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1400 / bmp.width);
+    const scale = Math.min(1, 1280 / bmp.width);
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bmp.width * scale);
     canvas.height = Math.round(bmp.height * scale);
@@ -2402,7 +2447,7 @@ async function ltConvertirAvifDesdeInput() {
   }
   ltBorradorFotos = nextFotos;
   ltRenderThumbsBorrador();
-  status.textContent = `${ltBorradorFotos.length} foto(s) listas (máx. 3).`;
+  status.textContent = `${ltBorradorFotos.length} foto(s) cargadas. Elige cuál será portada.`;
 }
 
 async function ltGuardarPropiedadAdmin() {
@@ -2437,7 +2482,7 @@ async function ltGuardarPropiedadAdmin() {
   const capBase = Number(document.getElementById("admCapBase").value) || 10;
 
   const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
-  const fotosFinal = (ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"])).slice(0, LT_MAX_FOTOS_TIRAS);
+  const fotosFinal = (ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"])).slice(0, LT_MAX_FOTOS_CARRUSEL);
 
   const habitaciones = tipo === "posada"
     ? Array.from(document.querySelectorAll("#admHabitacionesEditor .room-editor-card")).slice(0, 5).map((card, i) => {
@@ -2461,7 +2506,7 @@ async function ltGuardarPropiedadAdmin() {
           detalle,
           precio,
           imagen: fotosHab[0] || fotosFinal[0] || "",
-          galeria: fotosHab.length ? fotosHab : fotosFinal,
+          galeria: fotosHab.length ? fotosHab : fotosFinal.slice(0, LT_MAX_FOTOS_TIRAS),
           planes
         };
       }).filter(Boolean)
@@ -2473,7 +2518,7 @@ async function ltGuardarPropiedadAdmin() {
         detalle: `${document.getElementById("admHabitacionesNum").value.trim()} · ${document.getElementById("admBanosNum").value.trim()}`,
         precio: paquetes[0]?.precioUsd || 290,
         imagen: fotosFinal[0] || "",
-        galeria: fotosFinal,
+        galeria: fotosFinal.slice(0, LT_MAX_FOTOS_TIRAS),
         planes: []
       }]);
 
@@ -2596,7 +2641,7 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admHabilidades").value = (p.habilidades || []).filter(h => !knownVals.has(h)).join(", ");
 
   document.getElementById("admReglas").value = (p.reglas || []).join("\n");
-  ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_TIRAS);
+  ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_CARRUSEL);
   ltRenderThumbsBorrador();
   document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
   ltRenderAdminLista();
