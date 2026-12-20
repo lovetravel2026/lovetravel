@@ -345,7 +345,7 @@ body {
 .modal-head-sub a:hover { text-decoration: underline; }
 .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 
-/* ZOOM / LIGHTBOX INSTAGRAM LIMPIO */
+/* ZOOM / CARRUSEL INSTAGRAM LIMPIO */
 .zoom-modal { background: #0f172a; color: #fff; max-width: 960px; }
 .zoom-track {
   display: flex;
@@ -704,7 +704,7 @@ body {
   <strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro BCV), Divisas y Binance (USDT).
 </footer>
 
-<!-- ZOOM / CARRUSEL INSTAGRAM LIMPIO (SIN BOTÓN COTIZAR) -->
+<!-- ZOOM / CARRUSEL INSTAGRAM LIMPIO (SIN BOTÓN ZOOM 2x NI COTIZAR) -->
 <div class="modal-backdrop" id="zoomBackdrop" style="z-index:160;" onclick="if(event.target === this) ltCerrarZoom()">
   <div class="modal zoom-modal" role="dialog" aria-modal="true">
     <button type="button" class="modal-close" onclick="ltCerrarZoom()">&times;</button>
@@ -713,7 +713,6 @@ body {
         <strong id="zoomTitle" style="font-size:17px;"></strong>
         <span id="zoomCounter" style="font-size:12px;opacity:.8;margin-left:8px;"></span>
       </div>
-      <button type="button" class="btn btn-outline btn-sm" id="btnZoomToggle" onclick="ltToggleZoom()">Zoom 2x</button>
     </div>
     <div class="zoom-track" id="zoomTrack" onscroll="ltOnZoomScroll()"></div>
     <div class="zoom-thumbs" id="zoomThumbs"></div>
@@ -1795,8 +1794,9 @@ function ltAbrirZoom(propId, fotoIdx) {
   const p = ltPropiedades.find(x => x.id === propId); if (!p) return;
   const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
   if (!gal.length) return;
-  ltZoomPropId = propId; ltZoomFotoIdx = Math.max(0, Math.min(gal.length - 1, fotoIdx || 0)); ltZoomActivo = false;
-  document.getElementById("btnZoomToggle").textContent = "Zoom 2x";
+  ltZoomPropId = propId;
+  ltZoomFotoIdx = Math.max(0, Math.min(gal.length - 1, fotoIdx || 0));
+  ltZoomActivo = false;
   document.getElementById("zoomTitle").textContent = p.nombre;
   document.getElementById("zoomTrack").innerHTML = gal.map((u, i) => `<div class="zoom-slide"><img src="${u}" alt="${ltEscapeAttr(p.nombre)} ${i + 1}" onclick="ltToggleZoom(this)" /></div>`).join("");
   document.getElementById("zoomThumbs").innerHTML = gal.map((u, i) => `<img src="${u}" class="${i === ltZoomFotoIdx ? "active" : ""}" onclick="ltIrFotoZoom(${i})" />`).join("");
@@ -1804,10 +1804,41 @@ function ltAbrirZoom(propId, fotoIdx) {
   requestAnimationFrame(() => ltIrFotoZoom(ltZoomFotoIdx, false));
 }
 function ltIrFotoZoom(idx, smooth = true) { const track = document.getElementById("zoomTrack"); if (!track) return; ltZoomFotoIdx = idx; track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? "smooth" : "auto" }); ltActualizarUiZoom(); }
+function ltMoverFotoZoom(dir) {
+  const track = document.getElementById("zoomTrack");
+  if (!track) return;
+  const total = track.querySelectorAll(".zoom-slide").length;
+  if (total <= 1) return;
+  const next = (ltZoomFotoIdx + dir + total) % total;
+  ltZoomActivo = false;
+  document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed"));
+  ltIrFotoZoom(next, true);
+}
 function ltOnZoomScroll() { const track = document.getElementById("zoomTrack"); if (!track) return; const total = track.querySelectorAll(".zoom-slide").length; if (!total) return; ltZoomFotoIdx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)))); ltActualizarUiZoom(); }
 function ltActualizarUiZoom() { const track = document.getElementById("zoomTrack"); const total = track ? track.querySelectorAll(".zoom-slide").length : 0; document.getElementById("zoomCounter").textContent = `${ltZoomFotoIdx + 1} / ${total}`; document.querySelectorAll("#zoomThumbs img").forEach((img, i) => img.classList.toggle("active", i === ltZoomFotoIdx)); }
-function ltToggleZoom(imgTarget) { const slideImg = imgTarget || document.querySelectorAll("#zoomTrack .zoom-slide img")[ltZoomFotoIdx]; if (!slideImg) return; ltZoomActivo = !slideImg.classList.contains("zoomed"); document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed")); if (ltZoomActivo) slideImg.classList.add("zoomed"); document.getElementById("btnZoomToggle").textContent = ltZoomActivo ? "Zoom 1x" : "Zoom 2x"; }
+function ltToggleZoom(imgTarget) {
+  const slideImg = imgTarget || document.querySelectorAll("#zoomTrack .zoom-slide img")[ltZoomFotoIdx];
+  if (!slideImg) return;
+  ltZoomActivo = !slideImg.classList.contains("zoomed");
+  document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed"));
+  if (ltZoomActivo) slideImg.classList.add("zoomed");
+}
 function ltCerrarZoom() { ltZoomActivo = false; document.getElementById("zoomBackdrop").classList.remove("open"); }
+
+document.addEventListener("keydown", (e) => {
+  const backdrop = document.getElementById("zoomBackdrop");
+  if (!backdrop || !backdrop.classList.contains("open")) return;
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    ltMoverFotoZoom(1);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    ltMoverFotoZoom(-1);
+  } else if (e.key === "Escape") {
+    e.preventDefault();
+    ltCerrarZoom();
+  }
+});
 
 function ltMoverCardCarrusel(ev, id, dir) { ev.stopPropagation(); const wrap = document.getElementById("carousel_" + id); if (!wrap) return; const total = wrap.querySelectorAll("img").length; if (total <= 1) return; const w = wrap.clientWidth || 1; const next = (Math.round(wrap.scrollLeft / w) + dir + total) % total; wrap.scrollTo({ left: next * w, behavior: "smooth" }); ltCardFotoIdx.set(id, next); ltSincronizarDotsCarrusel(id, next); }
 function ltSincronizarDotsCarrusel(id, idx) { const d = document.getElementById("dots_" + id); if (d) d.querySelectorAll(".carousel-dot").forEach((el, i) => el.classList.toggle("active", i === idx)); }
