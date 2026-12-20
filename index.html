@@ -6,112 +6,112 @@
 <title>lovetravel.lat — Las Mejores Posadas en Venezuela</title>
 <style>
 :root {
---primary: #e87755;
---primary-hover: #d46543;
---teal: #3f9ca8;
---navy: #1f2937;
---text: #1f2937;
---muted: #64748b;
---bg: #f8fafc;
---surface: #ffffff;
---border: #e2e8f0;
---avail-bg: #d1f4e0;
---avail-dot: #10b981;
---avail-text: #065f46;
---low-bg: #fef3c7;
---low-dot: #f59e0b;
---low-text: #92400e;
---sold-bg: #fee2e2;
---sold-text: #dc2626;
---sel-bg: #3b9aa6;
-      --preview-bg: rgba(59, 154, 166, 0.22);
---radius: 14px;
---shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
---shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
+  --primary: #e87755;
+  --primary-hover: #d46543;
+  --teal: #3f9ca8;
+  --navy: #1f2937;
+  --text: #1f2937;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --avail-bg: #d1f4e0;
+  --avail-dot: #10b981;
+  --avail-text: #065f46;
+  --low-bg: #fef3c7;
+  --low-dot: #f59e0b;
+  --low-text: #92400e;
+  --sold-bg: #fee2e2;
+  --sold-text: #dc2626;
+  --sel-bg: #3b9aa6;
+  --preview-bg: rgba(59, 154, 166, 0.22);
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-background: var(--bg);
-color: var(--text);
-line-height: 1.45;
--webkit-font-smoothing: antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
 .topbar {
-background: var(--surface);
-border-bottom: 1px solid var(--border);
-position: sticky;
-top: 0;
-z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 .topbar-inner {
-max-width: 1240px;
-margin: 0 auto;
-padding: 12px 20px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 16px;
-flex-wrap: wrap;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 .brand {
-display: flex;
-align-items: center;
-gap: 10px;
-text-decoration: none;
-color: var(--navy);
-cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--navy);
+  cursor: pointer;
 }
 .brand-icon {
-width: 38px;
-height: 38px;
-border-radius: 10px;
-background: linear-gradient(135deg, #0ea5e9 0%, #3f9ca8 55%, #e87755 100%);
-display: grid;
-place-items: center;
-color: #fff;
-font-weight: 800;
-font-size: 16px;
-box-shadow: 0 4px 10px rgba(63, 156, 168, 0.25);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #3f9ca8 55%, #e87755 100%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(63, 156, 168, 0.25);
 }
 .brand-text strong { display: block; font-size: 18px; letter-spacing: -0.02em; color: var(--primary); }
 .brand-text span { display: block; font-size: 11px; color: var(--muted); }
 .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .nav-links a {
-text-decoration: none;
-color: var(--text);
-font-size: 14px;
-font-weight: 500;
-padding-bottom: 4px;
-border-bottom: 2px solid transparent;
-transition: 0.15s;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.15s;
 }
 .nav-links a.active, .nav-links a:hover { color: var(--primary); border-bottom-color: var(--primary); }
 .topbar-right { display: flex; align-items: center; gap: 10px; }
 .pill-meta {
-font-size: 12px;
-color: var(--muted);
-background: #f1f5f9;
-padding: 6px 10px;
-border-radius: 999px;
-font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
 }
 
 .btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 6px;
-border: none;
-cursor: pointer;
-font-weight: 600;
-font-size: 13px;
-border-radius: 10px;
-padding: 9px 14px;
-transition: 0.15s ease;
-text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 9px 14px;
+  transition: 0.15s ease;
+  text-decoration: none;
 }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--primary-hover); }
@@ -124,59 +124,81 @@ text-decoration: none;
 .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
 .stats-strip {
-background: #f1f5f9;
-border-bottom: 1px solid var(--border);
-padding: 7px 16px;
-display: flex;
-justify-content: center;
-align-items: center;
-gap: 18px;
-flex-wrap: wrap;
-font-size: 12px;
-color: #334155;
-font-weight: 500;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #334155;
+  font-weight: 500;
 }
 .stats-strip .badge-green {
-background: var(--avail-bg);
-color: var(--avail-text);
-padding: 2px 9px;
-border-radius: 999px;
-font-weight: 700;
+  background: var(--avail-bg);
+  color: var(--avail-text);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .hero {
-position: relative;
-min-height: 320px;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-padding: 46px 20px;
-color: #fff;
-background:
-linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.58) 100%),
-url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 46px 20px;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.58) 100%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
 }
 .hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; max-width: 780px; line-height: 1.15; }
 .hero p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.92); font-weight: 500; }
+
 .search-bar {
-margin-top: 24px;
-background: #fff;
-color: var(--text);
-border-radius: 14px;
-padding: 8px;
-width: 100%;
-max-width: 820px;
-display: grid;
-grid-template-columns: 1.5fr 1fr 0.9fr auto;
-gap: 8px;
-box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+  margin-top: 24px;
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 6px 6px 14px;
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 0.9fr auto;
+  gap: 6px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+  position: relative;
 }
-.search-field { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-right: 1px solid var(--border); text-align: left; }
+.search-field { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-right: 1px solid var(--border); text-align: left; cursor: pointer; }
 .search-field:last-of-type { border-right: none; }
-.search-field input, .search-field select { border: none; outline: none; width: 100%; font-size: 14px; color: var(--text); background: transparent; font-family: inherit; }
+.search-field input, .search-field select { border: none; outline: none; width: 100%; font-size: 13px; color: var(--text); background: transparent; font-family: inherit; }
 .search-field label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+.search-bar .btn { border-radius: 999px; padding: 10px 20px; }
+
+.hero-cal-pop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 95vw);
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  text-align: left;
+}
+.hero-cal-pop.open { display: block; }
+.hero-cal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 
 .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -185,15 +207,15 @@ box-shadow: 0 12px 35px rgba(0,0,0,0.22);
 
 .filters-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
 .chip {
-background: #fff;
-border: 1px solid var(--border);
-color: #334155;
-padding: 7px 13px;
-border-radius: 999px;
-font-size: 13px;
-font-weight: 500;
-cursor: pointer;
-transition: 0.15s;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: #334155;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.15s;
 }
 .chip:hover { border-color: #94a3b8; background: #f8fafc; }
 .chip.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
@@ -201,26 +223,26 @@ transition: 0.15s;
 
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-overflow: hidden;
-box-shadow: var(--shadow);
-display: flex;
-flex-direction: column;
-transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
 .card-img-wrap { position: relative; height: 175px; background: #e2e8f0; cursor: pointer; overflow: hidden; }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-badge {
-position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
-font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
-background: #dcfce7; color: #166534;
+  position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+  background: #dcfce7; color: #166534;
 }
 .card-tipo-tag {
-position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px;
-font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(15,23,42,0.75); color: #fff;
+  position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(15,23,42,0.75); color: #fff;
 }
 .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
 .card-title { font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; }
@@ -239,17 +261,17 @@ font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(1
 .footer-bar strong { color: var(--navy); }
 
 .modal-backdrop {
-position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
-display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
 }
 .modal-backdrop.open { display: flex; }
 .modal {
-background: #fff; width: 100%; max-width: 1120px; max-height: 92vh; overflow-y: auto;
-border-radius: 18px; box-shadow: var(--shadow-lg); padding: 22px 24px 24px; position: relative;
+  background: #fff; width: 100%; max-width: 1120px; max-height: 92vh; overflow-y: auto;
+  border-radius: 18px; box-shadow: var(--shadow-lg); padding: 22px 24px 24px; position: relative;
 }
 .modal-close {
-position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
-border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 18px; color: var(--navy);
+  position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 18px; color: var(--navy);
 }
 .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-right: 40px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -257,29 +279,28 @@ border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 1
 .modal-head-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 .gallery-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
-.gallery-strip img { height: 74px; width: 112px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; }
+.gallery-strip img { height: 74px; width: 112px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; cursor: pointer; }
 
 .modal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
 .cal-panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
-    .cal-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cal-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .months-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
 .month-box h4 { text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
 .dow-row, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
 .dow-row span { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
-    .day-cell { height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
-    .day-cell {
-      height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none; transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-    .day-cell:not(.empty):not(.sold):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(59, 154, 166, 0.45); }
+.day-cell {
+  height: 30px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.day-cell:not(.empty):not(.sold):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(59, 154, 166, 0.45); }
 .day-cell.empty { cursor: default; }
 .day-cell.avail { background: var(--avail-bg); color: var(--avail-text); }
 .day-cell.low { background: var(--low-bg); color: var(--low-text); }
 .day-cell.sold { background: var(--sold-bg); color: var(--sold-text); text-decoration: line-through; cursor: not-allowed; }
-    .day-cell.preview { background: var(--preview-bg) !important; color: var(--navy) !important; }
+.day-cell.preview { background: var(--preview-bg) !important; color: var(--navy) !important; }
 .day-cell.selected { background: var(--sel-bg) !important; color: #fff !important; }
-    .day-cell.endpoint { box-shadow: inset 0 0 0 2px #0f172a; }
+.day-cell.endpoint { box-shadow: inset 0 0 0 2px #0f172a; }
 .date-summary-bar { margin-top: 12px; background: var(--primary); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
 .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: var(--muted); }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; }
@@ -300,11 +321,12 @@ border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 1
 .admin-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
 .form-box { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fff; display: grid; gap: 10px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .field label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
 .field input, .field select, .field textarea {
-width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
+  width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
 }
-.field textarea { min-height: 70px; resize: vertical; }
+.field textarea { min-height: 68px; resize: vertical; }
 .checks-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
 .avif-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .avif-thumb { width: 84px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; font-size: 10px; text-align: center; }
@@ -314,308 +336,340 @@ width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 1
 .token-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
 
 @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, 1fr); } .modal-grid, .admin-grid { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { .search-bar { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .months-grid, .form-row { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .search-bar { grid-template-columns: 1fr; border-radius: 18px; }
+  .grid { grid-template-columns: 1fr; }
+  .months-grid, .form-row, .form-row-3 { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-<div class="topbar-inner">
-<a href="javascript:void(0)" class="brand" onclick="ltAbrirModalAdmin()" title="Abrir menú administrador">
-<div class="brand-icon">LT</div>
-<div class="brand-text">
-<strong>lovetravel.lat</strong>
-<span>Tu portal de posadas en Venezuela</span>
-</div>
-</a>
-<nav class="nav-links">
-<a href="#catalogo" class="active">Inicio</a>
-<a href="#catalogo">Posadas en La Guaira</a>
-<a href="#catalogo">Casas Vacacionales</a>
-<a href="#catalogo">Reservas</a>
-</nav>
-<div class="topbar-right">
-<span class="pill-meta" id="tasaPill">EUR BCV: 1180.00 · USD</span>
-</div>
-</div>
+  <div class="topbar-inner">
+    <a href="javascript:void(0)" class="brand" onclick="ltAbrirModalAdmin()" title="Abrir menú administrador">
+      <div class="brand-icon">LT</div>
+      <div class="brand-text">
+        <strong>lovetravel.lat</strong>
+        <span>Tu portal de posadas en Venezuela</span>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#catalogo" class="active">Inicio</a>
+      <a href="#catalogo">Posadas en La Guaira</a>
+      <a href="#catalogo">Casas Vacacionales</a>
+      <a href="#catalogo">Reservas</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="pill-meta" id="tasaPill">EUR BCV: 1180.00 · USD</span>
+    </div>
+  </div>
 </header>
 
 <div class="stats-strip">
-<span>Visitas hoy: <strong id="visitasHoy">1.420</strong></span>
-<span>Cotizaciones hoy: <strong id="cotizacionesHoy">0</strong></span>
-<span class="badge-green" id="totalPosadasBadge">Cargando catálogo...</span>
+  <span>Visitas hoy: <strong id="visitasHoy">1.420</strong></span>
+  <span>Cotizaciones hoy: <strong id="cotizacionesHoy">0</strong></span>
+  <span class="badge-green" id="totalPosadasBadge">Cargando catálogo...</span>
 </div>
 
 <section class="hero">
-<h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
-<p>Disponibilidad en tiempo real · Casas completas y posadas · Cotización por contrato · Reserva directa</p>
-<form class="search-bar" onsubmit="event.preventDefault(); ltAplicarFiltros();">
-<div class="search-field">
-<div>
-<label for="searchInput">Destino, Casa o Posada</label>
-<input id="searchInput" type="text" placeholder="Ej: Camurí Grande, Chuspa, piscina..." />
-</div>
-</div>
-<div class="search-field">
-<div>
-<label for="checkSemana">Disponibilidad</label>
-<select id="checkSemana">
-<option value="todas">Cualquier fecha</option>
-<option value="semana">Disponibles esta semana</option>
-</select>
-</div>
-</div>
-<div class="search-field">
-<div>
-<label for="guestsInput">Huéspedes</label>
-<select id="guestsInput">
-<option value="1">1+ huéspedes</option>
-<option value="4">4+ huéspedes</option>
-<option value="7">7+ huéspedes</option>
-<option value="10" selected>10+ huéspedes</option>
-<option value="12">12+ huéspedes</option>
-</select>
-</div>
-</div>
-<button type="submit" class="btn btn-primary">Buscar</button>
-</form>
+  <h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
+  <p>Disponibilidad en tiempo real · Casas completas y posadas · Cotización por contrato · Reserva directa</p>
+  <form class="search-bar" onsubmit="event.preventDefault(); ltAplicarFiltros();">
+    <div class="search-field">
+      <div>
+        <label for="searchInput">Destino, Casa o Posada</label>
+        <input id="searchInput" type="text" placeholder="Ej: Camurí Grande, Chuspa, piscina..." />
+      </div>
+    </div>
+    <div class="search-field" onclick="ltToggleHeroCalendario(event)">
+      <div>
+        <label for="heroFechasBtn">Fechas</label>
+        <input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" />
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label for="guestsInput">Huéspedes</label>
+        <select id="guestsInput" onchange="ltAplicarFiltros()">
+          <option value="1">1+ huéspedes</option>
+          <option value="4">4+ huéspedes</option>
+          <option value="7">7+ huéspedes</option>
+          <option value="10" selected>10+ huéspedes</option>
+          <option value="12">12+ huéspedes</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar</button>
+
+    <div class="hero-cal-pop" id="heroCalPop" onclick="event.stopPropagation()">
+      <div class="hero-cal-top">
+        <strong id="heroCalResumen">Selecciona entrada y salida</strong>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltroFechas()">Cualquier fecha</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ltCerrarHeroCalendario()">Listo</button>
+        </div>
+      </div>
+      <div class="months-grid" id="heroMonthsContainer"></div>
+    </div>
+  </form>
 </section>
 
 <main class="container" id="catalogo">
-<div class="section-head">
-<div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real en La Guaira</span></div>
-<span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
-</div>
+  <div class="section-head">
+    <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real en La Guaira</span></div>
+    <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
+  </div>
 
-<div class="filters-row" id="filtersRow">
-<button type="button" class="chip active" data-filter="todas">Todas</button>
-<button type="button" class="chip" data-filter="semana">Disponibles esta semana</button>
-<button type="button" class="chip" data-filter="frente_mar">Frente al Mar</button>
-<button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min / Río</button>
-<button type="button" class="chip" data-filter="piscina">Con Piscina</button>
-<button type="button" class="chip" data-filter="cocina">Cocina / Parrillera</button>
-<button type="button" class="chip" data-filter="mascotas">Pet Friendly</button>
-<button type="button" class="chip" data-filter="wifi">Wi-Fi</button>
-<span class="chip-divider"></span>
-<button type="button" class="chip" data-zone="Camurí Grande">Camurí Grande</button>
-<button type="button" class="chip" data-zone="Chuspa">Chuspa</button>
-<button type="button" class="chip" data-zone="Caruao">Caruao</button>
-<button type="button" class="chip" data-zone="Los Caracas">Los Caracas</button>
-<button type="button" class="chip" data-zone="Galipán">Galipán</button>
-</div>
+  <div class="filters-row" id="filtersRow">
+    <button type="button" class="chip active" data-filter="todas">Todas</button>
+    <button type="button" class="chip" data-filter="semana">Disponibles esta semana</button>
+    <button type="button" class="chip" data-filter="frente_mar">Frente al Mar</button>
+    <button type="button" class="chip" data-filter="cerca_playa">&lt; 5 min / Río</button>
+    <button type="button" class="chip" data-filter="piscina">Con Piscina</button>
+    <button type="button" class="chip" data-filter="cocina">Cocina / Parrillera</button>
+    <button type="button" class="chip" data-filter="mascotas">Pet Friendly</button>
+    <button type="button" class="chip" data-filter="wifi">Wi-Fi</button>
+    <span class="chip-divider"></span>
+    <button type="button" class="chip" data-zone="Camurí Grande">Camurí Grande</button>
+    <button type="button" class="chip" data-zone="Chuspa">Chuspa</button>
+    <button type="button" class="chip" data-zone="Caruao">Caruao</button>
+    <button type="button" class="chip" data-zone="Los Caracas">Los Caracas</button>
+    <button type="button" class="chip" data-zone="Galipán">Galipán</button>
+  </div>
 
-<div class="grid" id="posadasGrid"></div>
+  <div class="grid" id="posadasGrid"></div>
 </main>
 
 <footer class="footer-bar">
-<strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro BCV), Divisas y Binance (USDT).
+  <strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro BCV), Divisas y Binance (USDT).
 </footer>
 
 <!-- MODAL DETALLE + 40 DIAS + COTIZADOR CLIENTE -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) ltCerrarModal()">
-<div class="modal" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarModal()">&times;</button>
-<div class="breadcrumb" id="modalBreadcrumb"></div>
-<div class="modal-head">
-<div>
-<h2 id="modalTitle"></h2>
-<div class="modal-head-sub" id="modalSubtitle"></div>
-</div>
-<span class="verified-pill"><span class="dot-live"></span> Cotización rápida</span>
-</div>
-<div class="gallery-strip" id="modalGallery"></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" onclick="ltCerrarModal()">&times;</button>
+    <div class="breadcrumb" id="modalBreadcrumb"></div>
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-head-sub" id="modalSubtitle"></div>
+      </div>
+      <span class="verified-pill"><span class="dot-live"></span> Cotización rápida</span>
+    </div>
+    <div class="gallery-strip" id="modalGallery"></div>
 
-<div class="modal-grid">
-<div class="cal-panel">
+    <div class="modal-grid">
+      <div class="cal-panel">
+        <div class="cal-header-row">
           <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
-          <div class="months-grid" id="monthsContainer"></div>
-          <div class="cal-header-row">
-            <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="ltResetRango()">Limpiar rango</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="ltResetRango()">Limpiar rango</button>
+        </div>
+        <div class="months-grid" id="monthsContainer" onmouseleave="ltHoverFecha(null)"></div>
+        <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas</div>
+        <div class="cal-legend">
+          <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);"></i> Disponible</span>
+          <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);"></i> Hold / Últimas</span>
+          <span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);"></i> Reservado</span>
+        </div>
+        <div class="info-box" id="modalContratoBox"></div>
+      </div>
+
+      <div>
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Opciones / Tipos de Habitación</h3>
+        <div id="roomsList"></div>
+
+        <div class="quote-box">
+          <div class="form-row">
+            <div class="field">
+              <label for="cotPaquete">Paquete / Días</label>
+              <select id="cotPaquete" onchange="ltRenderCotizacion()"></select>
+            </div>
+            <div class="field">
+              <label for="cotHuespedes">Personas</label>
+              <input id="cotHuespedes" type="number" min="1" max="30" value="10" onchange="ltRenderCotizacion()" />
+            </div>
           </div>
-          <div class="months-grid" id="monthsContainer" onmouseleave="ltHoverFecha(null)"></div>
-<div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas</div>
-<div class="cal-legend">
-<span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);"></i> Disponible</span>
-<span class="legend-item"><i class="leg-box" style="background:var(--low-bg);"></i> Hold / Últimas</span>
-<span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);"></i> Reservado</span>
-</div>
-<div class="info-box" id="modalContratoBox"></div>
-</div>
+          <div class="field">
+            <label for="cotTasa">Moneda / Tasa del proveedor</label>
+            <select id="cotTasa" onchange="ltRenderCotizacion()">
+              <option value="EURO">Bolívares · Tasa Euro BCV (1180.00)</option>
+              <option value="USD">Divisas / Binance USDT (1:1)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cotNombre">Tu nombre (obligatorio)</label>
+              <input id="cotNombre" type="text" placeholder="Ej: José Pérez" />
+            </div>
+            <div class="field">
+              <label for="cotWhatsApp">Tu WhatsApp (obligatorio)</label>
+              <input id="cotWhatsApp" type="tel" placeholder="Ej: 04141234567" />
+            </div>
+          </div>
+          <div id="cotResultado"></div>
+          <div id="cotMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
+        </div>
 
-<div>
-<h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Opciones / Tipos de Habitación</h3>
-<div id="roomsList"></div>
-
-<div class="quote-box">
-<div class="form-row">
-<div class="field">
-<label for="cotPaquete">Paquete / Días</label>
-<select id="cotPaquete" onchange="ltRenderCotizacion()"></select>
-</div>
-<div class="field">
-<label for="cotHuespedes">Personas</label>
-<input id="cotHuespedes" type="number" min="1" max="30" value="10" onchange="ltRenderCotizacion()" />
-</div>
-</div>
-<div class="field">
-<label for="cotTasa">Moneda / Tasa del proveedor</label>
-<select id="cotTasa" onchange="ltRenderCotizacion()">
-<option value="EURO">Bolívares · Tasa Euro BCV (1180.00)</option>
-<option value="USD">Divisas / Binance USDT (1:1)</option>
-</select>
-</div>
-<div class="form-row">
-<div class="field">
-<label for="cotNombre">Tu nombre (obligatorio)</label>
-<input id="cotNombre" type="text" placeholder="Ej: José Pérez" />
-</div>
-<div class="field">
-<label for="cotWhatsApp">Tu WhatsApp (obligatorio)</label>
-<input id="cotWhatsApp" type="tel" placeholder="Ej: 04141234567" />
-</div>
-</div>
-<div id="cotResultado"></div>
-<div id="cotMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
-</div>
-
-<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
-<button type="button" class="btn btn-outline" onclick="ltCerrarModal()">Cerrar</button>
-            <button type="button" class="btn btn-primary" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
-            <button type="button" class="btn btn-primary" id="btnEnviarCot" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
-</div>
-</div>
-</div>
-</div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+          <button type="button" class="btn btn-outline" onclick="ltCerrarModal()">Cerrar</button>
+          <button type="button" class="btn btn-primary" id="btnEnviarCot" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL ADMINISTRADOR -->
 <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target === this) ltCerrarModalAdmin()">
-<div class="modal" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarModalAdmin()">&times;</button>
-<h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" onclick="ltCerrarModalAdmin()">&times;</button>
+    <h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2>
 
-<div id="adminLoginBox" class="form-box" style="max-width:400px;margin-top:12px;">
-<div class="field">
-<label for="admPin">Clave de Administrador</label>
-<input id="admPin" type="password" placeholder="Haz clic para autocompletar" onclick="ltAutocompletarClaveTemp(this)" />
-</div>
-<button type="button" class="btn btn-primary" onclick="ltVerificarClaveAdmin()">Entrar</button>
-<div id="admLoginMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
-</div>
+    <div id="adminLoginBox" class="form-box" style="max-width:400px;margin-top:12px;">
+      <div class="field">
+        <label for="admPin">Clave de Administrador</label>
+        <input id="admPin" type="password" placeholder="Haz clic para autocompletar" onclick="ltAutocompletarClaveTemp(this)" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="ltVerificarClaveAdmin()">Entrar</button>
+      <div id="admLoginMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
+    </div>
 
-<div id="adminPanelBox" style="display:none;">
-<div class="form-box" style="margin-top:10px;background:#f8fafc;">
-<div class="form-row" style="align-items:end;">
-<div class="field">
-<label for="admTasaEuroBcv">Tasa Euro BCV del día (manual)</label>
-<input id="admTasaEuroBcv" type="number" step="0.01" min="1" value="1180" />
-</div>
-<div>
-<button type="button" class="btn btn-primary" onclick="ltGuardarTasaEuroBcv()">Guardar Tasa del Día</button>
-</div>
-</div>
-<div id="admTasaStatus" style="font-size:11px;color:var(--muted);">Se aplica automáticamente cuando el cliente paga en bolívares.</div>
-</div>
+    <div id="adminPanelBox" style="display:none;">
+      <div class="form-box" style="margin-top:10px;background:#f8fafc;">
+        <div class="form-row" style="align-items:end;">
+          <div class="field">
+            <label for="admTasaEuroBcv">Tasa Euro BCV del día (manual)</label>
+            <input id="admTasaEuroBcv" type="number" step="0.01" min="1" value="1180" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="ltGuardarTasaEuroBcv()">Guardar Tasa del Día</button>
+          </div>
+        </div>
+        <div id="admTasaStatus" style="font-size:11px;color:var(--muted);">Se aplica automáticamente cuando el cliente paga en bolívares.</div>
+      </div>
 
-<div id="admTokenBanner" class="token-banner" style="display:none;margin-top:10px;"></div>
+      <div id="admTokenBanner" class="token-banner" style="display:none;margin-top:10px;"></div>
 
-<div class="admin-tabs">
-<button type="button" class="tab-btn active" data-tab="tabProveedores" onclick="ltCambiarTabAdmin(this)">Proveedores</button>
-<button type="button" class="tab-btn" data-tab="tabCotizaciones" onclick="ltCambiarTabAdmin(this)">Cotizaciones</button>
-<button type="button" class="tab-btn" data-tab="tabFacturacion" onclick="ltCambiarTabAdmin(this)">Facturación</button>
-<button type="button" class="tab-btn" data-tab="tabDocumentos" onclick="ltCambiarTabAdmin(this)">Documentos</button>
-</div>
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabProveedores" onclick="ltCambiarTabAdmin(this)">Proveedores</button>
+        <button type="button" class="tab-btn" data-tab="tabCotizaciones" onclick="ltCambiarTabAdmin(this)">Cotizaciones</button>
+        <button type="button" class="tab-btn" data-tab="tabFacturacion" onclick="ltCambiarTabAdmin(this)">Facturación</button>
+        <button type="button" class="tab-btn" data-tab="tabDocumentos" onclick="ltCambiarTabAdmin(this)">Documentos</button>
+      </div>
 
-<div id="tabProveedores" class="tab-pane active">
-<div class="admin-grid">
-<form class="form-box" onsubmit="event.preventDefault(); ltGuardarPropiedadAdmin();">
-<div style="display:flex;justify-content:space-between;align-items:center;">
-<h3 style="font-size:15px;">Registrar / Editar Proveedor</h3>
-<button type="button" class="btn btn-outline btn-sm" onclick="ltNuevoFormularioAdmin()">+ Nuevo</button>
-</div>
-<input type="hidden" id="admEditId" />
-<div class="form-row">
-<div class="field"><label for="admTipo">Tipo</label><select id="admTipo"><option value="casa">Casa Completa</option><option value="posada">Posada (hasta 5 hab.)</option></select></div>
-<div class="field"><label for="admZona">Zona</label><input id="admZona" placeholder="Camurí Grande" required /></div>
-</div>
-<div class="field"><label for="admNombre">Nombre del proveedor / propiedad</label><input id="admNombre" required /></div>
-<div class="form-row">
-<div class="field"><label for="admEntrada">Check-in</label><input id="admEntrada" value="8:00 AM" /></div>
-<div class="field"><label for="admSalida">Check-out</label><input id="admSalida" value="4:00 PM" /></div>
-</div>
-<div class="form-row">
-<div class="field"><label for="admCapBase">Capacidad base (personas)</label><input id="admCapBase" type="number" value="10" /></div>
-<div class="field"><label for="admRecargo">Extra por persona ($)</label><input id="admRecargo" type="number" value="30" /></div>
-</div>
-<div class="form-row">
-<div class="field"><label for="admReservaTipo">Tipo de reserva</label><select id="admReservaTipo"><option value="fijo">Monto fijo ($)</option><option value="porcentaje">Porcentaje (%)</option></select></div>
-<div class="field"><label for="admReservaValor">Valor reserva</label><input id="admReservaValor" type="number" value="50" /></div>
-</div>
-<div class="field"><label for="admPaquetes">Paquetes (Etiqueta|PrecioUSD|Noches)</label><textarea id="admPaquetes">3 días / 2 noches (10 personas)|290|2
+      <div id="tabProveedores" class="tab-pane active">
+        <div class="admin-grid">
+          <form class="form-box" onsubmit="event.preventDefault(); ltGuardarPropiedadAdmin();">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-size:15px;">Registrar / Editar Proveedor</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ltNuevoFormularioAdmin()">+ Nuevo</button>
+            </div>
+            <input type="hidden" id="admEditId" />
+            <div class="form-row">
+              <div class="field"><label for="admTipo">Tipo</label><select id="admTipo"><option value="casa">Casa Completa</option><option value="posada">Posada (hasta 5 hab.)</option></select></div>
+              <div class="field"><label for="admZona">Zona</label><input id="admZona" placeholder="Camurí Grande" required /></div>
+            </div>
+            <div class="field"><label for="admNombre">Nombre del proveedor / propiedad</label><input id="admNombre" required /></div>
+            <div class="field"><label for="admUbicacionRef">Ubicación / Referencia exacta</label><input id="admUbicacionRef" placeholder="A pocos metros del río Camurí Grande, Edo. La Guaira" /></div>
+            <div class="form-row-3">
+              <div class="field"><label for="admHabitacionesNum">Habitaciones (detalle)</label><input id="admHabitacionesNum" value="3 Hab con A/A" /></div>
+              <div class="field"><label for="admBanosNum">Baños</label><input id="admBanosNum" value="2 Baños" /></div>
+              <div class="field"><label for="admCamasDetalle">Camas</label><input id="admCamasDetalle" value="4 Matrimoniales + 2 Individuales" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="admEntrada">Check-in</label><input id="admEntrada" value="8:00 AM" /></div>
+              <div class="field"><label for="admSalida">Check-out</label><input id="admSalida" value="4:00 PM" /></div>
+            </div>
+            <div class="form-row-3">
+              <div class="field"><label for="admCapBase">Capacidad base (pers.)</label><input id="admCapBase" type="number" value="10" /></div>
+              <div class="field"><label for="admMinGrupo">Mín. grupo sin desc.</label><input id="admMinGrupo" type="number" value="7" /></div>
+              <div class="field"><label for="admRecargo">Extra por persona ($)</label><input id="admRecargo" type="number" value="30" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="admReservaTipo">Tipo de reserva</label><select id="admReservaTipo"><option value="fijo">Monto fijo ($)</option><option value="porcentaje">Porcentaje (%)</option></select></div>
+              <div class="field"><label for="admReservaValor">Valor reserva</label><input id="admReservaValor" type="number" value="50" /></div>
+            </div>
+            <div class="field"><label for="admPaquetes">Paquetes (Etiqueta|PrecioUSD|Noches)</label><textarea id="admPaquetes">3 días / 2 noches (10 personas)|290|2
 2 días / 1 noche (10 personas)|260|1</textarea></div>
-<div class="field"><label for="admHabilidades">Etiquetas (separadas por coma)</label><input id="admHabilidades" value="Piscina, Área de parrillera, 3 Habitaciones con A/A, 2 Baños, Cocina equipada, Wi-Fi, Pet friendly" /></div>
-<div class="field"><label for="admReglas">Reglas del contrato (una por línea)</label><textarea id="admReglas">Niños mayores de 5 años cotizan como adultos.
-Grupos familiares menores a 7 personas pagan el monto completo del alquiler.</textarea></div>
-<div class="field">
-<label>Métodos y tasas</label>
-<div class="checks-row" id="admPagosChecks">
-<label><input type="checkbox" value="Pago Móvil (Tasa Euro BCV)" checked /> Euro BCV</label>
-<label><input type="checkbox" value="Divisas" checked /> Divisas</label>
-<label><input type="checkbox" value="Binance (USDT)" checked /> Binance USDT</label>
-</div>
-</div>
-<div class="field"><label for="admHabitaciones">Habitaciones / Lotes (hasta 5: Nombre|Precio|Detalle)</label><textarea id="admHabitaciones">Casa Completa (10 personas)|290|3 Hab A/A · 2 Baños · Parrillera · Piscina</textarea></div>
-<div class="field">
-<label for="admFotosInput">Subir fotos (10+ permitidas)</label>
-<input id="admFotosInput" type="file" accept="image/*" multiple />
-<div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-<button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Convertir a AVIF</button>
-<span id="admAvifStatus" style="font-size:11px;color:var(--muted);"></span>
-</div>
-<div class="avif-thumbs" id="admAvifThumbs"></div>
-</div>
-<button type="submit" class="btn btn-primary">Guardar Proveedor</button>
-</form>
+            <div class="field">
+              <label>Comodidades / Filtros (estilo Airbnb)</label>
+              <div class="checks-row" id="admServiciosChecks">
+                <label><input type="checkbox" value="Piscina" checked /> Piscina</label>
+                <label><input type="checkbox" value="Área de parrillera" checked /> Parrillera</label>
+                <label><input type="checkbox" value="Cocina equipada con utensilios" checked /> Cocina</label>
+                <label><input type="checkbox" value="Sala" checked /> Sala</label>
+                <label><input type="checkbox" value="Wi-Fi" checked /> Wi-Fi</label>
+                <label><input type="checkbox" value="TV / Netflix" checked /> TV / Netflix</label>
+                <label><input type="checkbox" value="Pet friendly" checked /> Pet friendly</label>
+                <label><input type="checkbox" value="Frente al mar" /> Frente al mar</label>
+                <label><input type="checkbox" value="Cerca del río / playa" checked /> Río / Playa</label>
+              </div>
+            </div>
+            <div class="field"><label for="admHabilidades">Etiquetas extra (separadas por coma)</label><input id="admHabilidades" value="A/A en habitaciones" /></div>
+            <div class="field"><label for="admReglas">Reglas del contrato (una por línea)</label><textarea id="admReglas">Niños mayores de 5 años cotizan como adultos.
+Grupos familiares menores a 7 personas pagan el monto completo del alquiler.
+Menos personas mantienen el mismo precio; persona extra $30.</textarea></div>
+            <div class="field">
+              <label>Métodos y tasas</label>
+              <div class="checks-row" id="admPagosChecks">
+                <label><input type="checkbox" value="Pago Móvil (Tasa Euro BCV)" checked /> Euro BCV</label>
+                <label><input type="checkbox" value="Divisas" checked /> Divisas</label>
+                <label><input type="checkbox" value="Binance (USDT)" checked /> Binance USDT</label>
+              </div>
+            </div>
+            <div class="field"><label for="admHabitaciones">Habitaciones / Lotes (hasta 5: Nombre|Precio|Detalle)</label><textarea id="admHabitaciones">Casa Completa (10 personas)|290|3 Hab A/A · 2 Baños · Parrillera · Piscina</textarea></div>
+            <div class="field">
+              <label for="admFotosInput">Subir fotos (10+ permitidas)</label>
+              <input id="admFotosInput" type="file" accept="image/*" multiple />
+              <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Convertir a AVIF</button>
+                <span id="admAvifStatus" style="font-size:11px;color:var(--muted);"></span>
+              </div>
+              <div class="avif-thumbs" id="admAvifThumbs"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
+          </form>
 
-<div class="form-box">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-<h3 style="font-size:15px;">Proveedores Registrados</h3>
-<button type="button" class="btn btn-danger btn-sm" onclick="ltLimpiarTodoCatalogo()">Vaciar</button>
-</div>
-<div id="admListaPropiedades" style="display:grid;gap:8px;"></div>
-</div>
-</div>
+          <div class="form-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:15px;">Proveedores Registrados</h3>
+              <button type="button" class="btn btn-danger btn-sm" onclick="ltLimpiarTodoCatalogo()">Vaciar</button>
+            </div>
+            <div id="admListaPropiedades" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabCotizaciones" class="tab-pane">
+        <div class="form-box">
+          <h3 style="font-size:15px;">Lista de Cotizaciones (más reciente primero)</h3>
+          <div id="admListaCotizaciones" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+
+      <div id="tabFacturacion" class="tab-pane">
+        <div class="form-box">
+          <h3 style="font-size:15px;">Facturación y Referencias</h3>
+          <div id="admListaFacturacion" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+
+      <div id="tabDocumentos" class="tab-pane">
+        <div class="form-box">
+          <h3 style="font-size:15px;">Subir Documentos del Cliente</h3>
+          <div class="form-row">
+            <div class="field"><label for="docClienteSel">Cotización / Cliente</label><select id="docClienteSel"></select></div>
+            <div class="field"><label for="docFileInput">Documento (cédula / comprobante)</label><input id="docFileInput" type="file" accept="image/*,.pdf" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="ltGuardarDocumentoCliente()">Adjuntar Documento</button>
+          <div id="admListaDocumentos" style="display:grid;gap:8px;margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div id="tabCotizaciones" class="tab-pane">
-<div class="form-box">
-<h3 style="font-size:15px;">Lista de Cotizaciones (más reciente primero)</h3>
-<div id="admListaCotizaciones" style="display:grid;gap:10px;"></div>
-</div>
-</div>
-
-<div id="tabFacturacion" class="tab-pane">
-<div class="form-box">
-<h3 style="font-size:15px;">Facturación y Referencias</h3>
-<div id="admListaFacturacion" style="display:grid;gap:10px;"></div>
-</div>
-</div>
-
-<div id="tabDocumentos" class="tab-pane">
-<div class="form-box">
-<h3 style="font-size:15px;">Subir Documentos del Cliente</h3>
-<div class="form-row">
-<div class="field"><label for="docClienteSel">Cotización / Cliente</label><select id="docClienteSel"></select></div>
-<div class="field"><label for="docFileInput">Documento (cédula / comprobante)</label><input id="docFileInput" type="file" accept="image/*,.pdf" /></div>
-</div>
-<button type="button" class="btn btn-primary" onclick="ltGuardarDocumentoCliente()">Adjuntar Documento</button>
-<div id="admListaDocumentos" style="display:grid;gap:8px;margin-top:8px;"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
 <script>
 const LT_API_URL = "https://script.google.com/macros/s/AKfycbzTgpd9PUjzA0bQ9DisfgjmO4QzqyzSQMTXUB-LP-IVRwoaslxNaifohE_t2ov8oGgYmQ/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
@@ -625,76 +679,76 @@ const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
 
 const LT_TASAS = {
-EURO: Number(localStorage.getItem(LT_TASA_EURO_KEY)) || 1180,
-USD: 1
+  EURO: Number(localStorage.getItem(LT_TASA_EURO_KEY)) || 1180,
+  USD: 1
 };
 
 const LT_DEMOS_INICIALES = [
-{
-id: "PROP-CAMURI-01",
-tipo: "casa",
-nombre: "Casa Camurí Grande - La Guaira",
-zona: "Camurí Grande",
-ubicacion: "Camurí Grande, Edo. La Guaira (a pocos metros del río Camurí Grande)",
-distancia: "A pocos metros del río Camurí Grande",
-rating: 4.9,
-resenas: 48,
-capacidadMax: 10,
-disponibleEstaSemana: true,
-badge: { tipo: "ok", texto: "Disponible hoy" },
-contrato: { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "fijo", reservaValor: 50, minimoNoches: 1 },
-paquetes: [
-{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
-{ label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
-],
-tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas", "Binance (USDT)"],
-reglas: [
-"Niños mayores de 5 años cotizan como adultos.",
-"Grupos familiares menores a 7 personas pagan el monto completo del alquiler."
-],
-habilidades: ["Piscina", "Área de parrillera", "3 Habitaciones con A/A", "2 Baños", "Cocina equipada", "Wi-Fi", "Pet friendly"],
-beneficios: ["piscina", "cocina", "mascotas", "wifi", "cerca_playa"],
-horarioEntrada: "8:00 AM",
-horarioSalida: "4:00 PM",
-precioNoche: 260,
-imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
-galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"],
-diasAgotados: [4, 5, 6, 18, 19, 32],
-diasUltimas: [8, 22, 23],
-habitaciones: [
-{ id: "CASA-FULL", nombre: "Casa Completa (Hasta 10 personas)", estado: "Disponible", estadoColor: "#166534", detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera", precio: 290, imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" }
-]
-},
-{
-id: "POS-01",
-tipo: "posada",
-nombre: "Posada Casa del Mar - Chuspa",
-zona: "Chuspa",
-ubicacion: "Frente al Mar, Chuspa, La Guaira",
-distancia: "A 3 min de la playa",
-rating: 4.9,
-resenas: 124,
-capacidadMax: 6,
-disponibleEstaSemana: true,
-badge: { tipo: "ok", texto: "Disponible hoy" },
-contrato: { capacidadBase: 4, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50, minimoNoches: 1 },
-paquetes: [{ label: "Por noche", precioUsd: 85, noches: 1 }],
-tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas", "Binance (USDT)"],
-reglas: ["Abono del 50% para bloquear cupo."],
-habilidades: ["Frente al mar", "Piscina", "Cocina", "Wi-Fi", "Pet friendly"],
-beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "frente_mar"],
-horarioEntrada: "2:00 PM",
-horarioSalida: "12:00 PM",
-precioNoche: 85,
-imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
-galeria: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"],
-diasAgotados: [4, 5, 6, 7, 18, 19],
-diasUltimas: [8, 22],
-habitaciones: [
-{ id: "HAB-1A", nombre: "Matrimonial Vista al Mar (Tipo 1)", estado: "2 disponibles", estadoColor: "#166534", detalle: "1 Cama Queen · A/A · Balcón", precio: 85, imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" },
-{ id: "HAB-1B", nombre: "Familiar Piscina (Tipo 2)", estado: "Solo 1 disponible", estadoColor: "#b45309", detalle: "1 King + 1 Litera · Terraza", precio: 120, imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80" }
-]
-}
+  {
+    id: "PROP-CAMURI-01",
+    tipo: "casa",
+    nombre: "Casa Camurí Grande - La Guaira",
+    zona: "Camurí Grande",
+    ubicacion: "Camurí Grande, Edo. La Guaira (a pocos metros del río Camurí Grande)",
+    distancia: "A pocos metros del río Camurí Grande",
+    rating: 4.9,
+    resenas: 48,
+    capacidadMax: 10,
+    disponibleEstaSemana: true,
+    badge: { tipo: "ok", texto: "Disponible hoy" },
+    contrato: { capacidadBase: 10, minGrupoSinDesc: 7, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "fijo", reservaValor: 50, minimoNoches: 1 },
+    paquetes: [
+      { label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
+      { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
+    ],
+    tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas", "Binance (USDT)"],
+    reglas: [
+      "Niños mayores de 5 años cotizan como adultos.",
+      "Grupos familiares menores a 7 personas pagan el monto completo del alquiler."
+    ],
+    habilidades: ["Piscina", "Área de parrillera", "3 Habitaciones con A/A", "2 Baños", "Cocina equipada", "Wi-Fi", "Pet friendly"],
+    beneficios: ["piscina", "cocina", "mascotas", "wifi", "cerca_playa"],
+    horarioEntrada: "8:00 AM",
+    horarioSalida: "4:00 PM",
+    precioNoche: 260,
+    imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
+    galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"],
+    diasAgotados: [4, 5, 6, 18, 19, 32],
+    diasUltimas: [8, 22, 23],
+    habitaciones: [
+      { id: "CASA-FULL", nombre: "Casa Completa (Hasta 10 personas)", estado: "Disponible", estadoColor: "#166534", detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera", precio: 290, imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" }
+    ]
+  },
+  {
+    id: "POS-01",
+    tipo: "posada",
+    nombre: "Posada Casa del Mar - Chuspa",
+    zona: "Chuspa",
+    ubicacion: "Frente al Mar, Chuspa, La Guaira",
+    distancia: "A 3 min de la playa",
+    rating: 4.9,
+    resenas: 124,
+    capacidadMax: 6,
+    disponibleEstaSemana: true,
+    badge: { tipo: "ok", texto: "Disponible hoy" },
+    contrato: { capacidadBase: 4, minGrupoSinDesc: 2, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50, minimoNoches: 1 },
+    paquetes: [{ label: "Por noche", precioUsd: 85, noches: 1 }],
+    tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas", "Binance (USDT)"],
+    reglas: ["Abono del 50% para bloquear cupo."],
+    habilidades: ["Frente al mar", "Piscina", "Cocina", "Wi-Fi", "Pet friendly"],
+    beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "frente_mar"],
+    horarioEntrada: "2:00 PM",
+    horarioSalida: "12:00 PM",
+    precioNoche: 85,
+    imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
+    galeria: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"],
+    diasAgotados: [4, 5, 6, 7, 18, 19],
+    diasUltimas: [8, 22],
+    habitaciones: [
+      { id: "HAB-1A", nombre: "Matrimonial Vista al Mar (Tipo 1)", estado: "2 disponibles", estadoColor: "#166534", detalle: "1 Cama Queen · A/A · Balcón", precio: 85, imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" },
+      { id: "HAB-1B", nombre: "Familiar Piscina (Tipo 2)", estado: "Solo 1 disponible", estadoColor: "#b45309", detalle: "1 King + 1 Litera · Terraza", precio: 120, imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80" }
+    ]
+  }
 ];
 
 let ltPropiedades = [];
@@ -706,83 +760,103 @@ let ltPropActual = null;
 let ltHabActualId = null;
 let ltFechaInicio = null;
 let ltFechaFin = null;
-    let ltFechaHover = null;
-    let ltBloqueosRemotos = new Map();
+let ltFechaHover = null;
+let ltBloqueosRemotos = new Map();
 let ltBorradorFotos = [];
+let ltFiltroCheckin = null;
+let ltFiltroCheckout = null;
 
-    function ltIsoLocal(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
+function ltIsoLocal(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-    function ltParseIsoLocal(iso) {
-      const [y, m, d] = String(iso).split("-").map(Number);
-      const dt = new Date(y, (m || 1) - 1, d || 1);
-      dt.setHours(0, 0, 0, 0);
-      return dt;
-    }
+function ltParseIsoLocal(iso) {
+  const [y, m, d] = String(iso).split("-").map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  dt.setHours(0, 0, 0, 0);
+  return dt;
+}
 
 function ltCargarTodo() {
-try {
-const raw = localStorage.getItem(LT_STORAGE_KEY);
-ltPropiedades = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
-if (!Array.isArray(ltPropiedades)) ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
-} catch (_) {
-ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
-}
-try {
-ltCotizaciones = JSON.parse(localStorage.getItem(LT_COTIZACIONES_KEY) || "[]");
-if (!Array.isArray(ltCotizaciones)) ltCotizaciones = [];
-} catch (_) { ltCotizaciones = []; }
-try {
-ltDocumentos = JSON.parse(localStorage.getItem(LT_DOCS_KEY) || "[]");
-if (!Array.isArray(ltDocumentos)) ltDocumentos = [];
-} catch (_) { ltDocumentos = []; }
-ltGuardarCatalogo();
-ltActualizarContadorCotizaciones();
+  try {
+    const raw = localStorage.getItem(LT_STORAGE_KEY);
+    ltPropiedades = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
+    if (!Array.isArray(ltPropiedades)) ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
+  } catch (_) {
+    ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
+  }
+  try {
+    ltCotizaciones = JSON.parse(localStorage.getItem(LT_COTIZACIONES_KEY) || "[]");
+    if (!Array.isArray(ltCotizaciones)) ltCotizaciones = [];
+  } catch (_) { ltCotizaciones = []; }
+  try {
+    ltDocumentos = JSON.parse(localStorage.getItem(LT_DOCS_KEY) || "[]");
+    if (!Array.isArray(ltDocumentos)) ltDocumentos = [];
+  } catch (_) { ltDocumentos = []; }
+  ltGuardarCatalogo();
+  ltActualizarContadorCotizaciones();
 }
 
 function ltGuardarCatalogo() {
-try { localStorage.setItem(LT_STORAGE_KEY, JSON.stringify(ltPropiedades)); } catch (_) {}
+  try { localStorage.setItem(LT_STORAGE_KEY, JSON.stringify(ltPropiedades)); } catch (_) {}
 }
 function ltGuardarCotizaciones() {
-try { localStorage.setItem(LT_COTIZACIONES_KEY, JSON.stringify(ltCotizaciones)); } catch (_) {}
-ltActualizarContadorCotizaciones();
+  try { localStorage.setItem(LT_COTIZACIONES_KEY, JSON.stringify(ltCotizaciones)); } catch (_) {}
+  ltActualizarContadorCotizaciones();
 }
 function ltGuardarDocumentos() {
-try { localStorage.setItem(LT_DOCS_KEY, JSON.stringify(ltDocumentos)); } catch (_) {}
+  try { localStorage.setItem(LT_DOCS_KEY, JSON.stringify(ltDocumentos)); } catch (_) {}
 }
 function ltActualizarContadorCotizaciones() {
-const el = document.getElementById("cotizacionesHoy");
-if (el) el.textContent = String(ltCotizaciones.length);
+  const el = document.getElementById("cotizacionesHoy");
+  if (el) el.textContent = String(ltCotizaciones.length);
+}
+
+async function ltSincronizarCatalogoRemoto() {
+  try {
+    const res = await fetch(`${LT_API_URL}?action=getCatalogo`);
+    const data = await res.json();
+    if (!data || !data.ok) return;
+    if (data.config && Number(data.config.tasa_bcv) > 0) {
+      LT_TASAS.EURO = Number(data.config.tasa_bcv);
+      localStorage.setItem(LT_TASA_EURO_KEY, String(LT_TASAS.EURO));
+      ltActualizarUiTasaEuro();
+    }
+    if (Array.isArray(data.propiedades) && data.propiedades.length) {
+      ltPropiedades = data.propiedades;
+      ltGuardarCatalogo();
+      ltAplicarFiltros();
+    }
+  } catch (_) {}
 }
 
 function ltActualizarUiTasaEuro() {
-const val = Number(LT_TASAS.EURO) || 1180;
-const pill = document.getElementById("tasaPill");
-if (pill) pill.textContent = `EUR BCV: ${val.toFixed(2)} · USD`;
-const input = document.getElementById("admTasaEuroBcv");
-if (input) input.value = val;
-const sel = document.getElementById("cotTasa");
-if (sel) {
-sel.innerHTML = `
-         <option value="EURO">Bolívares · Tasa Euro BCV (${val.toFixed(2)})</option>
-         <option value="USD">Divisas / Binance USDT (1:1)</option>
-       `;
-}
+  const val = Number(LT_TASAS.EURO) || 1180;
+  const pill = document.getElementById("tasaPill");
+  if (pill) pill.textContent = `EUR BCV: ${val.toFixed(2)} · USD`;
+  const input = document.getElementById("admTasaEuroBcv");
+  if (input) input.value = val;
+  const sel = document.getElementById("cotTasa");
+  if (sel) {
+    sel.innerHTML = `
+      <option value="EURO">Bolívares · Tasa Euro BCV (${val.toFixed(2)})</option>
+      <option value="USD">Divisas / Binance USDT (1:1)</option>
+    `;
+  }
 }
 
 function ltGuardarTasaEuroBcv() {
-const raw = Number(document.getElementById("admTasaEuroBcv").value);
-const status = document.getElementById("admTasaStatus");
-if (!raw || raw <= 0) { status.textContent = "Ingresa una tasa válida mayor a 0."; return; }
-LT_TASAS.EURO = raw;
-localStorage.setItem(LT_TASA_EURO_KEY, String(raw));
-ltActualizarUiTasaEuro();
-if (ltPropActual) ltRenderCotizacion();
-status.textContent = `Tasa Euro BCV actualizada a ${raw.toFixed(2)} Bs.`;
+  const raw = Number(document.getElementById("admTasaEuroBcv").value);
+  const status = document.getElementById("admTasaStatus");
+  if (!raw || raw <= 0) { status.textContent = "Ingresa una tasa válida mayor a 0."; return; }
+  LT_TASAS.EURO = raw;
+  localStorage.setItem(LT_TASA_EURO_KEY, String(raw));
+  ltActualizarUiTasaEuro();
+  if (ltPropActual) ltRenderCotizacion();
+  status.textContent = `Tasa Euro BCV actualizada a ${raw.toFixed(2)} Bs.`;
 }
 
 function ltAbrirModalAdmin() { document.getElementById("adminBackdrop").classList.add("open"); }
@@ -790,767 +864,835 @@ function ltCerrarModalAdmin() { document.getElementById("adminBackdrop").classLi
 function ltAutocompletarClaveTemp(el) { if (el && !el.value) el.value = LT_ADMIN_KEY_TEMP; }
 
 function ltVerificarClaveAdmin() {
-const pin = document.getElementById("admPin").value.trim();
-const msg = document.getElementById("admLoginMsg");
-if (pin !== LT_ADMIN_KEY_TEMP) { msg.textContent = "Clave incorrecta."; return; }
-msg.textContent = "";
-document.getElementById("adminLoginBox").style.display = "none";
-document.getElementById("adminPanelBox").style.display = "block";
-ltActualizarUiTasaEuro();
-ltRenderAdminLista();
-ltRenderCotizacionesAdmin();
-ltRenderFacturacionAdmin();
-ltRenderDocumentosAdmin();
+  const pin = document.getElementById("admPin").value.trim();
+  const msg = document.getElementById("admLoginMsg");
+  if (pin !== LT_ADMIN_KEY_TEMP) { msg.textContent = "Clave incorrecta."; return; }
+  msg.textContent = "";
+  document.getElementById("adminLoginBox").style.display = "none";
+  document.getElementById("adminPanelBox").style.display = "block";
+  ltActualizarUiTasaEuro();
+  ltRenderAdminLista();
+  ltRenderCotizacionesAdmin();
+  ltRenderFacturacionAdmin();
+  ltRenderDocumentosAdmin();
 }
 
 function ltCambiarTabAdmin(btn) {
-document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-btn.classList.add("active");
-const pane = document.getElementById(btn.dataset.tab);
-if (pane) pane.classList.add("active");
-if (btn.dataset.tab === "tabCotizaciones") ltRenderCotizacionesAdmin();
-if (btn.dataset.tab === "tabFacturacion") ltRenderFacturacionAdmin();
-if (btn.dataset.tab === "tabDocumentos") ltRenderDocumentosAdmin();
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  const pane = document.getElementById(btn.dataset.tab);
+  if (pane) pane.classList.add("active");
+  if (btn.dataset.tab === "tabCotizaciones") ltRenderCotizacionesAdmin();
+  if (btn.dataset.tab === "tabFacturacion") ltRenderFacturacionAdmin();
+  if (btn.dataset.tab === "tabDocumentos") ltRenderDocumentosAdmin();
 }
 
+function ltToggleHeroCalendario(ev) {
+  ev.stopPropagation();
+  const pop = document.getElementById("heroCalPop");
+  pop.classList.toggle("open");
+  if (pop.classList.contains("open")) ltRenderHeroCalendario();
+}
+function ltCerrarHeroCalendario() {
+  document.getElementById("heroCalPop").classList.remove("open");
+}
+function ltLimpiarFiltroFechas() {
+  ltFiltroCheckin = null;
+  ltFiltroCheckout = null;
+  document.getElementById("heroFechasBtn").value = "Cualquier fecha";
+  ltRenderHeroCalendario();
+  ltAplicarFiltros();
+}
+function ltPickFiltroFecha(iso) {
+  const dt = ltParseIsoLocal(iso);
+  if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) {
+    ltFiltroCheckin = dt;
+    ltFiltroCheckout = null;
+  } else {
+    ltFiltroCheckout = dt;
+  }
+  const f1 = ltFiltroCheckin ? ltFiltroCheckin.toLocaleDateString("es-VE") : "";
+  const f2 = ltFiltroCheckout ? ltFiltroCheckout.toLocaleDateString("es-VE") : "";
+  document.getElementById("heroFechasBtn").value = f1 && f2 ? `${f1} - ${f2}` : (f1 || "Cualquier fecha");
+  ltRenderHeroCalendario();
+  ltAplicarFiltros();
+}
+function ltRenderHeroCalendario() {
+  const cont = document.getElementById("heroMonthsContainer");
+  if (!cont) return;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const mesesMap = new Map();
+  for (let i = 0; i < 60; i++) {
+    const d = new Date(hoy.getTime() + i * 86400000);
+    const mk = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
+  }
+  const meses = Array.from(mesesMap.values()).slice(0, 2);
+  const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  cont.innerHTML = meses.map(m => {
+    const firstDow = new Date(m.year, m.month, 1).getDay();
+    const total = new Date(m.year, m.month + 1, 0).getDate();
+    let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
+    for (let day = 1; day <= total; day++) {
+      const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
+      if (dObj < hoy) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
+      const k = ltIsoLocal(dObj);
+      let cls = "avail";
+      if (ltFiltroCheckin && !ltFiltroCheckout && dObj.getTime() === ltFiltroCheckin.getTime()) cls = "selected endpoint";
+      else if (ltFiltroCheckin && ltFiltroCheckout && dObj >= ltFiltroCheckin && dObj <= ltFiltroCheckout) cls = "selected";
+      cells += `<div class="day-cell ${cls}" onclick="ltPickFiltroFecha('${k}')">${day}</div>`;
+    }
+    return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
+  }).join("");
+  const res = document.getElementById("heroCalResumen");
+  if (res) {
+    res.textContent = ltFiltroCheckin && ltFiltroCheckout
+      ? `${ltFiltroCheckin.toLocaleDateString("es-VE")} → ${ltFiltroCheckout.toLocaleDateString("es-VE")}`
+      : (ltFiltroCheckin ? `Entrada: ${ltFiltroCheckin.toLocaleDateString("es-VE")} (elige salida)` : "Selecciona entrada y salida");
+  }
+}
+document.addEventListener("click", () => ltCerrarHeroCalendario());
+
 function ltMapearBeneficios(habilidades) {
-const t = (habilidades || []).join(" ").toLowerCase();
-const out = [];
-if (t.includes("piscina")) out.push("piscina");
-if (t.includes("cocina") || t.includes("parrillera")) out.push("cocina");
-if (t.includes("pet") || t.includes("mascota")) out.push("mascotas");
-if (t.includes("wifi") || t.includes("wi-fi")) out.push("wifi");
-if (t.includes("frente al mar")) out.push("frente_mar");
-if (t.includes("playa") || t.includes("río") || t.includes("rio")) out.push("cerca_playa");
-return out;
+  const t = (habilidades || []).join(" ").toLowerCase();
+  const out = [];
+  if (t.includes("piscina")) out.push("piscina");
+  if (t.includes("cocina") || t.includes("parrillera")) out.push("cocina");
+  if (t.includes("pet") || t.includes("mascota")) out.push("mascotas");
+  if (t.includes("wifi") || t.includes("wi-fi")) out.push("wifi");
+  if (t.includes("frente al mar")) out.push("frente_mar");
+  if (t.includes("playa") || t.includes("río") || t.includes("rio")) out.push("cerca_playa");
+  return out;
 }
 
 function ltRenderCatalogo(lista) {
-document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"} (La Guaira)`;
-document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
-const grid = document.getElementById("posadasGrid");
-if (!lista.length) {
-grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong><br>Haz clic en <b>lovetravel.lat</b> para registrar proveedores.</div>`;
-return;
-}
-grid.innerHTML = lista.map(p => {
-const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.precioNoche || 0);
-const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
-const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
-return `
-         <article class="card">
-           <div class="card-img-wrap" onclick="ltAbrirModal('${p.id}')">
-             <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
-             <span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
-             <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
-           </div>
-           <div class="card-body">
-             <div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div>
-             <div class="card-sub">${p.distancia || p.zona} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
-             <div class="card-skills">${skills}</div>
-             <div class="card-meta-row">
-               <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
-               <span style="font-size:11px;color:#e87755;font-weight:700;">+${p.contrato?.recargoExtraUsd || 30}$/extra</span>
-             </div>
-             <div class="card-footer">
-               <div class="price-block">
-                 <strong>$${precioBase}</strong> <span>${labelBase}</span>
-                 <span class="price-abono">Reserva: ${p.contrato?.reservaTipo === "fijo" ? "$" + p.contrato.reservaValor : (p.contrato?.reservaValor || 50) + "%"}</span>
-               </div>
-               <button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirModal('${p.id}')">Cotizar</button>
-             </div>
-           </div>
-         </article>
-       `;
-}).join("");
+  document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"} (La Guaira)`;
+  document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
+  const grid = document.getElementById("posadasGrid");
+  if (!lista.length) {
+    grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong><br>Haz clic en <b>lovetravel.lat</b> para registrar proveedores.</div>`;
+    return;
+  }
+  grid.innerHTML = lista.map(p => {
+    const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.precioNoche || 0);
+    const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
+    const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
+    return `
+      <article class="card">
+        <div class="card-img-wrap" onclick="ltAbrirModal('${p.id}')">
+          <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+          <span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
+          <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div>
+          <div class="card-sub">${p.distancia || p.zona} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
+          <div class="card-skills">${skills}</div>
+          <div class="card-meta-row">
+            <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
+            <span style="font-size:11px;color:#e87755;font-weight:700;">+${p.contrato?.recargoExtraUsd || 30}$/extra</span>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <strong>$${precioBase}</strong> <span>${labelBase}</span>
+              <span class="price-abono">Reserva: ${p.contrato?.reservaTipo === "fijo" ? "$" + p.contrato.reservaValor : (p.contrato?.reservaValor || 50) + "%"}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirModal('${p.id}')">Cotizar</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 function ltAplicarFiltros() {
-const q = document.getElementById("searchInput").value.trim().toLowerCase();
-const sem = document.getElementById("checkSemana").value;
-const filtradas = ltPropiedades.filter(p => {
-if (q) {
-const txt = `${p.nombre} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
-if (!txt.includes(q)) return false;
-}
-if (sem === "semana" && !p.disponibleEstaSemana) return false;
-if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
-if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
-if (ltFiltroActivo !== "todas" && ltFiltroActivo !== "semana" && !(p.beneficios || []).includes(ltFiltroActivo)) return false;
-return true;
-});
-ltRenderCatalogo(filtradas);
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const huespedesFiltro = Number(document.getElementById("guestsInput")?.value || 1);
+  const filtradas = ltPropiedades.filter(p => {
+    if (q) {
+      const txt = `${p.nombre} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
+      if (!txt.includes(q)) return false;
+    }
+    if (huespedesFiltro > 1 && Number(p.capacidadMax || 10) < huespedesFiltro && p.tipo === "posada") return false;
+    if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
+    if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
+    if (ltFiltroActivo !== "todas" && ltFiltroActivo !== "semana" && !(p.beneficios || []).includes(ltFiltroActivo)) return false;
+    return true;
+  });
+  ltRenderCatalogo(filtradas);
 }
 
 document.querySelectorAll("#filtersRow .chip").forEach(btn => {
-btn.addEventListener("click", () => {
-const f = btn.dataset.filter;
-const z = btn.dataset.zone;
-if (f) {
-ltFiltroActivo = f;
-document.querySelectorAll("#filtersRow .chip[data-filter]").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-} else if (z) {
-if (ltZonaActiva === z) { ltZonaActiva = ""; btn.classList.remove("active"); }
-else { ltZonaActiva = z; document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
-}
-ltAplicarFiltros();
-});
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    const z = btn.dataset.zone;
+    if (f) {
+      ltFiltroActivo = f;
+      document.querySelectorAll("#filtersRow .chip[data-filter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    } else if (z) {
+      if (ltZonaActiva === z) { ltZonaActiva = ""; btn.classList.remove("active"); }
+      else { ltZonaActiva = z; document.querySelectorAll("#filtersRow .chip[data-zone]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+    }
+    ltAplicarFiltros();
+  });
 });
 
 function ltDiasRangoSeleccionado() {
-      if (!ltFechaInicio || !ltFechaFin) return 0;
-      const diff = Math.round((ltFechaFin.getTime() - ltFechaInicio.getTime()) / 86400000);
-      if (!ltFechaInicio) return 0;
-      const fin = ltFechaFin || ltFechaInicio;
-      const diff = Math.round((fin.getTime() - ltFechaInicio.getTime()) / 86400000);
-return Math.max(1, diff + 1);
+  if (!ltFechaInicio) return 0;
+  const fin = ltFechaFin || ltFechaInicio;
+  const diff = Math.round((fin.getTime() - ltFechaInicio.getTime()) / 86400000);
+  return Math.max(1, diff + 1);
 }
 
 function ltSincronizarPlanPorDias() {
-const sel = document.getElementById("cotPaquete");
-if (!sel || !ltPropActual) return;
-const dias = ltDiasRangoSeleccionado();
-const paquetes = ltPropActual.paquetes || [];
-if (dias === 3) {
-const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
-if (idx >= 0) sel.value = String(idx);
-} else if (dias === 2) {
-const idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días"));
-if (idx >= 0) sel.value = String(idx);
-} else if (dias > 3) {
-sel.value = "ASESOR";
-}
+  const sel = document.getElementById("cotPaquete");
+  if (!sel || !ltPropActual) return;
+  const dias = ltDiasRangoSeleccionado();
+  const paquetes = ltPropActual.paquetes || [];
+  if (dias === 3) {
+    const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
+    if (idx >= 0) sel.value = String(idx);
+  } else if (dias === 2) {
+    const idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días"));
+    if (idx >= 0) sel.value = String(idx);
+  } else if (dias > 3) {
+    sel.value = "ASESOR";
+  }
 }
 
 function ltCalcularCotizacion(p) {
-const dias = ltDiasRangoSeleccionado();
-const selVal = document.getElementById("cotPaquete").value;
-const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
+  const dias = ltDiasRangoSeleccionado();
+  const selVal = document.getElementById("cotPaquete").value;
+  const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
 
-const paquetes = (p.paquetes && p.paquetes.length) ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
-const paqIdx = parseInt(selVal, 10);
-const paq = (!isNaN(paqIdx) && paquetes[paqIdx]) ? paquetes[paqIdx] : paquetes[0];
+  const paquetes = (p.paquetes && p.paquetes.length) ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
+  const paqIdx = parseInt(selVal, 10);
+  const paq = (!isNaN(paqIdx) && paquetes[paqIdx]) ? paquetes[paqIdx] : paquetes[0];
 
-const huespedes = Math.max(1, parseInt(document.getElementById("cotHuespedes").value, 10) || 1);
-const contrato = p.contrato || { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50 };
-const capBase = Number(contrato.capacidadBase) || 10;
-const extra = (contrato.aplicaRecargoSobreBase && huespedes > capBase) ? (huespedes - capBase) : 0;
-const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0);
-const baseUsd = Number(paq.precioUsd) || 0;
-const totalUsd = baseUsd + recargoUsd;
-const reservaUsd = contrato.reservaTipo === "fijo"
-? Math.min(totalUsd, Number(contrato.reservaValor) || 50)
-: Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
-const saldoUsd = Math.max(0, totalUsd - reservaUsd);
-const tasaKey = document.getElementById("cotTasa").value || "EURO";
-const tasaVal = LT_TASAS[tasaKey] || 1;
+  const huespedes = Math.max(1, parseInt(document.getElementById("cotHuespedes").value, 10) || 1);
+  const contrato = p.contrato || { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50 };
+  const capBase = Number(contrato.capacidadBase) || 10;
+  const extra = (contrato.aplicaRecargoSobreBase && huespedes > capBase) ? (huespedes - capBase) : 0;
+  const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0);
+  const baseUsd = Number(paq.precioUsd) || 0;
+  const totalUsd = baseUsd + recargoUsd;
+  const reservaUsd = contrato.reservaTipo === "fijo"
+    ? Math.min(totalUsd, Number(contrato.reservaValor) || 50)
+    : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
+  const saldoUsd = Math.max(0, totalUsd - reservaUsd);
+  const tasaKey = document.getElementById("cotTasa").value || "EURO";
+  const tasaVal = LT_TASAS[tasaKey] || 1;
 
-return {
-dias,
-aCotizarAsesor,
-paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
-huespedes,
-capBase,
-extra,
-baseUsd: aCotizarAsesor ? 0 : baseUsd,
-recargoUsd: aCotizarAsesor ? 0 : recargoUsd,
-totalUsd: aCotizarAsesor ? 0 : totalUsd,
-reservaUsd: aCotizarAsesor ? 0 : reservaUsd,
-saldoUsd: aCotizarAsesor ? 0 : saldoUsd,
-tasaKey,
-tasaVal,
-refTotal: aCotizarAsesor ? 0 : totalUsd * tasaVal,
-refReserva: aCotizarAsesor ? 0 : reservaUsd * tasaVal
-};
+  return {
+    dias,
+    aCotizarAsesor,
+    paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
+    huespedes,
+    capBase,
+    extra,
+    baseUsd: aCotizarAsesor ? 0 : baseUsd,
+    recargoUsd: aCotizarAsesor ? 0 : recargoUsd,
+    totalUsd: aCotizarAsesor ? 0 : totalUsd,
+    reservaUsd: aCotizarAsesor ? 0 : reservaUsd,
+    saldoUsd: aCotizarAsesor ? 0 : saldoUsd,
+    tasaKey,
+    tasaVal,
+    refTotal: aCotizarAsesor ? 0 : totalUsd * tasaVal,
+    refReserva: aCotizarAsesor ? 0 : reservaUsd * tasaVal
+  };
 }
 
 function ltRenderCotizacion() {
-if (!ltPropActual) return;
-const c = ltCalcularCotizacion(ltPropActual);
-const resEl = document.getElementById("cotResultado");
-      const btn = document.querySelector('#modalBackdrop .btn-primary');
-      const btn = document.getElementById("btnEnviarCot");
+  if (!ltPropActual) return;
+  const c = ltCalcularCotizacion(ltPropActual);
+  const resEl = document.getElementById("cotResultado");
+  const btn = document.getElementById("btnEnviarCot");
 
-if (c.aCotizarAsesor) {
-resEl.innerHTML = `
-         <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
-         <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
-         <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
-       `;
-if (btn) btn.textContent = "Enviar a Asesor";
-return;
+  if (c.aCotizarAsesor) {
+    resEl.innerHTML = `
+      <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
+      <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
+      <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
+    `;
+    if (btn) btn.textContent = "Enviar a Asesor";
+    return;
+  }
+
+  if (btn) btn.textContent = "Enviar Solicitud de Cotización";
+  resEl.innerHTML = `
+    <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
+    <div class="quote-row"><span>Extras (${c.extra} pers. sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
+    <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
+    <div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div>
+    <div class="quote-row"><span>Saldo pendiente:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div>
+    <div class="quote-row" style="color:var(--muted);"><span>Referencia ${c.tasaKey}:</span><strong>${c.tasaKey === "USD" ? "$" + c.refTotal.toFixed(2) : "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 })}</strong></div>
+  `;
 }
 
-if (btn) btn.textContent = "Enviar Solicitud de Cotización";
-resEl.innerHTML = `
-       <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
-       <div class="quote-row"><span>Extras (${c.extra} pers. sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
-       <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
-       <div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div>
-       <div class="quote-row"><span>Saldo pendiente:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div>
-       <div class="quote-row" style="color:var(--muted);"><span>Referencia ${c.tasaKey}:</span><strong>${c.tasaKey === "USD" ? "$" + c.refTotal.toFixed(2) : "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 })}</strong></div>
-     `;
-}
-
-    async function ltSincronizarBloqueosRemotos(idPosada) {
-      ltBloqueosRemotos = new Map();
-      try {
-        const res = await fetch(`${LT_API_URL}?action=disponibilidad&id_posada=${encodeURIComponent(idPosada)}`);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.bloqueos)) {
-          data.bloqueos.forEach(b => {
-            if (!b.fecha) return;
-            const est = String(b.estado || "").toUpperCase();
-            ltBloqueosRemotos.set(String(b.fecha), est === "RESERVADO" ? "sold" : "low");
-          });
-          if (ltPropActual && ltPropActual.id === idPosada) ltRenderCalendario40Dias();
-        }
-      } catch (_) {}
+async function ltSincronizarBloqueosRemotos(idPosada) {
+  ltBloqueosRemotos = new Map();
+  try {
+    const res = await fetch(`${LT_API_URL}?action=disponibilidad&id_posada=${encodeURIComponent(idPosada)}`);
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.bloqueos)) {
+      data.bloqueos.forEach(b => {
+        if (!b.fecha) return;
+        const est = String(b.estado || "").toUpperCase();
+        ltBloqueosRemotos.set(String(b.fecha), est === "RESERVADO" ? "sold" : "low");
+      });
+      if (ltPropActual && ltPropActual.id === idPosada) ltRenderCalendario40Dias();
     }
+  } catch (_) {}
+}
 
 function ltAbrirModal(id) {
-ltPropActual = ltPropiedades.find(p => p.id === id);
-if (!ltPropActual) return;
-ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null;
-const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-ltFechaInicio = new Date(hoy.getTime() + 86400000);
-ltFechaFin = new Date(hoy.getTime() + 3 * 86400000);
-      ltFechaHover = null;
+  ltPropActual = ltPropiedades.find(p => p.id === id);
+  if (!ltPropActual) return;
+  ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  ltFechaInicio = ltFiltroCheckin ? new Date(ltFiltroCheckin.getTime()) : new Date(hoy.getTime() + 86400000);
+  ltFechaFin = ltFiltroCheckout ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
+  ltFechaHover = null;
 
-document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
-document.getElementById("modalTitle").textContent = ltPropActual.nombre;
-document.getElementById("modalSubtitle").textContent = `${ltPropActual.ubicacion} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
-document.getElementById("cotMsg").textContent = "";
+  document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
+  document.getElementById("modalTitle").textContent = ltPropActual.nombre;
+  document.getElementById("modalSubtitle").textContent = `${ltPropActual.ubicacion} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
+  document.getElementById("cotMsg").textContent = "";
 
-const gal = (ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen];
-document.getElementById("modalGallery").innerHTML = gal.map(u => `<img src="${u}" alt="${ltPropActual.nombre}" />`).join("");
+  const gal = (ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen];
+  document.getElementById("modalGallery").innerHTML = gal.map(u => `<img src="${u}" alt="${ltPropActual.nombre}" onclick="ltPropActual.imagen='${u}';ltRenderCalendario40Dias();" />`).join("");
 
-const paqSel = document.getElementById("cotPaquete");
-const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
-paqSel.innerHTML =
-paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
-`<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
+  const paqSel = document.getElementById("cotPaquete");
+  const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
+  paqSel.innerHTML =
+    paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
+    `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
 
-document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
-ltActualizarUiTasaEuro();
+  document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
+  ltActualizarUiTasaEuro();
 
-document.getElementById("modalContratoBox").innerHTML = `
-       <div><strong>Condiciones del proveedor:</strong></div>
-       ${(ltPropActual.reglas || []).map(r => `<div>• ${r}</div>`).join("") || "<div>• Sujeto a disponibilidad.</div>"}
-       <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
-     `;
+  const distribucion = ltPropActual.distribucion
+    ? `<div><strong>Distribución:</strong> ${ltPropActual.distribucion.habitaciones || ""} · ${ltPropActual.distribucion.banos || ""} · ${ltPropActual.distribucion.camas || ""}</div>`
+    : "";
 
-document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => `
-       <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" onclick="ltHabActualId='${h.id}';ltAbrirModal('${ltPropActual.id}')">
-         <img src="${h.imagen || ltPropActual.imagen}" alt="${h.nombre}" />
-         <div>
-           <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
-           <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
-           <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
-           <div style="font-size:12px;font-weight:700;margin-top:4px;">$${h.precio}</div>
-         </div>
-       </div>
-     `).join("");
+  document.getElementById("modalContratoBox").innerHTML = `
+    <div><strong>Condiciones del proveedor:</strong></div>
+    ${distribucion}
+    ${(ltPropActual.reglas || []).map(r => `<div>• ${r}</div>`).join("") || "<div>• Sujeto a disponibilidad.</div>"}
+    <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
+  `;
 
-ltSincronizarPlanPorDias();
-ltRenderCalendario40Dias();
-ltRenderCotizacion();
-document.getElementById("modalBackdrop").classList.add("open");
-      ltSincronizarBloqueosRemotos(ltPropActual.id);
+  document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => `
+    <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" onclick="ltHabActualId='${h.id}';ltAbrirModal('${ltPropActual.id}')">
+      <img src="${h.imagen || ltPropActual.imagen}" alt="${h.nombre}" />
+      <div>
+        <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
+        <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
+        <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
+        <div style="font-size:12px;font-weight:700;margin-top:4px;">$${h.precio}</div>
+      </div>
+    </div>
+  `).join("");
+
+  ltSincronizarPlanPorDias();
+  ltRenderCalendario40Dias();
+  ltRenderCotizacion();
+  document.getElementById("modalBackdrop").classList.add("open");
+  ltSincronizarBloqueosRemotos(ltPropActual.id);
 }
 
-    function ltCerrarModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
-    function ltCerrarModal() {
-      ltFechaHover = null;
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
+function ltCerrarModal() {
+  ltFechaHover = null;
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
 
-    function ltResetRango() {
-      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-      ltFechaInicio = new Date(hoy.getTime() + 86400000);
-      ltFechaFin = null;
-      ltFechaHover = null;
-      ltRenderCalendario40Dias();
-      ltRenderCotizacion();
-    }
+function ltResetRango() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  ltFechaInicio = new Date(hoy.getTime() + 86400000);
+  ltFechaFin = null;
+  ltFechaHover = null;
+  ltRenderCalendario40Dias();
+  ltRenderCotizacion();
+}
 
-    function ltHoverFecha(iso) {
-      if (!ltFechaInicio || ltFechaFin) return;
-      if (ltFechaHover === iso) return;
-      ltFechaHover = iso;
-      ltRenderCalendario40Dias();
-    }
+function ltHoverFecha(iso) {
+  if (!ltFechaInicio || ltFechaFin) return;
+  if (ltFechaHover === iso) return;
+  ltFechaHover = iso;
+  ltRenderCalendario40Dias();
+}
 
 function ltRenderCalendario40Dias() {
-const cont = document.getElementById("monthsContainer");
-      if (!cont || !ltPropActual) return;
-const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-const diasMap = new Map();
-const mesesMap = new Map();
+  const cont = document.getElementById("monthsContainer");
+  if (!cont || !ltPropActual) return;
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const diasMap = new Map();
+  const mesesMap = new Map();
 
-for (let i = 0; i < 40; i++) {
-const d = new Date(hoy.getTime() + i * 86400000);
-        const k = d.toISOString().slice(0, 10);
-        const k = ltIsoLocal(d);
-let estado = "avail";
-if ((ltPropActual.diasAgotados || []).includes(i)) estado = "sold";
-else if ((ltPropActual.diasUltimas || []).includes(i)) estado = "low";
-        if (ltBloqueosRemotos.has(k)) {
-          const rem = ltBloqueosRemotos.get(k);
-          if (rem === "sold") estado = "sold";
-          else if (estado === "avail") estado = "low";
+  for (let i = 0; i < 40; i++) {
+    const d = new Date(hoy.getTime() + i * 86400000);
+    const k = ltIsoLocal(d);
+    let estado = "avail";
+    if ((ltPropActual.diasAgotados || []).includes(i)) estado = "sold";
+    else if ((ltPropActual.diasUltimas || []).includes(i)) estado = "low";
+    if (ltBloqueosRemotos.has(k)) {
+      const rem = ltBloqueosRemotos.get(k);
+      if (rem === "sold") estado = "sold";
+      else if (estado === "avail") estado = "low";
+    }
+    diasMap.set(k, { d, estado });
+    const mk = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
+  }
+
+  const meses = Array.from(mesesMap.values()).slice(0, 2);
+  const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const finEfectivo = ltFechaFin || (ltFechaHover ? ltParseIsoLocal(ltFechaHover) : null);
+
+  cont.innerHTML = meses.map(m => {
+    const firstDow = new Date(m.year, m.month, 1).getDay();
+    const total = new Date(m.year, m.month + 1, 0).getDate();
+    let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
+    for (let day = 1; day <= total; day++) {
+      const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
+      const k = ltIsoLocal(dObj);
+      const info = diasMap.get(k);
+      if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
+
+      let selCls = "";
+      if (ltFechaInicio && !ltFechaFin && dObj.getTime() === ltFechaInicio.getTime()) {
+        selCls = "selected endpoint";
+      } else if (ltFechaInicio && finEfectivo) {
+        const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo;
+        const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio;
+        if (dObj >= minD && dObj <= maxD) {
+          selCls = ltFechaFin ? "selected" : "preview";
+          if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint";
         }
-diasMap.set(k, { d, estado });
-const mk = `${d.getFullYear()}-${d.getMonth()}`;
-if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
-}
+      }
 
-const meses = Array.from(mesesMap.values()).slice(0, 2);
-const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-      const finEfectivo = ltFechaFin || (ltFechaHover ? ltParseIsoLocal(ltFechaHover) : null);
+      const clickAttr = info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`;
+      cells += `<div class="day-cell ${info.estado} ${selCls}" ${clickAttr}>${day}</div>`;
+    }
+    return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
+  }).join("");
 
-cont.innerHTML = meses.map(m => {
-const firstDow = new Date(m.year, m.month, 1).getDay();
-const total = new Date(m.year, m.month + 1, 0).getDate();
-let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
-for (let day = 1; day <= total; day++) {
-          const dObj = new Date(m.year, m.month, day);
-          const k = dObj.toISOString().slice(0, 10);
-          const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
-          const k = ltIsoLocal(dObj);
-const info = diasMap.get(k);
-if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
-          const sel = ltFechaInicio && ltFechaFin && dObj >= ltFechaInicio && dObj <= ltFechaFin;
-          cells += `<div class="day-cell ${info.estado} ${sel ? "selected" : ""}" onclick="ltPickFecha('${k}','${info.estado}')">${day}</div>`;
-
-          let selCls = "";
-          if (ltFechaInicio && !ltFechaFin && dObj.getTime() === ltFechaInicio.getTime()) {
-            selCls = "selected endpoint";
-          } else if (ltFechaInicio && finEfectivo) {
-            const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo;
-            const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio;
-            if (dObj >= minD && dObj <= maxD) {
-              selCls = ltFechaFin ? "selected" : "preview";
-              if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint";
-            }
-          }
-
-          const clickAttr = info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`;
-          cells += `<div class="day-cell ${info.estado} ${selCls}" ${clickAttr}>${day}</div>`;
-}
-return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
-}).join("");
-      document.getElementById("dateSummaryBar").textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")}`;
-
-      const bar = document.getElementById("dateSummaryBar");
-      if (!ltFechaInicio) bar.textContent = "Selecciona fechas";
-      else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
-      else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
+  const bar = document.getElementById("dateSummaryBar");
+  if (!ltFechaInicio) bar.textContent = "Selecciona fechas";
+  else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
+  else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
 }
 
 function ltPickFecha(iso, estado) {
-if (estado === "sold") return;
-      const [y, m, d] = iso.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt <= ltFechaInicio) {
-      const dt = ltParseIsoLocal(iso);
-      if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) {
-ltFechaInicio = dt;
-ltFechaFin = null;
-        ltFechaHover = null;
-} else {
-ltFechaFin = dt;
-      }
-      if (ltFechaInicio && ltFechaFin) {
-        ltFechaHover = null;
-ltSincronizarPlanPorDias();
-        ltRenderCalendario40Dias();
-        ltRenderCotizacion();
-}
-      ltRenderCalendario40Dias();
-      ltRenderCotizacion();
+  if (estado === "sold") return;
+  const dt = ltParseIsoLocal(iso);
+  if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) {
+    ltFechaInicio = dt;
+    ltFechaFin = null;
+    ltFechaHover = null;
+  } else {
+    ltFechaFin = dt;
+    ltFechaHover = null;
+    ltSincronizarPlanPorDias();
+  }
+  ltRenderCalendario40Dias();
+  ltRenderCotizacion();
 }
 
 async function ltEnviarSolicitudCotizacion() {
-const nombre = document.getElementById("cotNombre").value.trim();
-const wa = document.getElementById("cotWhatsApp").value.trim();
-const msgEl = document.getElementById("cotMsg");
-if (!nombre || !wa) {
-msgEl.textContent = "Por favor coloca tu nombre y tu número de WhatsApp para enviar la cotización.";
-return;
-}
-      if (!ltFechaInicio) {
-        msgEl.textContent = "Selecciona al menos una fecha en el calendario.";
-        return;
-      }
-msgEl.textContent = "";
-      const finEfectivo = ltFechaFin || ltFechaInicio;
-const c = ltCalcularCotizacion(ltPropActual);
-const nueva = {
-id: "COT-" + Date.now(),
-fecha: new Date().toLocaleString("es-VE"),
-nombre,
-whatsapp: wa.replace(/[^\d]/g, ""),
-whatsappOriginal: wa,
-propiedadId: ltPropActual.id,
-propiedadNombre: ltPropActual.nombre,
-        checkin: ltFechaInicio.toISOString().slice(0, 10),
-        checkout: ltFechaFin.toISOString().slice(0, 10),
-        checkin: ltIsoLocal(ltFechaInicio),
-        checkout: ltIsoLocal(finEfectivo),
-checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
-        checkoutLabel: ltFechaFin.toLocaleDateString("es-VE"),
-        checkoutLabel: finEfectivo.toLocaleDateString("es-VE"),
-dias: c.dias,
-aCotizarAsesor: c.aCotizarAsesor,
-paquete: c.paq.label,
-huespedes: c.huespedes,
-tasaKey: c.tasaKey,
-tasaVal: c.tasaVal,
-totalUsd: c.totalUsd,
-reservaUsd: c.reservaUsd,
-saldoUsd: c.saldoUsd,
-refTotal: c.refTotal,
-facturaRef: "",
-estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "Nueva"
-};
-ltCotizaciones.unshift(nueva);
-ltGuardarCotizaciones();
+  const nombre = document.getElementById("cotNombre").value.trim();
+  const wa = document.getElementById("cotWhatsApp").value.trim();
+  const msgEl = document.getElementById("cotMsg");
+  if (!nombre || !wa) {
+    msgEl.textContent = "Por favor coloca tu nombre y tu número de WhatsApp para enviar la cotización.";
+    return;
+  }
+  if (!ltFechaInicio) {
+    msgEl.textContent = "Selecciona al menos una fecha en el calendario.";
+    return;
+  }
+  msgEl.textContent = "";
+  const finEfectivo = ltFechaFin || ltFechaInicio;
+  const c = ltCalcularCotizacion(ltPropActual);
+  const nueva = {
+    id: "COT-" + Date.now(),
+    fecha: new Date().toLocaleString("es-VE"),
+    nombre,
+    whatsapp: wa.replace(/[^\d]/g, ""),
+    whatsappOriginal: wa,
+    propiedadId: ltPropActual.id,
+    propiedadNombre: ltPropActual.nombre,
+    checkin: ltIsoLocal(ltFechaInicio),
+    checkout: ltIsoLocal(finEfectivo),
+    checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
+    checkoutLabel: finEfectivo.toLocaleDateString("es-VE"),
+    dias: c.dias,
+    aCotizarAsesor: c.aCotizarAsesor,
+    paquete: c.paq.label,
+    huespedes: c.huespedes,
+    tasaKey: c.tasaKey,
+    tasaVal: c.tasaVal,
+    totalUsd: c.totalUsd,
+    reservaUsd: c.reservaUsd,
+    saldoUsd: c.saldoUsd,
+    refTotal: c.refTotal,
+    facturaRef: "",
+    estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "Nueva"
+  };
+  ltCotizaciones.unshift(nueva);
+  ltGuardarCotizaciones();
 
-try {
-await fetch(LT_API_URL, {
-method: "POST",
-body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva })
-});
-} catch (_) {}
+  try {
+    await fetch(LT_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva })
+    });
+  } catch (_) {}
 
-alert(
-c.aCotizarAsesor
-? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} días). Nuestro asesor te enviará el monto por WhatsApp.`
-: `¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.\nEn breves momentos te contactaremos por WhatsApp.`
-);
-document.getElementById("cotNombre").value = "";
-document.getElementById("cotWhatsApp").value = "";
-ltCerrarModal();
+  alert(
+    c.aCotizarAsesor
+      ? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} días). Nuestro asesor te enviará el monto por WhatsApp.`
+      : `¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.\nEn breves momentos te contactaremos por WhatsApp.`
+  );
+  document.getElementById("cotNombre").value = "";
+  document.getElementById("cotWhatsApp").value = "";
+  ltCerrarModal();
 }
 
 function ltLinkWhatsAppCotizacion(c) {
-let tel = (c.whatsapp || "").replace(/[^\d]/g, "");
-if (tel.startsWith("0")) tel = "58" + tel.slice(1);
-else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel;
-const fIni = c.checkinLabel || c.checkin;
-const fFin = c.checkoutLabel || c.checkout;
-const parteMonto = c.aCotizarAsesor
-? "plan extendido por cotizar"
-: `total $${Number(c.totalUsd || 0).toFixed(2)}`;
-const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
-return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
+  let tel = (c.whatsapp || "").replace(/[^\d]/g, "");
+  if (tel.startsWith("0")) tel = "58" + tel.slice(1);
+  else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel;
+  const fIni = c.checkinLabel || c.checkin;
+  const fFin = c.checkoutLabel || c.checkout;
+  const parteMonto = c.aCotizarAsesor
+    ? "plan extendido por cotizar"
+    : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
+  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
+  return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
 }
 
 function ltRenderCotizacionesAdmin() {
-const box = document.getElementById("admListaCotizaciones");
-if (!ltCotizaciones.length) {
-box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aún no hay cotizaciones registradas.</div>`;
-return;
-}
-box.innerHTML = ltCotizaciones.map(c => {
-const montoTxt = c.aCotizarAsesor
-? `Por cotizar por asesor (${c.dias || "4+"} días)`
-: `Total $${Number(c.totalUsd || 0).toFixed(2)} · Reserva $${Number(c.reservaUsd || 0).toFixed(2)} · ${c.tasaKey === "USD" ? "Divisas/USDT" : "Bs. " + Number(c.refTotal || 0).toLocaleString("es-VE", { minimumFractionDigits: 2 })}`;
-return `
-         <div class="admin-item">
-           <div>
-             <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
-             <div style="font-size:12px;color:#334155;">${c.propiedadNombre} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
-             <div style="font-size:11px;color:var(--muted);">${montoTxt}</div>
-           </div>
-           <div class="admin-item-actions">
-             <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
-             <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
-           </div>
-         </div>
-       `;
-}).join("");
+  const box = document.getElementById("admListaCotizaciones");
+  if (!ltCotizaciones.length) {
+    box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aún no hay cotizaciones registradas.</div>`;
+    return;
+  }
+  box.innerHTML = ltCotizaciones.map(c => {
+    const montoTxt = c.aCotizarAsesor
+      ? `Por cotizar por asesor (${c.dias || "4+"} días)`
+      : `Total $${Number(c.totalUsd || 0).toFixed(2)} · Reserva $${Number(c.reservaUsd || 0).toFixed(2)} · ${c.tasaKey === "USD" ? "Divisas/USDT" : "Bs. " + Number(c.refTotal || 0).toLocaleString("es-VE", { minimumFractionDigits: 2 })}`;
+    return `
+      <div class="admin-item">
+        <div>
+          <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
+          <div style="font-size:12px;color:#334155;">${c.propiedadNombre} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
+          <div style="font-size:11px;color:var(--muted);">${montoTxt}</div>
+        </div>
+        <div class="admin-item-actions">
+          <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function ltEliminarCotizacion(id) {
-ltCotizaciones = ltCotizaciones.filter(c => c.id !== id);
-ltGuardarCotizaciones();
-ltRenderCotizacionesAdmin();
-ltRenderFacturacionAdmin();
-ltRenderDocumentosAdmin();
+  ltCotizaciones = ltCotizaciones.filter(c => c.id !== id);
+  ltGuardarCotizaciones();
+  ltRenderCotizacionesAdmin();
+  ltRenderFacturacionAdmin();
+  ltRenderDocumentosAdmin();
 }
 
 function ltRenderFacturacionAdmin() {
-const box = document.getElementById("admListaFacturacion");
-if (!ltCotizaciones.length) {
-box.innerHTML = `<div style="font-size:12px;color:var(--muted);">No hay cotizaciones para facturar todavía.</div>`;
-return;
-}
-box.innerHTML = ltCotizaciones.map(c => `
-       <div class="admin-item">
-         <div style="flex:1;min-width:220px;">
-           <strong>${c.nombre}</strong> — ${c.propiedadNombre} (${c.aCotizarAsesor ? "Por asesor" : "$" + Number(c.totalUsd || 0).toFixed(2)})
-           <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
-             <input id="fac_${c.id}" value="${c.facturaRef || ""}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
-             <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button>
-           </div>
-         </div>
-       </div>
-     `).join("");
+  const box = document.getElementById("admListaFacturacion");
+  if (!ltCotizaciones.length) {
+    box.innerHTML = `<div style="font-size:12px;color:var(--muted);">No hay cotizaciones para facturar todavía.</div>`;
+    return;
+  }
+  box.innerHTML = ltCotizaciones.map(c => `
+    <div class="admin-item">
+      <div style="flex:1;min-width:220px;">
+        <strong>${c.nombre}</strong> — ${c.propiedadNombre} (${c.aCotizarAsesor ? "Por asesor" : "$" + Number(c.totalUsd || 0).toFixed(2)})
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+          <input id="fac_${c.id}" value="${c.facturaRef || ""}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
 }
 
 function ltGuardarFactura(id) {
-const val = (document.getElementById(`fac_${id}`)?.value || "").trim();
-const item = ltCotizaciones.find(c => c.id === id);
-if (!item) return;
-item.facturaRef = val;
-ltGuardarCotizaciones();
-alert("Referencia de facturación guardada.");
+  const val = (document.getElementById(`fac_${id}`)?.value || "").trim();
+  const item = ltCotizaciones.find(c => c.id === id);
+  if (!item) return;
+  item.facturaRef = val;
+  ltGuardarCotizaciones();
+  alert("Referencia de facturación guardada.");
 }
 
 function ltRenderDocumentosAdmin() {
-const sel = document.getElementById("docClienteSel");
-sel.innerHTML = ltCotizaciones.length
-? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("")
-: `<option value="">Sin cotizaciones</option>`;
-const list = document.getElementById("admListaDocumentos");
-if (!ltDocumentos.length) {
-list.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin documentos adjuntos todavía.</div>`;
-return;
-}
-list.innerHTML = ltDocumentos.map(d => `
-       <div class="admin-item">
-         <div>
-           <strong>${d.cliente}</strong> · ${d.archivo}
-           <div style="font-size:11px;color:var(--muted);">${d.fecha} · ${d.sizeKb} KB</div>
-         </div>
-         <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button>
-       </div>
-     `).join("");
+  const sel = document.getElementById("docClienteSel");
+  sel.innerHTML = ltCotizaciones.length
+    ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("")
+    : `<option value="">Sin cotizaciones</option>`;
+  const list = document.getElementById("admListaDocumentos");
+  if (!ltDocumentos.length) {
+    list.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin documentos adjuntos todavía.</div>`;
+    return;
+  }
+  list.innerHTML = ltDocumentos.map(d => `
+    <div class="admin-item">
+      <div>
+        <strong>${d.cliente}</strong> · ${d.archivo}
+        <div style="font-size:11px;color:var(--muted);">${d.fecha} · ${d.sizeKb} KB</div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button>
+    </div>
+  `).join("");
 }
 
 function ltGuardarDocumentoCliente() {
-const cotId = document.getElementById("docClienteSel").value;
-const input = document.getElementById("docFileInput");
-const file = input.files?.[0];
-if (!cotId || !file) { alert("Selecciona un cliente y un archivo."); return; }
-const cot = ltCotizaciones.find(c => c.id === cotId);
-const rd = new FileReader();
-rd.onload = () => {
-ltDocumentos.unshift({
-id: "DOC-" + Date.now(),
-cotId,
-cliente: cot ? cot.nombre : "Cliente",
-archivo: file.name,
-sizeKb: (file.size / 1024).toFixed(1),
-fecha: new Date().toLocaleString("es-VE"),
-dataUrl: rd.result
-});
-ltGuardarDocumentos();
-input.value = "";
-ltRenderDocumentosAdmin();
-};
-rd.readAsDataURL(file);
+  const cotId = document.getElementById("docClienteSel").value;
+  const input = document.getElementById("docFileInput");
+  const file = input.files?.[0];
+  if (!cotId || !file) { alert("Selecciona un cliente y un archivo."); return; }
+  const cot = ltCotizaciones.find(c => c.id === cotId);
+  const rd = new FileReader();
+  rd.onload = () => {
+    ltDocumentos.unshift({
+      id: "DOC-" + Date.now(),
+      cotId,
+      cliente: cot ? cot.nombre : "Cliente",
+      archivo: file.name,
+      sizeKb: (file.size / 1024).toFixed(1),
+      fecha: new Date().toLocaleString("es-VE"),
+      dataUrl: rd.result
+    });
+    ltGuardarDocumentos();
+    input.value = "";
+    ltRenderDocumentosAdmin();
+  };
+  rd.readAsDataURL(file);
 }
 
 function ltEliminarDoc(id) {
-ltDocumentos = ltDocumentos.filter(d => d.id !== id);
-ltGuardarDocumentos();
-ltRenderDocumentosAdmin();
+  ltDocumentos = ltDocumentos.filter(d => d.id !== id);
+  ltGuardarDocumentos();
+  ltRenderDocumentosAdmin();
 }
 
 function ltNuevoFormularioAdmin() {
-document.getElementById("admEditId").value = "";
-document.getElementById("admNombre").value = "";
-document.getElementById("admZona").value = "";
-ltBorradorFotos = [];
-document.getElementById("admAvifThumbs").innerHTML = "";
-document.getElementById("admAvifStatus").textContent = "";
+  document.getElementById("admEditId").value = "";
+  document.getElementById("admNombre").value = "";
+  document.getElementById("admZona").value = "";
+  document.getElementById("admUbicacionRef").value = "";
+  ltBorradorFotos = [];
+  document.getElementById("admAvifThumbs").innerHTML = "";
+  document.getElementById("admAvifStatus").textContent = "";
 }
 
 async function ltConvertirAvifDesdeInput() {
-const files = Array.from(document.getElementById("admFotosInput").files || []);
-const status = document.getElementById("admAvifStatus");
-const thumbs = document.getElementById("admAvifThumbs");
-if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
-status.textContent = `Optimizando ${files.length} foto(s)...`;
-for (const file of files) {
-const bmp = await createImageBitmap(file);
-const scale = Math.min(1, 1400 / bmp.width);
-const canvas = document.createElement("canvas");
-canvas.width = Math.round(bmp.width * scale);
-canvas.height = Math.round(bmp.height * scale);
-canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  const files = Array.from(document.getElementById("admFotosInput").files || []);
+  const status = document.getElementById("admAvifStatus");
+  const thumbs = document.getElementById("admAvifThumbs");
+  if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
+  status.textContent = `Optimizando ${files.length} foto(s)...`;
+  for (const file of files) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1400 / bmp.width);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
 
-let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
-let fmt = "AVIF";
-if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78)); fmt = "WEBP"; }
-if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82)); fmt = "JPEG"; }
+    let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
+    let fmt = "AVIF";
+    if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78)); fmt = "WEBP"; }
+    if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82)); fmt = "JPEG"; }
 
-const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
-ltBorradorFotos.push(dataUrl);
-thumbs.innerHTML += `<div class="avif-thumb"><img src="${dataUrl}" /><div>${fmt} ${(blob.size / 1024).toFixed(0)}KB</div></div>`;
-}
-status.textContent = `${ltBorradorFotos.length} foto(s) convertidas y listas.`;
+    const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
+    ltBorradorFotos.push(dataUrl);
+    thumbs.innerHTML += `<div class="avif-thumb"><img src="${dataUrl}" /><div>${fmt} ${(blob.size / 1024).toFixed(0)}KB</div></div>`;
+  }
+  status.textContent = `${ltBorradorFotos.length} foto(s) convertidas y listas.`;
 }
 
 async function ltGuardarPropiedadAdmin() {
-const editId = document.getElementById("admEditId").value.trim();
-const paquetes = document.getElementById("admPaquetes").value.split("\n").map(l => {
-const [label, precioUsd, noches] = l.split("|");
-return label ? { label: label.trim(), precioUsd: Number(precioUsd) || 0, noches: Number(noches) || 1 } : null;
-}).filter(Boolean);
-const habilidades = document.getElementById("admHabilidades").value.split(",").map(s => s.trim()).filter(Boolean);
-const reglas = document.getElementById("admReglas").value.split("\n").map(s => s.trim()).filter(Boolean);
-const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
-const habitaciones = document.getElementById("admHabitaciones").value.split("\n").slice(0, 5).map((l, i) => {
-const [nombre, precio, detalle] = l.split("|");
-return nombre ? { id: `HAB-${Date.now()}-${i}`, nombre: nombre.trim(), estado: "Disponible", estadoColor: "#166534", detalle: (detalle || "").trim(), precio: Number(precio) || 0, imagen: ltBorradorFotos[0] || "" } : null;
-}).filter(Boolean);
-const zona = document.getElementById("admZona").value.trim();
-const capBase = Number(document.getElementById("admCapBase").value) || 10;
+  const editId = document.getElementById("admEditId").value.trim();
+  const paquetes = document.getElementById("admPaquetes").value.split("\n").map(l => {
+    const [label, precioUsd, noches] = l.split("|");
+    return label ? { label: label.trim(), precioUsd: Number(precioUsd) || 0, noches: Number(noches) || 1 } : null;
+  }).filter(Boolean);
+  const serviciosChecks = Array.from(document.querySelectorAll("#admServiciosChecks input:checked")).map(i => i.value);
+  const extrasTag = document.getElementById("admHabilidades").value.split(",").map(s => s.trim()).filter(Boolean);
+  const habilidades = Array.from(new Set([...serviciosChecks, ...extrasTag]));
+  const reglas = document.getElementById("admReglas").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
+  const habitaciones = document.getElementById("admHabitaciones").value.split("\n").slice(0, 5).map((l, i) => {
+    const [nombre, precio, detalle] = l.split("|");
+    return nombre ? { id: `HAB-${Date.now()}-${i}`, nombre: nombre.trim(), estado: "Disponible", estadoColor: "#166534", detalle: (detalle || "").trim(), precio: Number(precio) || 0, imagen: ltBorradorFotos[0] || "" } : null;
+  }).filter(Boolean);
+  const zona = document.getElementById("admZona").value.trim();
+  const ubicacionRef = document.getElementById("admUbicacionRef").value.trim();
+  const capBase = Number(document.getElementById("admCapBase").value) || 10;
+  const minGrupo = Number(document.getElementById("admMinGrupo").value) || 7;
 
-const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
-const fotosFinal = ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"]);
+  const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
+  const fotosFinal = ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"]);
 
-const prop = {
-id: editId || ("PROP-" + Date.now()),
-tipo: document.getElementById("admTipo").value,
-nombre: document.getElementById("admNombre").value.trim(),
-zona,
-ubicacion: `${zona}, La Guaira, Venezuela`,
-distancia: zona,
-rating: existente?.rating || 4.9,
-resenas: existente?.resenas || 1,
-capacidadMax: capBase,
-disponibleEstaSemana: true,
-badge: { tipo: "ok", texto: "Disponible hoy" },
-contrato: {
-capacidadBase: capBase,
-recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30,
-aplicaRecargoSobreBase: true,
-reservaTipo: document.getElementById("admReservaTipo").value,
-reservaValor: Number(document.getElementById("admReservaValor").value) || 50,
-minimoNoches: 1
-},
-paquetes,
-tasasPagos,
-reglas,
-habilidades,
-beneficios: ltMapearBeneficios(habilidades),
-horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM",
-horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM",
-precioNoche: paquetes[0]?.precioUsd || 80,
-imagen: fotosFinal[0],
-galeria: fotosFinal,
-diasAgotados: existente?.diasAgotados || [],
-diasUltimas: existente?.diasUltimas || [],
-habitaciones
-};
+  const prop = {
+    id: editId || ("PROP-" + Date.now()),
+    tipo: document.getElementById("admTipo").value,
+    nombre: document.getElementById("admNombre").value.trim(),
+    zona,
+    ubicacion: ubicacionRef || `${zona}, La Guaira, Venezuela`,
+    distancia: ubicacionRef || zona,
+    distribucion: {
+      habitaciones: document.getElementById("admHabitacionesNum").value.trim(),
+      banos: document.getElementById("admBanosNum").value.trim(),
+      camas: document.getElementById("admCamasDetalle").value.trim()
+    },
+    rating: existente?.rating || 4.9,
+    resenas: existente?.resenas || 1,
+    capacidadMax: capBase,
+    disponibleEstaSemana: true,
+    badge: { tipo: "ok", texto: "Disponible hoy" },
+    contrato: {
+      capacidadBase: capBase,
+      minGrupoSinDesc: minGrupo,
+      recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30,
+      aplicaRecargoSobreBase: true,
+      reservaTipo: document.getElementById("admReservaTipo").value,
+      reservaValor: Number(document.getElementById("admReservaValor").value) || 50,
+      minimoNoches: 1
+    },
+    paquetes,
+    tasasPagos,
+    reglas,
+    habilidades,
+    beneficios: ltMapearBeneficios(habilidades),
+    horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM",
+    horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM",
+    precioNoche: paquetes[0]?.precioUsd || 80,
+    imagen: fotosFinal[0],
+    galeria: fotosFinal,
+    diasAgotados: existente?.diasAgotados || [],
+    diasUltimas: existente?.diasUltimas || [],
+    habitaciones
+  };
 
-try {
-const res = await fetch(LT_API_URL, {
-method: "POST",
-body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop })
-});
-const data = await res.json();
-if (data && data.ok) {
-if (data.calendar_id) prop.calendar_id = data.calendar_id;
-if (data.proveedor_token) prop.proveedor_token = data.proveedor_token;
-const banner = document.getElementById("admTokenBanner");
-if (banner && prop.proveedor_token) {
-banner.style.display = "block";
-banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Calendario sincronizado.`;
-}
-}
-} catch (_) {}
+  try {
+    const res = await fetch(LT_API_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      if (data.calendar_id) prop.calendar_id = data.calendar_id;
+      if (data.proveedor_token) prop.proveedor_token = data.proveedor_token;
+      const banner = document.getElementById("admTokenBanner");
+      if (banner && prop.proveedor_token) {
+        banner.style.display = "block";
+        banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Calendario sincronizado.`;
+      }
+    }
+  } catch (_) {}
 
-const idx = ltPropiedades.findIndex(x => x.id === prop.id);
-if (idx >= 0) ltPropiedades[idx] = prop;
-else ltPropiedades.unshift(prop);
+  const idx = ltPropiedades.findIndex(x => x.id === prop.id);
+  if (idx >= 0) ltPropiedades[idx] = prop;
+  else ltPropiedades.unshift(prop);
 
-ltGuardarCatalogo();
-ltAplicarFiltros();
-ltRenderAdminLista();
-ltNuevoFormularioAdmin();
-alert(prop.proveedor_token ? `Proveedor guardado. Token APK: ${prop.proveedor_token}` : "Proveedor guardado.");
+  ltGuardarCatalogo();
+  ltAplicarFiltros();
+  ltRenderAdminLista();
+  ltNuevoFormularioAdmin();
+  alert(prop.proveedor_token ? `Proveedor guardado. Token APK: ${prop.proveedor_token}` : "Proveedor guardado.");
 }
 
 function ltEditarPropiedadAdmin(id) {
-const p = ltPropiedades.find(x => x.id === id);
-if (!p) return;
-document.getElementById("admEditId").value = p.id;
-document.getElementById("admTipo").value = p.tipo || "casa";
-document.getElementById("admZona").value = p.zona || "";
-document.getElementById("admNombre").value = p.nombre || "";
-document.getElementById("admEntrada").value = p.horarioEntrada || "2:00 PM";
-document.getElementById("admSalida").value = p.horarioSalida || "12:00 PM";
-document.getElementById("admCapBase").value = p.contrato?.capacidadBase || 10;
-document.getElementById("admRecargo").value = p.contrato?.recargoExtraUsd || 30;
-document.getElementById("admReservaTipo").value = p.contrato?.reservaTipo || "fijo";
-document.getElementById("admReservaValor").value = p.contrato?.reservaValor || 50;
-document.getElementById("admPaquetes").value = (p.paquetes || []).map(q => `${q.label}|${q.precioUsd}|${q.noches || 1}`).join("\n");
-document.getElementById("admHabilidades").value = (p.habilidades || []).join(", ");
-document.getElementById("admReglas").value = (p.reglas || []).join("\n");
-document.getElementById("admHabitaciones").value = (p.habitaciones || []).map(h => `${h.nombre}|${h.precio}|${h.detalle || ""}`).join("\n");
-ltBorradorFotos = (p.galeria || []).slice();
-document.getElementById("admAvifThumbs").innerHTML = ltBorradorFotos.map(u => `<div class="avif-thumb"><img src="${u}" /><div>Cargada</div></div>`).join("");
-document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
+  const p = ltPropiedades.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("admEditId").value = p.id;
+  document.getElementById("admTipo").value = p.tipo || "casa";
+  document.getElementById("admZona").value = p.zona || "";
+  document.getElementById("admNombre").value = p.nombre || "";
+  document.getElementById("admUbicacionRef").value = p.ubicacion || "";
+  document.getElementById("admHabitacionesNum").value = p.distribucion?.habitaciones || "3 Hab con A/A";
+  document.getElementById("admBanosNum").value = p.distribucion?.banos || "2 Baños";
+  document.getElementById("admCamasDetalle").value = p.distribucion?.camas || "4 Matrimoniales + 2 Individuales";
+  document.getElementById("admEntrada").value = p.horarioEntrada || "2:00 PM";
+  document.getElementById("admSalida").value = p.horarioSalida || "12:00 PM";
+  document.getElementById("admCapBase").value = p.contrato?.capacidadBase || 10;
+  document.getElementById("admMinGrupo").value = p.contrato?.minGrupoSinDesc || 7;
+  document.getElementById("admRecargo").value = p.contrato?.recargoExtraUsd || 30;
+  document.getElementById("admReservaTipo").value = p.contrato?.reservaTipo || "fijo";
+  document.getElementById("admReservaValor").value = p.contrato?.reservaValor || 50;
+  document.getElementById("admPaquetes").value = (p.paquetes || []).map(q => `${q.label}|${q.precioUsd}|${q.noches || 1}`).join("\n");
+  document.getElementById("admHabilidades").value = (p.habilidades || []).join(", ");
+  document.getElementById("admReglas").value = (p.reglas || []).join("\n");
+  document.getElementById("admHabitaciones").value = (p.habitaciones || []).map(h => `${h.nombre}|${h.precio}|${h.detalle || ""}`).join("\n");
+  ltBorradorFotos = (p.galeria || []).slice();
+  document.getElementById("admAvifThumbs").innerHTML = ltBorradorFotos.map(u => `<div class="avif-thumb"><img src="${u}" /><div>Cargada</div></div>`).join("");
+  document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
 }
 
 function ltMoverPropiedad(idx, dir) {
-const target = idx + dir;
-if (target < 0 || target >= ltPropiedades.length) return;
-const tmp = ltPropiedades[idx];
-ltPropiedades[idx] = ltPropiedades[target];
-ltPropiedades[target] = tmp;
-ltGuardarCatalogo();
-ltAplicarFiltros();
-ltRenderAdminLista();
+  const target = idx + dir;
+  if (target < 0 || target >= ltPropiedades.length) return;
+  const tmp = ltPropiedades[idx];
+  ltPropiedades[idx] = ltPropiedades[target];
+  ltPropiedades[target] = tmp;
+  ltGuardarCatalogo();
+  ltAplicarFiltros();
+  ltRenderAdminLista();
 }
 
 function ltEliminarPropiedad(id) {
-ltPropiedades = ltPropiedades.filter(p => p.id !== id);
-ltGuardarCatalogo();
-ltAplicarFiltros();
-ltRenderAdminLista();
+  ltPropiedades = ltPropiedades.filter(p => p.id !== id);
+  ltGuardarCatalogo();
+  ltAplicarFiltros();
+  ltRenderAdminLista();
 }
 
 function ltLimpiarTodoCatalogo() {
-ltPropiedades = [];
-ltGuardarCatalogo();
-ltAplicarFiltros();
-ltRenderAdminLista();
+  ltPropiedades = [];
+  ltGuardarCatalogo();
+  ltAplicarFiltros();
+  ltRenderAdminLista();
 }
 
 function ltRenderAdminLista() {
-const box = document.getElementById("admListaPropiedades");
-if (!ltPropiedades.length) {
-box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin proveedores registrados.</div>`;
-return;
-}
-box.innerHTML = ltPropiedades.map((p, idx) => `
-       <div class="admin-item">
-         <div>
-           <strong style="font-size:13px;">${p.nombre}</strong>
-           <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}${p.proveedor_token ? ` · Token: <code>${p.proveedor_token}</code>` : ""}</div>
-         </div>
-         <div class="admin-item-actions">
-           <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, -1)" title="Subir">↑</button>
-           <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, 1)" title="Bajar">↓</button>
-           <button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button>
-           <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button>
-         </div>
-       </div>
-     `).join("");
+  const box = document.getElementById("admListaPropiedades");
+  if (!ltPropiedades.length) {
+    box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin proveedores registrados.</div>`;
+    return;
+  }
+  box.innerHTML = ltPropiedades.map((p, idx) => `
+    <div class="admin-item">
+      <div>
+        <strong style="font-size:13px;">${p.nombre}</strong>
+        <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}${p.proveedor_token ? ` · Token: <code>${p.proveedor_token}</code>` : ""}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, -1)" title="Subir">↑</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, 1)" title="Bajar">↓</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button>
+      </div>
+    </div>
+  `).join("");
 }
 
 ltCargarTodo();
 ltActualizarUiTasaEuro();
 ltAplicarFiltros();
+ltSincronizarCatalogoRemoto();
 </script>
 </body>
 </html>
