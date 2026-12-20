@@ -363,6 +363,13 @@ body {
   border: 1px solid var(--border); background: #f8fafc; border-radius: 12px; padding: 10px;
   display: grid; grid-template-columns: 1.5fr 0.7fr 0.7fr auto; gap: 8px; align-items: end;
 }
+.room-editor-card {
+  border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 12px;
+  display: grid; gap: 8px;
+}
+.room-plan-row {
+  display: grid; grid-template-columns: 1.4fr 0.7fr 0.6fr auto; gap: 6px; align-items: end;
+}
 .amenity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
 .amenity-pill {
   border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
@@ -391,7 +398,7 @@ body {
 @media (max-width: 680px) {
   .search-bar { grid-template-columns: 1fr; border-radius: 18px; }
   .grid { grid-template-columns: 1fr; }
-  .months-grid, .form-row, .form-row-3, .plan-row-card { grid-template-columns: 1fr; }
+  .months-grid, .form-row, .form-row-3, .plan-row-card, .room-plan-row { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -586,7 +593,7 @@ body {
     <div class="admin-header-bar">
       <div>
         <h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2>
-        <span style="font-size:12px;color:var(--muted);">Gestión de proveedores, planes, comodidades, ubicación y condiciones</span>
+        <span style="font-size:12px;color:var(--muted);">Gestión de proveedores, planes, habitaciones, comodidades, ubicación y condiciones</span>
       </div>
     </div>
 
@@ -654,9 +661,9 @@ body {
               <div class="form-row">
                 <div class="field">
                   <label for="admTipo">Categoría</label>
-                  <select id="admTipo">
+                  <select id="admTipo" onchange="ltToggleSeccionHabitacionesAdmin()">
                     <option value="casa">Casa Completa</option>
-                    <option value="posada">Posada (por habitaciones)</option>
+                    <option value="posada">Posada (hasta 5 hab. con planes)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -691,13 +698,20 @@ body {
 
             <div class="step-card" id="stepPlanes">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;color:var(--muted);">Aplica tanto para Casas como para Posadas.</span>
+                <span style="font-size:12px;color:var(--muted);">Planes generales del proveedor (Casas y Posadas).</span>
                 <button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarFilaPlan()">+ Agregar plan</button>
               </div>
               <div id="admPlanesRows" style="display:grid;gap:8px;"></div>
-              <div class="field">
-                <label for="admHabitaciones">Habitaciones / Lotes (opcional, hasta 5: Nombre|Precio|Detalle)</label>
-                <textarea id="admHabitaciones">Casa Completa (10 personas)|290|3 Hab A/A · 2 Baños · Parrillera · Piscina</textarea>
+
+              <div id="admPosadaRoomsBox" style="display:none;gap:10px;margin-top:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <div>
+                    <h4 style="font-size:14px;color:var(--navy);">Tipos de Habitación (máx. 5) y sus planes</h4>
+                    <span style="font-size:11px;color:var(--muted);">Si una habitación tiene planes propios, el cotizador los usará al seleccionarla.</span>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnAddHabAdmin" onclick="ltAgregarHabitacionAdmin()">+ Agregar habitación</button>
+                </div>
+                <div id="admHabitacionesEditor" style="display:grid;gap:10px;"></div>
               </div>
             </div>
 
@@ -833,7 +847,16 @@ const LT_DEMOS_INICIALES = [
     diasAgotados: [4, 5, 6, 18, 19, 32],
     diasUltimas: [8, 22, 23],
     habitaciones: [
-      { id: "CASA-FULL", nombre: "Casa Completa (Hasta 10 personas)", estado: "Disponible", estadoColor: "#166534", detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera", precio: 290, imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" }
+      {
+        id: "CASA-FULL",
+        nombre: "Casa Completa (Hasta 10 personas)",
+        estado: "Disponible",
+        estadoColor: "#166534",
+        detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera",
+        precio: 290,
+        imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80",
+        planes: []
+      }
     ]
   },
   {
@@ -863,8 +886,32 @@ const LT_DEMOS_INICIALES = [
     diasAgotados: [4, 5, 6, 7, 18, 19],
     diasUltimas: [8, 22],
     habitaciones: [
-      { id: "HAB-1A", nombre: "Matrimonial Vista al Mar (Tipo 1)", estado: "2 disponibles", estadoColor: "#166534", detalle: "1 Cama Queen · A/A · Balcón", precio: 85, imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80" },
-      { id: "HAB-1B", nombre: "Familiar Piscina (Tipo 2)", estado: "Solo 1 disponible", estadoColor: "#b45309", detalle: "1 King + 1 Litera · Terraza", precio: 120, imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80" }
+      {
+        id: "HAB-1A",
+        nombre: "Matrimonial Vista al Mar (Tipo 1)",
+        estado: "2 disponibles",
+        estadoColor: "#166534",
+        detalle: "1 Cama Queen · A/A · Balcón",
+        precio: 85,
+        imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80",
+        planes: [
+          { label: "1 noche (Pareja)", precioUsd: 85, noches: 1 },
+          { label: "3 días / 2 noches", precioUsd: 160, noches: 2 }
+        ]
+      },
+      {
+        id: "HAB-1B",
+        nombre: "Familiar Piscina (Tipo 2)",
+        estado: "Solo 1 disponible",
+        estadoColor: "#b45309",
+        detalle: "1 King + 1 Litera · Terraza",
+        precio: 120,
+        imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80",
+        planes: [
+          { label: "1 noche (Familiar)", precioUsd: 120, noches: 1 },
+          { label: "3 días / 2 noches", precioUsd: 225, noches: 2 }
+        ]
+      }
     ]
   }
 ];
@@ -1003,6 +1050,10 @@ function ltAbrirModalAdmin() {
       { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
     ]);
   }
+  if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) {
+    ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[1].habitaciones);
+  }
+  ltToggleSeccionHabitacionesAdmin();
 }
 function ltCerrarModalAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
 function ltAutocompletarClaveTemp(el) { if (el && !el.value) el.value = LT_ADMIN_KEY_TEMP; }
@@ -1040,6 +1091,12 @@ function ltCambiarPasoAdmin(btn) {
   if (card) card.classList.add("active");
 }
 
+function ltToggleSeccionHabitacionesAdmin() {
+  const tipo = document.getElementById("admTipo")?.value || "casa";
+  const box = document.getElementById("admPosadaRoomsBox");
+  if (box) box.style.display = tipo === "posada" ? "grid" : "none";
+}
+
 function ltRenderPlanesEditor(planes) {
   const box = document.getElementById("admPlanesRows");
   const list = (planes && planes.length) ? planes : [{ label: "2 días / 1 noche", precioUsd: 260, noches: 1 }];
@@ -1064,6 +1121,86 @@ function ltAgregarFilaPlan() {
     <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button>
   `;
   box.appendChild(div);
+}
+
+function ltHtmlFilaPlanHabitacion(plan) {
+  return `
+    <div class="room-plan-row">
+      <div class="field"><label>Plan habitación</label><input class="hab-plan-label" value="${ltEscapeAttr(plan?.label || "")}" placeholder="Ej: 3 días / 2 noches" /></div>
+      <div class="field"><label>USD</label><input class="hab-plan-precio" type="number" value="${plan?.precioUsd ?? 85}" /></div>
+      <div class="field"><label>Noches</label><input class="hab-plan-noches" type="number" min="1" value="${plan?.noches ?? 1}" /></div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button>
+    </div>
+  `;
+}
+
+function ltRenderHabitacionesEditor(habitaciones) {
+  const box = document.getElementById("admHabitacionesEditor");
+  if (!box) return;
+  const list = (habitaciones || []).slice(0, 5);
+  box.innerHTML = list.map((h, i) => {
+    const planesHtml = (h.planes || []).map(pl => ltHtmlFilaPlanHabitacion(pl)).join("");
+    return `
+      <div class="room-editor-card" data-hab-id="${ltEscapeAttr(h.id || ("HAB-" + i))}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:12px;">Habitación ${i + 1}</strong>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="field"><label>Nombre tipo</label><input class="hab-nombre" value="${ltEscapeAttr(h.nombre || "")}" placeholder="Matrimonial Vista al Mar" /></div>
+          <div class="field"><label>Precio base USD</label><input class="hab-precio" type="number" value="${h.precio ?? 85}" /></div>
+          <div class="field"><label>Detalle</label><input class="hab-detalle" value="${ltEscapeAttr(h.detalle || "")}" placeholder="1 Queen · A/A · Balcón" /></div>
+        </div>
+        <div class="hab-planes-list" style="display:grid;gap:6px;">${planesHtml}</div>
+      </div>
+    `;
+  }).join("");
+  ltActualizarBtnAddHab();
+}
+
+function ltActualizarBtnAddHab() {
+  const count = document.querySelectorAll("#admHabitacionesEditor .room-editor-card").length;
+  const btn = document.getElementById("btnAddHabAdmin");
+  if (btn) btn.disabled = count >= 5;
+}
+
+function ltAgregarHabitacionAdmin() {
+  const box = document.getElementById("admHabitacionesEditor");
+  const cards = box.querySelectorAll(".room-editor-card");
+  if (cards.length >= 5) return;
+  const idx = cards.length + 1;
+  const div = document.createElement("div");
+  div.className = "room-editor-card";
+  div.dataset.habId = `HAB-${Date.now()}-${idx}`;
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <strong style="font-size:12px;">Habitación ${idx}</strong>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="field"><label>Nombre tipo</label><input class="hab-nombre" placeholder="Habitación Tipo ${idx}" /></div>
+      <div class="field"><label>Precio base USD</label><input class="hab-precio" type="number" value="95" /></div>
+      <div class="field"><label>Detalle</label><input class="hab-detalle" placeholder="Camas · A/A · Baño" /></div>
+    </div>
+    <div class="hab-planes-list" style="display:grid;gap:6px;">${ltHtmlFilaPlanHabitacion({ label: "Por noche", precioUsd: 95, noches: 1 })}</div>
+  `;
+  box.appendChild(div);
+  ltActualizarBtnAddHab();
+}
+
+function ltAgregarPlanHabitacion(btn) {
+  const card = btn.closest(".room-editor-card");
+  const list = card?.querySelector(".hab-planes-list");
+  if (!list) return;
+  const tmp = document.createElement("div");
+  tmp.innerHTML = ltHtmlFilaPlanHabitacion({ label: "2 días / 1 noche", precioUsd: 110, noches: 1 });
+  list.appendChild(tmp.firstElementChild);
 }
 
 function ltRenderThumbsBorrador() {
@@ -1193,7 +1330,7 @@ function ltRenderCatalogo(lista) {
     const gal = (p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean);
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
     const imgSrc = gal[idx] || p.imagen;
-    const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.precioNoche || 0);
+    const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.habitaciones?.[0]?.precio || p.precioNoche || 0);
     const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
     const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
     const ubicHtml = p.ubicacionUrl
@@ -1273,11 +1410,35 @@ function ltDiasRangoSeleccionado() {
   return Math.max(1, diff + 1);
 }
 
+function ltObtenerHabitacionActual() {
+  if (!ltPropActual || !Array.isArray(ltPropActual.habitaciones)) return null;
+  return ltPropActual.habitaciones.find(h => h.id === ltHabActualId) || ltPropActual.habitaciones[0] || null;
+}
+
+function ltObtenerPaquetesActivos() {
+  if (!ltPropActual) return [];
+  const hab = ltPropActual.tipo === "posada" ? ltObtenerHabitacionActual() : null;
+  if (hab && Array.isArray(hab.planes) && hab.planes.length) return hab.planes;
+  if (Array.isArray(ltPropActual.paquetes) && ltPropActual.paquetes.length) return ltPropActual.paquetes;
+  return [{ label: "Por noche", precioUsd: hab?.precio || ltPropActual.precioNoche || 80, noches: 1 }];
+}
+
+function ltPoblarSelectorPaquetes(preserveValue) {
+  const paqSel = document.getElementById("cotPaquete");
+  if (!paqSel || !ltPropActual) return;
+  const paqs = ltObtenerPaquetesActivos();
+  const prev = preserveValue ? paqSel.value : "";
+  paqSel.innerHTML =
+    paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
+    `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
+  if (prev && Array.from(paqSel.options).some(o => o.value === prev)) paqSel.value = prev;
+}
+
 function ltSincronizarPlanPorDias() {
   const sel = document.getElementById("cotPaquete");
   if (!sel || !ltPropActual) return;
   const dias = ltDiasRangoSeleccionado();
-  const paquetes = ltPropActual.paquetes || [];
+  const paquetes = ltObtenerPaquetesActivos();
   if (dias === 3) {
     const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
     if (idx >= 0) sel.value = String(idx);
@@ -1294,7 +1455,7 @@ function ltCalcularCotizacion(p) {
   const selVal = document.getElementById("cotPaquete").value;
   const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
 
-  const paquetes = (p.paquetes && p.paquetes.length) ? p.paquetes : [{ label: "Por noche", precioUsd: p.precioNoche || 80, noches: 1 }];
+  const paquetes = ltObtenerPaquetesActivos();
   const paqIdx = parseInt(selVal, 10);
   const paq = (!isNaN(paqIdx) && paquetes[paqIdx]) ? paquetes[paqIdx] : paquetes[0];
 
@@ -1311,10 +1472,12 @@ function ltCalcularCotizacion(p) {
   const saldoUsd = Math.max(0, totalUsd - reservaUsd);
   const tasaKey = document.getElementById("cotTasa").value || "EURO";
   const tasaVal = LT_TASAS[tasaKey] || 1;
+  const hab = p.tipo === "posada" ? ltObtenerHabitacionActual() : null;
 
   return {
     dias,
     aCotizarAsesor,
+    habitacionNombre: hab ? hab.nombre : "",
     paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
     huespedes,
     capBase,
@@ -1339,6 +1502,7 @@ function ltRenderCotizacion() {
 
   if (c.aCotizarAsesor) {
     resEl.innerHTML = `
+      ${c.habitacionNombre ? `<div class="quote-row"><span>Habitación:</span><strong>${c.habitacionNombre}</strong></div>` : ""}
       <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
       <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
       <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
@@ -1349,6 +1513,7 @@ function ltRenderCotizacion() {
 
   if (btn) btn.textContent = "Enviar Solicitud de Cotización";
   resEl.innerHTML = `
+    ${c.habitacionNombre ? `<div class="quote-row"><span>Habitación:</span><strong>${c.habitacionNombre}</strong></div>` : ""}
     <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
     <div class="quote-row"><span>Adicional por persona (${c.extra} sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
     <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
@@ -1389,6 +1554,16 @@ function ltMoverModalCarrusel(dir) {
   ltRenderModalCarrusel();
 }
 
+function ltSeleccionarHabitacionModal(habId) {
+  ltHabActualId = habId;
+  document.querySelectorAll("#roomsList .room-card").forEach(el => {
+    el.classList.toggle("selected", el.dataset.habId === habId);
+  });
+  ltPoblarSelectorPaquetes(false);
+  ltSincronizarPlanPorDias();
+  ltRenderCotizacion();
+}
+
 function ltAbrirModal(id) {
   ltPropActual = ltPropiedades.find(p => p.id === id);
   if (!ltPropActual) return;
@@ -1410,13 +1585,6 @@ function ltAbrirModal(id) {
   if (cBox) { cBox.classList.remove("open"); cBox.textContent = ""; }
 
   ltRenderModalCarrusel();
-
-  const paqSel = document.getElementById("cotPaquete");
-  const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
-  paqSel.innerHTML =
-    paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
-    `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
-
   document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
   ltActualizarUiTasaEuro();
 
@@ -1433,18 +1601,25 @@ function ltAbrirModal(id) {
     <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
   `;
 
-  document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => `
-    <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" onclick="ltHabActualId='${h.id}';ltAbrirModal('${ltPropActual.id}')">
-      <img src="${h.imagen || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
-      <div>
-        <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
-        <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
-        <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
-        <div style="font-size:12px;font-weight:700;margin-top:4px;">$${h.precio}</div>
+  document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => {
+    const planesResumen = (h.planes && h.planes.length)
+      ? `<div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:2px;">Planes: ${h.planes.map(pl => `${pl.label} ($${pl.precioUsd})`).join(" · ")}</div>`
+      : "";
+    return `
+      <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')">
+        <img src="${h.imagen || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
+        <div>
+          <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
+          <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
+          <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
+          ${planesResumen}
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div>
+        </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 
+  ltPoblarSelectorPaquetes(false);
   ltSincronizarPlanPorDias();
   ltRenderCalendario40Dias();
   ltRenderCotizacion();
@@ -1583,6 +1758,8 @@ async function ltEnviarSolicitudCotizacion() {
     whatsappOriginal: wa,
     propiedadId: ltPropActual.id,
     propiedadNombre: ltPropActual.nombre,
+    habitacionId: ltHabActualId || "",
+    habitacionNombre: c.habitacionNombre || "",
     ubicacionUrl: ltPropActual.ubicacionUrl || "",
     checkin: ltIsoLocal(ltFechaInicio),
     checkout: ltIsoLocal(finEfectivo),
@@ -1643,10 +1820,11 @@ function ltLinkWhatsAppCotizacion(c) {
   const parteMonto = c.aCotizarAsesor
     ? "plan extendido por cotizar"
     : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
+  const habTxt = c.habitacionNombre ? ` · ${c.habitacionNombre}` : "";
   const prop = ltPropiedades.find(p => p.id === c.propiedadId);
   const mapUrl = c.ubicacionUrl || prop?.ubicacionUrl || "";
   const lineaMapa = mapUrl ? ` Ubicación: ${mapUrl}` : "";
-  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}).${lineaMapa} En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
+  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre}${habTxt} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}).${lineaMapa} En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
   return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -1664,7 +1842,7 @@ function ltRenderCotizacionesAdmin() {
       <div class="admin-item">
         <div>
           <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
-          <div style="font-size:12px;color:#334155;">${c.propiedadNombre} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
+          <div style="font-size:12px;color:#334155;">${c.propiedadNombre}${c.habitacionNombre ? " · " + c.habitacionNombre : ""} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
           <div style="font-size:11px;color:var(--muted);">${montoTxt}</div>
         </div>
         <div class="admin-item-actions">
@@ -1695,7 +1873,7 @@ function ltRenderFacturacionAdmin() {
       <div style="flex:1;min-width:220px;">
         <strong>${c.nombre}</strong> — ${c.propiedadNombre} (${c.aCotizarAsesor ? "Por asesor" : "$" + Number(c.totalUsd || 0).toFixed(2)})
         <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
-          <input id="fac_${c.id}" value="${c.facturaRef || ""}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
+          <input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
           <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button>
         </div>
       </div>
@@ -1766,6 +1944,7 @@ function ltEliminarDoc(id) {
 function ltNuevoFormularioAdmin() {
   document.getElementById("admEditId").value = "";
   document.getElementById("admFormTitulo").textContent = "1. Registrar Proveedor";
+  document.getElementById("admTipo").value = "casa";
   document.getElementById("admNombre").value = "";
   document.getElementById("admZona").value = "";
   document.getElementById("admUbicacionRef").value = "";
@@ -1775,6 +1954,8 @@ function ltNuevoFormularioAdmin() {
     { label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
     { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
   ]);
+  ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[1].habitaciones);
+  ltToggleSeccionHabitacionesAdmin();
   ltBorradorFotos = [];
   ltRenderThumbsBorrador();
   document.getElementById("admAvifStatus").textContent = "";
@@ -1807,6 +1988,7 @@ async function ltConvertirAvifDesdeInput() {
 
 async function ltGuardarPropiedadAdmin() {
   const editId = document.getElementById("admEditId").value.trim();
+  const tipo = document.getElementById("admTipo").value;
   const paquetes = Array.from(document.querySelectorAll("#admPlanesRows .plan-row-card")).map(row => {
     const label = row.querySelector(".plan-label")?.value.trim();
     const precioUsd = Number(row.querySelector(".plan-precio")?.value) || 0;
@@ -1828,10 +2010,6 @@ async function ltGuardarPropiedadAdmin() {
   const reglas = Array.from(new Set([...reglasBase, ...reglasExtra]));
 
   const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
-  const habitaciones = document.getElementById("admHabitaciones").value.split("\n").slice(0, 5).map((l, i) => {
-    const [nombre, precio, detalle] = l.split("|");
-    return nombre ? { id: `HAB-${Date.now()}-${i}`, nombre: nombre.trim(), estado: "Disponible", estadoColor: "#166534", detalle: (detalle || "").trim(), precio: Number(precio) || 0, imagen: ltBorradorFotos[0] || "" } : null;
-  }).filter(Boolean);
   const zona = document.getElementById("admZona").value.trim();
   const ubicacionRef = document.getElementById("admUbicacionRef").value.trim();
   const ubicacionUrl = document.getElementById("admUbicacionUrl").value.trim();
@@ -1840,9 +2018,43 @@ async function ltGuardarPropiedadAdmin() {
   const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
   const fotosFinal = ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"]);
 
+  const habitaciones = tipo === "posada"
+    ? Array.from(document.querySelectorAll("#admHabitacionesEditor .room-editor-card")).slice(0, 5).map((card, i) => {
+        const nombre = card.querySelector(".hab-nombre")?.value.trim();
+        if (!nombre) return null;
+        const precio = Number(card.querySelector(".hab-precio")?.value) || 0;
+        const detalle = (card.querySelector(".hab-detalle")?.value || "").trim();
+        const planes = Array.from(card.querySelectorAll(".room-plan-row")).map(r => {
+          const plLabel = r.querySelector(".hab-plan-label")?.value.trim();
+          const plPrecio = Number(r.querySelector(".hab-plan-precio")?.value) || 0;
+          const plNoches = Number(r.querySelector(".hab-plan-noches")?.value) || 1;
+          return plLabel ? { label: plLabel, precioUsd: plPrecio, noches: plNoches } : null;
+        }).filter(Boolean);
+        return {
+          id: card.dataset.habId || `HAB-${Date.now()}-${i}`,
+          nombre,
+          estado: "Disponible",
+          estadoColor: "#166534",
+          detalle,
+          precio,
+          imagen: fotosFinal[0] || "",
+          planes
+        };
+      }).filter(Boolean)
+    : (existente?.habitaciones?.length ? existente.habitaciones : [{
+        id: "CASA-FULL",
+        nombre: `Casa Completa (Hasta ${capBase} personas)`,
+        estado: "Disponible",
+        estadoColor: "#166534",
+        detalle: `${document.getElementById("admHabitacionesNum").value.trim()} · ${document.getElementById("admBanosNum").value.trim()}`,
+        precio: paquetes[0]?.precioUsd || 290,
+        imagen: fotosFinal[0] || "",
+        planes: []
+      }]);
+
   const prop = {
     id: editId || ("PROP-" + Date.now()),
-    tipo: document.getElementById("admTipo").value,
+    tipo,
     nombre: document.getElementById("admNombre").value.trim(),
     zona,
     ubicacion: ubicacionRef || `${zona}, La Guaira, Venezuela`,
@@ -1875,7 +2087,7 @@ async function ltGuardarPropiedadAdmin() {
     beneficios: ltMapearBeneficios(habilidades),
     horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM",
     horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM",
-    precioNoche: paquetes[0]?.precioUsd || 80,
+    precioNoche: paquetes[0]?.precioUsd || habitaciones[0]?.precio || 80,
     imagen: fotosFinal[0],
     galeria: fotosFinal,
     diasAgotados: existente?.diasAgotados || [],
@@ -1933,6 +2145,8 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admReservaTipo").value = p.contrato?.reservaTipo || "fijo";
   document.getElementById("admReservaValor").value = p.contrato?.reservaValor || 50;
   ltRenderPlanesEditor(p.paquetes || []);
+  ltRenderHabitacionesEditor(p.habitaciones?.length ? p.habitaciones : LT_DEMOS_INICIALES[1].habitaciones);
+  ltToggleSeccionHabitacionesAdmin();
 
   const habSet = new Set(p.habilidades || []);
   const checks = Array.from(document.querySelectorAll("#admServiciosChecks input"));
@@ -1941,7 +2155,6 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admHabilidades").value = (p.habilidades || []).filter(h => !knownVals.has(h)).join(", ");
 
   document.getElementById("admReglas").value = (p.reglas || []).join("\n");
-  document.getElementById("admHabitaciones").value = (p.habitaciones || []).map(h => `${h.nombre}|${h.precio}|${h.detalle || ""}`).join("\n");
   ltBorradorFotos = (p.galeria || []).slice();
   ltRenderThumbsBorrador();
   document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
