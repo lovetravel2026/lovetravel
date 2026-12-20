@@ -37,6 +37,7 @@ body {
   color: var(--text);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 .topbar {
@@ -83,7 +84,7 @@ body {
   text-decoration: none;
   color: var(--text);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
   transition: 0.15s;
@@ -124,26 +125,42 @@ body {
 .btn-danger:hover:not(:disabled) { background: #fecaca; }
 .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-.stats-strip {
-  background: #f1f5f9;
-  border-bottom: 1px solid var(--border);
-  padding: 7px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: #334155;
-  font-weight: 500;
+/* Transición horizontal derecha -> izquierda para vistas del menú */
+.view-stage { overflow: hidden; width: 100%; }
+.view-panel {
+  display: none;
+  opacity: 0;
+  transform: translateX(48px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
 }
-.stats-strip .badge-green {
-  background: var(--avail-bg);
-  color: var(--avail-text);
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-weight: 700;
+.view-panel.active { display: block; opacity: 1; transform: translateX(0); }
+.view-panel.enter-from-right { display: block; opacity: 0; transform: translateX(48px); }
+
+.info-page-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #3f9ca8 100%);
+  color: #fff;
+  padding: 48px 20px;
+  text-align: center;
 }
+.info-page-hero h1 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
+.info-page-hero p { margin-top: 10px; font-size: 15px; opacity: 0.9; max-width: 680px; margin-left: auto; margin-right: auto; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+.guide-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 8px;
+}
+.guide-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 14px;
+}
+.guide-card h3 { font-size: 16px; color: var(--navy); }
+.guide-card p { font-size: 13px; color: var(--muted); }
 
 .hero {
   position: relative;
@@ -328,7 +345,7 @@ body {
 .modal-head-sub a:hover { text-decoration: underline; }
 .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
 
-/* ZOOM / LIGHTBOX INSTAGRAM */
+/* ZOOM / LIGHTBOX INSTAGRAM LIMPIO */
 .zoom-modal { background: #0f172a; color: #fff; max-width: 960px; }
 .zoom-track {
   display: flex;
@@ -516,11 +533,10 @@ body {
         <span>Tu portal de posadas en Venezuela</span>
       </div>
     </a>
-    <nav class="nav-links">
-      <a href="#catalogo" class="active">Inicio</a>
-      <a href="#catalogo">Posadas en La Guaira</a>
-      <a href="#catalogo">Casas Vacacionales</a>
-      <a href="#catalogo">Reservas</a>
+    <nav class="nav-links" id="mainNavLinks">
+      <a href="javascript:void(0)" data-view="viewInicio" class="active" onclick="ltCambiarVista('viewInicio', this)">Inicio</a>
+      <a href="javascript:void(0)" data-view="viewReserva" onclick="ltCambiarVista('viewReserva', this)">Cómo reservar</a>
+      <a href="javascript:void(0)" data-view="viewSocios" onclick="ltCambiarVista('viewSocios', this)">Asóciate con nosotros</a>
     </nav>
     <div class="topbar-right">
       <span class="pill-meta" id="tasaPill">EUR BCV: 1180.00 · USD</span>
@@ -528,105 +544,167 @@ body {
   </div>
 </header>
 
-<div class="stats-strip">
-  <span>Visitas hoy: <strong id="visitasHoy">1.420</strong></span>
-  <span>Cotizaciones hoy: <strong id="cotizacionesHoy">0</strong></span>
-  <span class="badge-green" id="totalPosadasBadge">Cargando catálogo...</span>
-</div>
-
-<section class="hero">
-  <h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
-  <p>Disponibilidad en tiempo real · Casas completas y posadas · Cotización por contrato · Reserva directa</p>
-  <form class="search-bar" onsubmit="event.preventDefault(); ltAplicarFiltros();">
-    <div class="search-field">
-      <div>
-        <label for="searchInput">Buscar</label>
-        <input id="searchInput" type="text" placeholder="Casa, posada, piscina..." oninput="ltAplicarFiltros()" />
-      </div>
-    </div>
-    <div class="search-field">
-      <div>
-        <label for="estadoFilter">Estado</label>
-        <select id="estadoFilter" onchange="ltOnEstadoChange()">
-          <option value="">Todos los estados</option>
-        </select>
-      </div>
-    </div>
-    <div class="search-field">
-      <div>
-        <label for="municipioFilter">Municipio</label>
-        <select id="municipioFilter" onchange="ltOnMunicipioChange()" disabled>
-          <option value="">Todos los municipios</option>
-        </select>
-      </div>
-    </div>
-    <div class="search-field">
-      <div>
-        <label for="daysFilter">Días</label>
-        <select id="daysFilter" onchange="ltAplicarFiltros()">
-          <option value="">Cualquiera</option>
-          <option value="1">1 día</option>
-          <option value="2">2 días</option>
-          <option value="3">3 días</option>
-          <option value="4">4+ días</option>
-        </select>
-      </div>
-    </div>
-    <div class="search-field">
-      <div>
-        <label for="budgetFilter">Presupuesto (USD)</label>
-        <input id="budgetFilter" type="number" min="1" step="10" placeholder="Ej: 300" oninput="ltAplicarFiltros()" />
-      </div>
-    </div>
-    <div class="search-field" onclick="ltToggleHeroCalendario(event)">
-      <div>
-        <label for="heroFechasBtn">Fechas (40 días)</label>
-        <input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" />
-      </div>
-    </div>
-    <div class="search-field">
-      <div>
-        <label for="guestsInput">Huéspedes</label>
-        <select id="guestsInput" onchange="ltAplicarFiltros()">
-          <option value="1" selected>1+ huéspedes</option>
-          <option value="4">4+ huéspedes</option>
-          <option value="7">7+ huéspedes</option>
-          <option value="10">10+ huéspedes</option>
-          <option value="12">12+ huéspedes</option>
-        </select>
-      </div>
-    </div>
-    <button type="submit" class="btn btn-primary">Buscar</button>
-
-    <div class="hero-cal-pop" id="heroCalPop" onclick="event.stopPropagation()">
-      <div class="hero-cal-top">
-        <strong id="heroCalResumen">Selecciona entrada y salida (próximos 40 días)</strong>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltroFechas()">Cualquier fecha</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="ltCerrarHeroCalendario()">Listo</button>
+<div class="view-stage">
+  <!-- VISTA 1: INICIO -->
+  <div id="viewInicio" class="view-panel active">
+    <section class="hero">
+      <h1>Encuentra y Alquila las Mejores Posadas en Venezuela</h1>
+      <p>Disponibilidad en tiempo real · Casas completas y posadas · Cotización por contrato · Reserva directa</p>
+      <form class="search-bar" onsubmit="event.preventDefault(); ltAplicarFiltros();">
+        <div class="search-field">
+          <div>
+            <label for="searchInput">Buscar</label>
+            <input id="searchInput" type="text" placeholder="Casa, posada, piscina..." oninput="ltAplicarFiltros()" />
+          </div>
         </div>
-      </div>
-      <div class="months-grid" id="heroMonthsContainer"></div>
-    </div>
-  </form>
-</section>
+        <div class="search-field">
+          <div>
+            <label for="estadoFilter">Estado</label>
+            <select id="estadoFilter" onchange="ltOnEstadoChange()">
+              <option value="">Todos los estados</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-field">
+          <div>
+            <label for="municipioFilter">Municipio</label>
+            <select id="municipioFilter" onchange="ltOnMunicipioChange()" disabled>
+              <option value="">Todos los municipios</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-field">
+          <div>
+            <label for="daysFilter">Días</label>
+            <select id="daysFilter" onchange="ltAplicarFiltros()">
+              <option value="">Cualquiera</option>
+              <option value="1">1 día</option>
+              <option value="2">2 días</option>
+              <option value="3">3 días</option>
+              <option value="4">4+ días</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-field">
+          <div>
+            <label for="budgetFilter">Presupuesto (USD)</label>
+            <input id="budgetFilter" type="number" min="1" step="10" placeholder="Ej: 300" oninput="ltAplicarFiltros()" />
+          </div>
+        </div>
+        <div class="search-field" onclick="ltToggleHeroCalendario(event)">
+          <div>
+            <label for="heroFechasBtn">Fechas (40 días)</label>
+            <input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" />
+          </div>
+        </div>
+        <div class="search-field">
+          <div>
+            <label for="guestsInput">Huéspedes</label>
+            <select id="guestsInput" onchange="ltAplicarFiltros()">
+              <option value="1" selected>1+ huéspedes</option>
+              <option value="4">4+ huéspedes</option>
+              <option value="7">7+ huéspedes</option>
+              <option value="10">10+ huéspedes</option>
+              <option value="12">12+ huéspedes</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
 
-<main class="container" id="catalogo">
-  <div class="section-head">
-    <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real</span></div>
-    <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
+        <div class="hero-cal-pop" id="heroCalPop" onclick="event.stopPropagation()">
+          <div class="hero-cal-top">
+            <strong id="heroCalResumen">Selecciona entrada y salida (próximos 40 días)</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltroFechas()">Cualquier fecha</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ltCerrarHeroCalendario()">Listo</button>
+            </div>
+          </div>
+          <div class="months-grid" id="heroMonthsContainer"></div>
+        </div>
+      </form>
+    </section>
+
+    <main class="container" id="catalogo">
+      <div class="section-head">
+        <div class="section-title"><span class="dot-live"></span><span>Disponibilidad en tiempo real</span></div>
+        <span style="font-size:12px;color:var(--muted);" id="resultCount"></span>
+      </div>
+      <div class="filters-row" id="filtersRow"></div>
+      <div class="grid" id="posadasGrid"></div>
+    </main>
   </div>
 
-  <div class="filters-row" id="filtersRow"></div>
+  <!-- VISTA 2: CÓMO RESERVAR -->
+  <div id="viewReserva" class="view-panel">
+    <section class="info-page-hero">
+      <h1>Cómo hacer tu reserva en lovetravel.lat</h1>
+      <p>Desde que cotizas en la página hasta que recibes tu recibo confirmado y aceptas las condiciones del proveedor.</p>
+    </section>
+    <main class="container">
+      <div class="steps-grid">
+        <article class="guide-card">
+          <div class="guide-num">1</div>
+          <h3>Explora y cotiza en la página</h3>
+          <p>Elige tu casa o posada, toca las fotos para verlas en zoom y pulsa <strong>Cotizar</strong> para seleccionar fechas, personas y método de pago.</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-num">2</div>
+          <h3>Conversa con la administración</h3>
+          <p>Al enviar la solicitud, la administradora de lovetravel.lat te contacta por WhatsApp para validar disponibilidad y enviarte los datos de pago.</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-num">3</div>
+          <h3>Realiza el abono de reserva</h3>
+          <p>Bloquea tu fecha enviando el abono correspondiente (monto fijo o porcentaje según el proveedor) y comparte el comprobante por el mismo chat.</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-num">4</div>
+          <h3>Recibe tu recibo y acepta condiciones</h3>
+          <p>Una vez verificado el pago, te enviamos el recibo oficial de tu reserva junto con la ubicación exacta y las condiciones de estadía para tu conformidad.</p>
+        </article>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <button type="button" class="btn btn-primary" onclick="ltCambiarVista('viewInicio', document.querySelector('#mainNavLinks a[data-view=viewInicio]'))">Ir al catálogo para cotizar</button>
+      </div>
+    </main>
+  </div>
 
-  <div class="grid" id="posadasGrid"></div>
-</main>
+  <!-- VISTA 3: ASÓCIATE CON NOSOTROS -->
+  <div id="viewSocios" class="view-panel">
+    <section class="info-page-hero">
+      <h1>Asóciate con nosotros</h1>
+      <p>Impulsa tus ventas, mejora la visibilidad de tu posada o casa vacacional y recibe clientes verificados en lovetravel.lat.</p>
+    </section>
+    <main class="container">
+      <div class="steps-grid">
+        <article class="guide-card">
+          <div class="guide-num">★</div>
+          <h3>Impulsa tus ventas</h3>
+          <p>Recibe solicitudes de cotización ya filtradas por fecha, cantidad de personas y presupuesto para cerrar reservas más rápido.</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-num">✓</div>
+          <h3>Mejora tu visibilidad</h3>
+          <p>Mostramos tu propiedad con carrusel HD tipo Instagram, todas tus comodidades y ubicación en mapa sin saturar al cliente.</p>
+        </article>
+        <article class="guide-card">
+          <div class="guide-num">☎</div>
+          <h3>Reunión con nuestra asesora</h3>
+          <p>Agenda una llamada o chat directo con la asesora de lovetravel.lat para activar tu propiedad y definir tus planes y condiciones.</p>
+        </article>
+      </div>
+      <div style="margin-top:24px;text-align:center;">
+        <button type="button" class="btn btn-wa" onclick="alert('Pronto te contactará la asesora de lovetravel.lat para agendar tu reunión.')">Solicitar reunión con asesora</button>
+      </div>
+    </main>
+  </div>
+</div>
 
 <footer class="footer-bar">
   <strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro BCV), Divisas y Binance (USDT).
 </footer>
 
-<!-- ZOOM / CARRUSEL INSTAGRAM (TODAS LAS FOTOS SUBIDAS) -->
+<!-- ZOOM / CARRUSEL INSTAGRAM LIMPIO (SIN BOTÓN COTIZAR) -->
 <div class="modal-backdrop" id="zoomBackdrop" style="z-index:160;" onclick="if(event.target === this) ltCerrarZoom()">
   <div class="modal zoom-modal" role="dialog" aria-modal="true">
     <button type="button" class="modal-close" onclick="ltCerrarZoom()">&times;</button>
@@ -635,10 +713,7 @@ body {
         <strong id="zoomTitle" style="font-size:17px;"></strong>
         <span id="zoomCounter" style="font-size:12px;opacity:.8;margin-left:8px;"></span>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" id="btnZoomToggle" onclick="ltToggleZoom()">Zoom 2x</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btnZoomCotizar">Cotizar</button>
-      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btnZoomToggle" onclick="ltToggleZoom()">Zoom 2x</button>
     </div>
     <div class="zoom-track" id="zoomTrack" onscroll="ltOnZoomScroll()"></div>
     <div class="zoom-thumbs" id="zoomThumbs"></div>
@@ -834,10 +909,10 @@ body {
                 </div>
               </div>
               <div class="field">
-                <label for="admFotosInput">Fotos del carrusel (hasta 20 · elige Portada, ordena con ← / → o Quitar)</label>
+                <label for="admFotosInput">Fotos del carrusel (hasta 20 · se acumulan; solo se quitan con ×)</label>
                 <input id="admFotosInput" type="file" accept="image/*" multiple />
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Convertir a AVIF</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Sumar y convertir a AVIF</button>
                   <span id="admAvifStatus" style="font-size:11px;color:var(--muted);"></span>
                 </div>
                 <div class="avif-thumbs" id="admAvifThumbs"></div>
@@ -1140,69 +1215,6 @@ const LT_DEMOS_INICIALES = [
         planes: []
       }
     ]
-  },
-  {
-    id: "POS-01",
-    tipo: "posada",
-    estado: "La Guaira",
-    municipio: "Vargas",
-    nombre: "Posada Casa del Mar - Chuspa",
-    zona: "Chuspa",
-    ubicacion: "Frente al Mar, Chuspa, La Guaira",
-    ubicacionUrl: "https://maps.google.com/?q=Chuspa+La+Guaira+Venezuela",
-    distancia: "A 3 min de la playa",
-    rating: 4.9,
-    resenas: 124,
-    capacidadMax: 6,
-    disponibleEstaSemana: true,
-    badge: { tipo: "ok", texto: "Disponible hoy" },
-    contrato: { capacidadBase: 4, minGrupoSinDesc: 2, edadNinosAdulto: 5, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50, minimoNoches: 1 },
-    paquetes: [{ label: "Por noche", precioUsd: 85, noches: 1 }],
-    tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas / Binance (USDT)"],
-    reglas: ["Abono del 50% para bloquear cupo."],
-    habilidades: ["Frente al mar", "Piscina", "Cocina", "Wi-Fi", "Pet friendly"],
-    beneficios: ["piscina", "cocina", "mascotas", "cerca_playa", "wifi", "frente_mar"],
-    horarioEntrada: "2:00 PM",
-    horarioSalida: "12:00 PM",
-    precioNoche: 85,
-    imagen: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
-    galeria: [
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80"
-    ],
-    diasAgotados: [4, 5, 6, 7, 18, 19],
-    diasUltimas: [8, 22],
-    habitaciones: [
-      {
-        id: "HAB-1A",
-        nombre: "Matrimonial Vista al Mar (Tipo 1)",
-        estado: "2 disponibles",
-        estadoColor: "#166534",
-        detalle: "1 Cama Queen · A/A · Balcón",
-        precio: 85,
-        imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80",
-        galeria: ["https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80"],
-        planes: [
-          { label: "1 noche (Pareja)", precioUsd: 85, noches: 1 },
-          { label: "3 días / 2 noches", precioUsd: 160, noches: 2 }
-        ]
-      },
-      {
-        id: "HAB-1B",
-        nombre: "Familiar Piscina (Tipo 2)",
-        estado: "Solo 1 disponible",
-        estadoColor: "#b45309",
-        detalle: "1 King + 1 Litera · Terraza",
-        precio: 120,
-        imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80",
-        galeria: ["https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80"],
-        planes: [
-          { label: "1 noche (Familiar)", precioUsd: 120, noches: 1 },
-          { label: "3 días / 2 noches", precioUsd: 225, noches: 2 }
-        ]
-      }
-    ]
   }
 ];
 
@@ -1230,9 +1242,39 @@ let ltZoomPropId = null;
 let ltZoomFotoIdx = 0;
 let ltZoomActivo = false;
 let ltAdminLockTimer = null;
+let ltVistaTimer = null;
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function ltCambiarVista(viewId, linkEl) {
+  document.querySelectorAll("#mainNavLinks a").forEach(a => a.classList.remove("active"));
+  if (linkEl) linkEl.classList.add("active");
+
+  const actual = document.querySelector(".view-panel.active");
+  const destino = document.getElementById(viewId);
+  if (!destino || actual === destino) return;
+
+  if (ltVistaTimer) { clearTimeout(ltVistaTimer); ltVistaTimer = null; }
+
+  if (actual) {
+    actual.classList.remove("active");
+    actual.classList.add("enter-from-right");
+    ltVistaTimer = setTimeout(() => {
+      actual.classList.remove("enter-from-right");
+      actual.style.display = "none";
+    }, 220);
+  }
+
+  destino.style.display = "block";
+  destino.classList.add("enter-from-right");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      destino.classList.remove("enter-from-right");
+      destino.classList.add("active");
+    });
+  });
 }
 
 function ltIsoLocal(dateObj) {
@@ -1249,31 +1291,18 @@ function ltParseIsoLocal(iso) {
   return dt;
 }
 
-function ltHoyStart() {
-  const h = new Date();
-  h.setHours(0, 0, 0, 0);
-  return h;
-}
-
-function ltEnVentana40Dias(dt) {
-  const hoy = ltHoyStart();
-  const limite = new Date(hoy.getTime() + (LT_VENTANA_DIAS - 1) * 86400000);
-  return dt >= hoy && dt <= limite;
-}
+function ltHoyStart() { const h = new Date(); h.setHours(0, 0, 0, 0); return h; }
+function ltEnVentana40Dias(dt) { const hoy = ltHoyStart(); const lim = new Date(hoy.getTime() + (LT_VENTANA_DIAS - 1) * 86400000); return dt >= hoy && dt <= lim; }
 
 function ltDedupReglas(reglas, edadNinos) {
   const seen = new Set();
-  const needleNinos = `niños mayores de ${edadNinos} años`;
+  const needle = `niños mayores de ${edadNinos} años`;
   const out = [];
   (Array.isArray(reglas) ? reglas : []).forEach(r => {
     const txt = String(r || "").trim();
-    if (!txt) return;
-    const key = txt.toLowerCase();
-    if (key.includes(needleNinos)) return;
-    if (!seen.has(key)) {
-      seen.add(key);
-      out.push(txt);
-    }
+    if (!txt || txt.toLowerCase().includes(needle)) return;
+    const k = txt.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(txt); }
   });
   return out;
 }
@@ -1281,60 +1310,38 @@ function ltDedupReglas(reglas, edadNinos) {
 function ltRenderFiltrosDinamicos() {
   const row = document.getElementById("filtersRow");
   if (!row) return;
-
   const activas = [];
   const seen = new Set();
-  ltPropiedades.forEach(p => {
-    (p.habilidades || []).forEach(h => {
-      const txt = String(h || "").trim();
-      if (!txt) return;
-      const key = txt.toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        activas.push(txt);
-      }
-    });
-  });
-
+  ltPropiedades.forEach(p => (p.habilidades || []).forEach(h => {
+    const txt = String(h || "").trim();
+    if (!txt) return;
+    const k = txt.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); activas.push(txt); }
+  }));
   const baseHtml = `
     <button type="button" class="chip ${ltFiltroActivo === "todas" && !ltComodidadFiltro && !ltZonaActiva ? "active" : ""}" onclick="ltResetChipsCatalogo()">Todas</button>
     <button type="button" class="chip ${ltFiltroActivo === "semana" ? "active" : ""}" onclick="ltToggleSemanaFiltro()">Disponibles esta semana</button>
     <span class="chip-divider"></span>
   `;
-
   const pillsHtml = activas.map(c => {
     const isAct = ltComodidadFiltro.toLowerCase() === c.toLowerCase();
     return `<button type="button" class="chip ${isAct ? "active" : ""}" onclick="ltToggleComodidadFiltro('${ltEscapeAttr(c)}')">${ltEscapeAttr(c)}</button>`;
   }).join("");
-
   row.innerHTML = baseHtml + pillsHtml;
 }
 
-function ltResetChipsCatalogo() {
-  ltFiltroActivo = "todas";
-  ltComodidadFiltro = "";
-  ltZonaActiva = "";
-  ltAplicarFiltros();
-}
-
-function ltToggleSemanaFiltro() {
-  ltFiltroActivo = ltFiltroActivo === "semana" ? "todas" : "semana";
-  ltAplicarFiltros();
-}
-
-function ltToggleComodidadFiltro(comodidad) {
-  const target = String(comodidad || "").trim();
+function ltResetChipsCatalogo() { ltFiltroActivo = "todas"; ltComodidadFiltro = ""; ltZonaActiva = ""; ltAplicarFiltros(); }
+function ltToggleSemanaFiltro() { ltFiltroActivo = ltFiltroActivo === "semana" ? "todas" : "semana"; ltAplicarFiltros(); }
+function ltToggleComodidadFiltro(c) {
+  const target = String(c || "").trim();
   ltComodidadFiltro = ltComodidadFiltro.toLowerCase() === target.toLowerCase() ? "" : target;
   ltFiltroActivo = "todas";
   ltAplicarFiltros();
 }
 
 function ltObtenerTodosMetodosPago() {
-  const extras = (Array.isArray(ltMetodosPagoCustom) ? ltMetodosPagoCustom : []).map((m, idx) => ({
-    id: m.id || ("CUSTOM_" + idx),
-    nombre: m.nombre,
-    tipo: m.tipo || "USD",
-    factor: Number(m.factor) || 1
+  const extras = (Array.isArray(ltMetodosPagoCustom) ? ltMetodosPagoCustom : []).map((m, i) => ({
+    id: m.id || ("CUSTOM_" + i), nombre: m.nombre, tipo: m.tipo || "USD", factor: Number(m.factor) || 1
   }));
   return [...LT_METODOS_PAGO_BASE, ...extras];
 }
@@ -1344,9 +1351,7 @@ function ltRenderComodidadesChecks(selectedSet) {
   if (!box) return;
   const all = Array.from(new Set([...LT_COMODIDADES_BASE, ...ltComodidadesCustom]));
   const sel = selectedSet instanceof Set ? selectedSet : new Set(LT_COMODIDADES_BASE);
-  box.innerHTML = all.map(c => `
-    <label class="amenity-pill"><input type="checkbox" value="${ltEscapeAttr(c)}" ${sel.has(c) ? "checked" : ""} /> ${c}</label>
-  `).join("");
+  box.innerHTML = all.map(c => `<label class="amenity-pill"><input type="checkbox" value="${ltEscapeAttr(c)}" ${sel.has(c) ? "checked" : ""} /> ${c}</label>`).join("");
 }
 
 function ltRenderPagosChecks(selectedSet) {
@@ -1354,35 +1359,20 @@ function ltRenderPagosChecks(selectedSet) {
   if (!box) return;
   const metodos = ltObtenerTodosMetodosPago();
   const sel = selectedSet instanceof Set ? selectedSet : new Set(metodos.map(m => m.nombre));
-  box.innerHTML = metodos.map(m => `
-    <label><input type="checkbox" value="${ltEscapeAttr(m.nombre)}" ${sel.has(m.nombre) ? "checked" : ""} /> ${m.nombre}</label>
-  `).join("");
+  box.innerHTML = metodos.map(m => `<label><input type="checkbox" value="${ltEscapeAttr(m.nombre)}" ${sel.has(m.nombre) ? "checked" : ""} /> ${m.nombre}</label>`).join("");
 }
 
 function ltRenderAdminComodidadesYPagos() {
   const cBox = document.getElementById("admListaComodidadesCustom");
   if (cBox) {
     cBox.innerHTML = ltComodidadesCustom.length
-      ? ltComodidadesCustom.map((c, i) => `
-          <div class="admin-item">
-            <span style="font-size:13px;font-weight:600;">${c}</span>
-            <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarComodidadCustom(${i})">Quitar</button>
-          </div>
-        `).join("")
+      ? ltComodidadesCustom.map((c, i) => `<div class="admin-item"><span style="font-size:13px;font-weight:600;">${c}</span><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarComodidadCustom(${i})">Quitar</button></div>`).join("")
       : `<div style="font-size:12px;color:var(--muted);">Aún no has creado comodidades extra.</div>`;
   }
   const pBox = document.getElementById("admListaMetodosPagoCustom");
   if (pBox) {
     pBox.innerHTML = ltMetodosPagoCustom.length
-      ? ltMetodosPagoCustom.map((m, i) => `
-          <div class="admin-item">
-            <div>
-              <strong style="font-size:13px;">${m.nombre}</strong>
-              <div style="font-size:11px;color:var(--muted);">${m.tipo} · Factor ${Number(m.factor || 1).toFixed(2)}</div>
-            </div>
-            <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarMetodoPagoCustom(${i})">Quitar</button>
-          </div>
-        `).join("")
+      ? ltMetodosPagoCustom.map((m, i) => `<div class="admin-item"><div><strong style="font-size:13px;">${m.nombre}</strong><div style="font-size:11px;color:var(--muted);">${m.tipo} · Factor ${Number(m.factor || 1).toFixed(2)}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarMetodoPagoCustom(${i})">Quitar</button></div>`).join("")
       : `<div style="font-size:12px;color:var(--muted);">Aún no has creado métodos de pago extra.</div>`;
   }
   ltRenderComodidadesChecks(new Set(Array.from(document.querySelectorAll("#admServiciosChecks input:checked")).map(i => i.value)));
@@ -1401,12 +1391,7 @@ function ltAgregarComodidadCustom() {
   inp.value = "";
   ltRenderAdminComodidadesYPagos();
 }
-
-function ltEliminarComodidadCustom(idx) {
-  ltComodidadesCustom.splice(idx, 1);
-  localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom));
-  ltRenderAdminComodidadesYPagos();
-}
+function ltEliminarComodidadCustom(i) { ltComodidadesCustom.splice(i, 1); localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom)); ltRenderAdminComodidadesYPagos(); }
 
 function ltAgregarMetodoPagoCustom() {
   const nombre = (document.getElementById("admNuevoPagoNombre")?.value || "").trim();
@@ -1419,95 +1404,57 @@ function ltAgregarMetodoPagoCustom() {
   document.getElementById("admNuevoPagoFactor").value = "";
   ltRenderAdminComodidadesYPagos();
 }
-
-function ltEliminarMetodoPagoCustom(idx) {
-  ltMetodosPagoCustom.splice(idx, 1);
-  localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom));
-  ltRenderAdminComodidadesYPagos();
-}
+function ltEliminarMetodoPagoCustom(i) { ltMetodosPagoCustom.splice(i, 1); localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom)); ltRenderAdminComodidadesYPagos(); }
 
 async function ltGuardarConfigCatalogoRemoto() {
   const st = document.getElementById("admConfigSyncStatus");
   if (st) st.textContent = "Guardando en Sheets...";
   try {
     const res = await fetch(LT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "guardarConfig",
-        pin: LT_ADMIN_KEY_TEMP,
-        config: {
-          tasa_bcv: Number(LT_TASAS.EURO) || 1180,
-          comodidades_custom: ltComodidadesCustom,
-          metodos_pago_custom: ltMetodosPagoCustom
-        }
-      })
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { tasa_bcv: Number(LT_TASAS.EURO) || 1180, comodidades_custom: ltComodidadesCustom, metodos_pago_custom: ltMetodosPagoCustom } })
     });
     const data = await res.json();
     if (st) st.textContent = data?.ok ? "Comodidades y métodos de pago guardados en Sheets." : `Error: ${data?.error || "fallo"}`;
-  } catch (err) {
-    if (st) st.textContent = `Error de red: ${err.message || err}`;
-  }
+  } catch (err) { if (st) st.textContent = `Error de red: ${err.message || err}`; }
 }
 
 function ltPoblarGeoSelects() {
   const estados = Object.keys(LT_GEO_VZLA).map(s => s.trim()).sort((a, b) => a.localeCompare(b, "es"));
   const fEst = document.getElementById("estadoFilter");
   const aEst = document.getElementById("admEstado");
-  if (fEst) {
-    fEst.innerHTML = `<option value="">Todos los estados</option>` + estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join("");
-  }
-  if (aEst) {
-    aEst.innerHTML = estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join("");
-    ltOnAdminEstadoChange();
-  }
+  if (fEst) fEst.innerHTML = `<option value="">Todos los estados</option>` + estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join("");
+  if (aEst) { aEst.innerHTML = estados.map(e => `<option value="${ltEscapeAttr(e)}">${e}</option>`).join(""); ltOnAdminEstadoChange(); }
 }
 
 function ltOnEstadoChange() {
   const est = document.getElementById("estadoFilter")?.value || "";
   const munSel = document.getElementById("municipioFilter");
   if (!munSel) return;
-  if (!est || !LT_GEO_VZLA[est]) {
-    munSel.innerHTML = `<option value="">Todos los municipios</option>`;
-    munSel.disabled = true;
-    ltAplicarFiltros();
-    return;
-  }
-  const munKeys = Object.keys(LT_GEO_VZLA[est]);
-  munSel.innerHTML = `<option value="">Todos los municipios</option>` + munKeys.map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
+  if (!est || !LT_GEO_VZLA[est]) { munSel.innerHTML = `<option value="">Todos los municipios</option>`; munSel.disabled = true; ltAplicarFiltros(); return; }
+  munSel.innerHTML = `<option value="">Todos los municipios</option>` + Object.keys(LT_GEO_VZLA[est]).map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
   munSel.disabled = false;
   ltAplicarFiltros();
 }
-
-function ltOnMunicipioChange() {
-  ltAplicarFiltros();
-}
+function ltOnMunicipioChange() { ltAplicarFiltros(); }
 
 function ltOnAdminEstadoChange() {
   const est = document.getElementById("admEstado")?.value || "La Guaira";
   const munSel = document.getElementById("admMunicipio");
   if (!munSel || !LT_GEO_VZLA[est]) return;
-  const munKeys = Object.keys(LT_GEO_VZLA[est]);
-  munSel.innerHTML = munKeys.map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
+  munSel.innerHTML = Object.keys(LT_GEO_VZLA[est]).map(m => `<option value="${ltEscapeAttr(m.trim())}">${m.trim()}</option>`).join("");
   ltOnAdminMunicipioChange();
 }
-
 function ltOnAdminMunicipioChange() {
   const est = document.getElementById("admEstado")?.value || "La Guaira";
   const mun = document.getElementById("admMunicipio")?.value || "";
   const zonaInput = document.getElementById("admZona");
   const entry = LT_GEO_VZLA[est] ? Object.entries(LT_GEO_VZLA[est]).find(([k]) => k.trim() === mun) : null;
-  if (zonaInput && !zonaInput.value && entry && entry[1]?.[0]) {
-    zonaInput.placeholder = `Ej: ${entry[1][0]}`;
-  }
+  if (zonaInput && !zonaInput.value && entry && entry[1]?.[0]) zonaInput.placeholder = `Ej: ${entry[1][0]}`;
 }
 
 function ltCargarTodo() {
-  try {
-    const raw = localStorage.getItem(LT_STORAGE_KEY);
-    ltPropiedades = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
-    if (!Array.isArray(ltPropiedades)) ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES));
-  } catch (_) { ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES)); }
+  try { const raw = localStorage.getItem(LT_STORAGE_KEY); ltPropiedades = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(LT_DEMOS_INICIALES)); } catch (_) { ltPropiedades = JSON.parse(JSON.stringify(LT_DEMOS_INICIALES)); }
   try { ltCotizaciones = JSON.parse(localStorage.getItem(LT_COTIZACIONES_KEY) || "[]"); } catch (_) { ltCotizaciones = []; }
   try { ltDocumentos = JSON.parse(localStorage.getItem(LT_DOCS_KEY) || "[]"); } catch (_) { ltDocumentos = []; }
   try { ltComodidadesCustom = JSON.parse(localStorage.getItem(LT_COMODIDADES_KEY) || "[]"); } catch (_) { ltComodidadesCustom = []; }
@@ -1515,16 +1462,11 @@ function ltCargarTodo() {
   ltRenderComodidadesChecks(new Set(LT_COMODIDADES_BASE));
   ltRenderPagosChecks(new Set(ltObtenerTodosMetodosPago().map(m => m.nombre)));
   ltGuardarCatalogo();
-  ltActualizarContadorCotizaciones();
 }
 
 function ltGuardarCatalogo() { try { localStorage.setItem(LT_STORAGE_KEY, JSON.stringify(ltPropiedades)); } catch (_) {} }
-function ltGuardarCotizaciones() { try { localStorage.setItem(LT_COTIZACIONES_KEY, JSON.stringify(ltCotizaciones)); } catch (_) {} ltActualizarContadorCotizaciones(); }
+function ltGuardarCotizaciones() { try { localStorage.setItem(LT_COTIZACIONES_KEY, JSON.stringify(ltCotizaciones)); } catch (_) {} }
 function ltGuardarDocumentos() { try { localStorage.setItem(LT_DOCS_KEY, JSON.stringify(ltDocumentos)); } catch (_) {} }
-function ltActualizarContadorCotizaciones() {
-  const el = document.getElementById("cotizacionesHoy");
-  if (el) el.textContent = String(ltCotizaciones.length);
-}
 
 async function ltSincronizarCatalogoRemoto() {
   try {
@@ -1532,25 +1474,12 @@ async function ltSincronizarCatalogoRemoto() {
     const data = await res.json();
     if (!data || !data.ok) return;
     if (data.config) {
-      if (Number(data.config.tasa_bcv) > 0) {
-        LT_TASAS.EURO = Number(data.config.tasa_bcv);
-        localStorage.setItem(LT_TASA_EURO_KEY, String(LT_TASAS.EURO));
-      }
-      if (Array.isArray(data.config.comodidades_custom)) {
-        ltComodidadesCustom = data.config.comodidades_custom;
-        localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom));
-      }
-      if (Array.isArray(data.config.metodos_pago_custom)) {
-        ltMetodosPagoCustom = data.config.metodos_pago_custom;
-        localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom));
-      }
+      if (Number(data.config.tasa_bcv) > 0) { LT_TASAS.EURO = Number(data.config.tasa_bcv); localStorage.setItem(LT_TASA_EURO_KEY, String(LT_TASAS.EURO)); }
+      if (Array.isArray(data.config.comodidades_custom)) { ltComodidadesCustom = data.config.comodidades_custom; localStorage.setItem(LT_COMODIDADES_KEY, JSON.stringify(ltComodidadesCustom)); }
+      if (Array.isArray(data.config.metodos_pago_custom)) { ltMetodosPagoCustom = data.config.metodos_pago_custom; localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom)); }
       ltRenderAdminComodidadesYPagos();
     }
-    if (Array.isArray(data.propiedades) && data.propiedades.length) {
-      ltPropiedades = data.propiedades;
-      ltGuardarCatalogo();
-      ltAplicarFiltros();
-    }
+    if (Array.isArray(data.propiedades) && data.propiedades.length) { ltPropiedades = data.propiedades; ltGuardarCatalogo(); ltAplicarFiltros(); }
   } catch (_) {}
 }
 
@@ -1563,17 +1492,9 @@ function ltActualizarUiTasaEuro() {
   const sel = document.getElementById("cotTasa");
   if (sel) {
     const metodos = ltObtenerTodosMetodosPago();
-    const permitidos = ltPropActual && Array.isArray(ltPropActual.tasasPagos) && ltPropActual.tasasPagos.length
-      ? new Set(ltPropActual.tasasPagos)
-      : null;
-    const filtrados = permitidos ? metodos.filter(m => permitidos.has(m.nombre)) : metodos;
-    const lista = filtrados.length ? filtrados : metodos;
-    sel.innerHTML = lista.map(m => {
-      const desc = m.tipo === "EURO"
-        ? `${m.nombre} (${val.toFixed(2)})`
-        : (m.tipo === "CUSTOM" ? `${m.nombre} (x${Number(m.factor || 1).toFixed(2)})` : m.nombre);
-      return `<option value="${ltEscapeAttr(m.id)}" data-tipo="${m.tipo}" data-factor="${Number(m.factor || 1)}">${desc}</option>`;
-    }).join("");
+    const permitidos = ltPropActual && Array.isArray(ltPropActual.tasasPagos) && ltPropActual.tasasPagos.length ? new Set(ltPropActual.tasasPagos) : null;
+    const lista = permitidos ? (metodos.filter(m => permitidos.has(m.nombre)).length ? metodos.filter(m => permitidos.has(m.nombre)) : metodos) : metodos;
+    sel.innerHTML = lista.map(m => `<option value="${ltEscapeAttr(m.id)}" data-tipo="${m.tipo}" data-factor="${Number(m.factor || 1)}">${m.tipo === "EURO" ? `${m.nombre} (${val.toFixed(2)})` : (m.tipo === "CUSTOM" ? `${m.nombre} (x${Number(m.factor || 1).toFixed(2)})` : m.nombre)}</option>`).join("");
   }
 }
 
@@ -1581,34 +1502,21 @@ async function ltGuardarTasaEuroBcv() {
   const raw = Number(document.getElementById("admTasaEuroBcv").value);
   const status = document.getElementById("admTasaStatus");
   if (!raw || raw <= 0) { status.textContent = "Ingresa una tasa válida mayor a 0."; return; }
-  LT_TASAS.EURO = raw;
-  localStorage.setItem(LT_TASA_EURO_KEY, String(raw));
+  LT_TASAS.EURO = raw; localStorage.setItem(LT_TASA_EURO_KEY, String(raw));
   ltActualizarUiTasaEuro();
   if (ltPropActual) ltRenderCotizacion();
   status.textContent = "Guardando tasa en Sheets...";
   try {
-    const res = await fetch(LT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { tasa_bcv: raw } })
-    });
+    const res = await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { tasa_bcv: raw } }) });
     const data = await res.json();
-    status.textContent = data?.ok
-      ? `Tasa Euro BCV (${raw.toFixed(2)} Bs) guardada en Sheets para móviles.`
-      : `Guardada local, pero Sheets respondió: ${data?.error || "error"}`;
-  } catch (err) {
-    status.textContent = `Guardada local; falló el envío a Sheets: ${err.message || err}`;
-  }
+    status.textContent = data?.ok ? `Tasa Euro BCV (${raw.toFixed(2)} Bs) guardada en Sheets.` : `Error: ${data?.error || "fallo"}`;
+  } catch (err) { status.textContent = `Error de red: ${err.message || err}`; }
 }
 
 function ltLeerBloqueoAdmin() {
   const hasta = Number(localStorage.getItem(LT_ADMIN_LOCK_KEY) || 0);
-  const ahora = Date.now();
-  if (hasta > ahora) return hasta;
-  if (hasta) {
-    localStorage.removeItem(LT_ADMIN_LOCK_KEY);
-    localStorage.removeItem(LT_ADMIN_ATTEMPTS_KEY);
-  }
+  if (hasta > Date.now()) return hasta;
+  if (hasta) { localStorage.removeItem(LT_ADMIN_LOCK_KEY); localStorage.removeItem(LT_ADMIN_ATTEMPTS_KEY); }
   return 0;
 }
 
@@ -1618,20 +1526,12 @@ function ltRefrescarEstadoBloqueoAdmin() {
   const msg = document.getElementById("admLoginMsg");
   if (!input || !btn || !msg) return;
   const hasta = ltLeerBloqueoAdmin();
-  if (!hasta) {
-    input.disabled = false;
-    btn.disabled = false;
-    if (ltAdminLockTimer) { clearInterval(ltAdminLockTimer); ltAdminLockTimer = null; }
-    return;
-  }
-  input.disabled = true;
-  btn.disabled = true;
+  if (!hasta) { input.disabled = false; btn.disabled = false; if (ltAdminLockTimer) { clearInterval(ltAdminLockTimer); ltAdminLockTimer = null; } return; }
+  input.disabled = true; btn.disabled = true;
   const pintar = () => {
     const restMs = Number(localStorage.getItem(LT_ADMIN_LOCK_KEY) || 0) - Date.now();
     if (restMs <= 0) { ltRefrescarEstadoBloqueoAdmin(); msg.textContent = ""; return; }
-    const min = Math.floor(restMs / 60000);
-    const seg = Math.floor((restMs % 60000) / 1000);
-    msg.textContent = `Acceso bloqueado tras ${LT_ADMIN_MAX_ATTEMPTS} intentos fallidos. Reintenta en ${min}:${String(seg).padStart(2, "0")}.`;
+    msg.textContent = `Acceso bloqueado tras ${LT_ADMIN_MAX_ATTEMPTS} intentos fallidos. Reintenta en ${Math.floor(restMs / 60000)}:${String(Math.floor((restMs % 60000) / 1000)).padStart(2, "0")}.`;
   };
   pintar();
   if (!ltAdminLockTimer) ltAdminLockTimer = setInterval(pintar, 1000);
@@ -1640,15 +1540,8 @@ function ltRefrescarEstadoBloqueoAdmin() {
 function ltAbrirModalAdmin() {
   document.getElementById("adminBackdrop").classList.add("open");
   ltRefrescarEstadoBloqueoAdmin();
-  if (!document.querySelector("#admPlanesRows .plan-row-card")) {
-    ltRenderPlanesEditor([
-      { label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
-      { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
-    ]);
-  }
-  if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) {
-    ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[1].habitaciones);
-  }
+  if (!document.querySelector("#admPlanesRows .plan-row-card")) ltRenderPlanesEditor([{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 }]);
+  if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[0].habitaciones);
   ltToggleSeccionHabitacionesAdmin();
 }
 function ltCerrarModalAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
@@ -1667,102 +1560,50 @@ function ltVerificarClaveAdmin() {
       ltRefrescarEstadoBloqueoAdmin();
       return;
     }
-    const restantes = LT_ADMIN_MAX_ATTEMPTS - intentos;
-    msg.textContent = `Clave incorrecta. Te ${restantes === 1 ? "queda 1 intento" : `quedan ${restantes} intentos`} antes del bloqueo.`;
+    msg.textContent = `Clave incorrecta. Te quedan ${LT_ADMIN_MAX_ATTEMPTS - intentos} intento(s).`;
     return;
   }
-  localStorage.removeItem(LT_ADMIN_ATTEMPTS_KEY);
-  localStorage.removeItem(LT_ADMIN_LOCK_KEY);
-  ltRefrescarEstadoBloqueoAdmin();
-  msg.textContent = "";
+  localStorage.removeItem(LT_ADMIN_ATTEMPTS_KEY); localStorage.removeItem(LT_ADMIN_LOCK_KEY);
+  ltRefrescarEstadoBloqueoAdmin(); msg.textContent = "";
   document.getElementById("adminLoginBox").style.display = "none";
   document.getElementById("adminPanelBox").style.display = "block";
-  ltRenderAdminComodidadesYPagos();
-  ltRenderAdminLista();
-  ltRenderCotizacionesAdmin();
-  ltRenderFacturacionAdmin();
-  ltRenderDocumentosAdmin();
+  ltRenderAdminComodidadesYPagos(); ltRenderAdminLista(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin();
 }
 
 function ltCambiarTabAdmin(btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById(btn.dataset.tab)?.classList.add("active");
-  if (btn.dataset.tab === "tabComodidades") ltRenderAdminComodidadesYPagos();
-  if (btn.dataset.tab === "tabCotizaciones") ltRenderCotizacionesAdmin();
-  if (btn.dataset.tab === "tabFacturacion") ltRenderFacturacionAdmin();
-  if (btn.dataset.tab === "tabDocumentos") ltRenderDocumentosAdmin();
+  btn.classList.add("active"); document.getElementById(btn.dataset.tab)?.classList.add("active");
 }
-
 function ltCambiarPasoAdmin(btn) {
   document.querySelectorAll("#admStepsNav .step-btn").forEach(b => b.classList.remove("active"));
   document.querySelectorAll(".step-card").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById(btn.dataset.step)?.classList.add("active");
+  btn.classList.add("active"); document.getElementById(btn.dataset.step)?.classList.add("active");
 }
-
 function ltToggleSeccionHabitacionesAdmin() {
-  const tipo = document.getElementById("admTipo")?.value || "casa";
   const box = document.getElementById("admPosadaRoomsBox");
-  if (box) box.style.display = tipo === "posada" ? "grid" : "none";
+  if (box) box.style.display = (document.getElementById("admTipo")?.value || "casa") === "posada" ? "grid" : "none";
 }
 
 function ltRenderPlanesEditor(planes) {
   const box = document.getElementById("admPlanesRows");
   const list = (planes && planes.length) ? planes : [{ label: "2 días / 1 noche", precioUsd: 260, noches: 1 }];
-  box.innerHTML = list.map(q => `
-    <div class="plan-row-card">
-      <div class="field"><label>Plan / Etiqueta</label><input class="plan-label" value="${ltEscapeAttr(q.label || "")}" /></div>
-      <div class="field"><label>Precio USD</label><input class="plan-precio" type="number" value="${q.precioUsd || 0}" /></div>
-      <div class="field"><label>Noches</label><input class="plan-noches" type="number" min="1" value="${q.noches || 1}" /></div>
-      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button>
-    </div>
-  `).join("");
+  box.innerHTML = list.map(q => `<div class="plan-row-card"><div class="field"><label>Plan / Etiqueta</label><input class="plan-label" value="${ltEscapeAttr(q.label || "")}" /></div><div class="field"><label>Precio USD</label><input class="plan-precio" type="number" value="${q.precioUsd || 0}" /></div><div class="field"><label>Noches</label><input class="plan-noches" type="number" min="1" value="${q.noches || 1}" /></div><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button></div>`).join("");
 }
-
 function ltAgregarFilaPlan() {
-  const div = document.createElement("div");
-  div.className = "plan-row-card";
-  div.innerHTML = `
-    <div class="field"><label>Plan / Etiqueta</label><input class="plan-label" placeholder="Ej: 1 noche / fin de semana" /></div>
-    <div class="field"><label>Precio USD</label><input class="plan-precio" type="number" value="150" /></div>
-    <div class="field"><label>Noches</label><input class="plan-noches" type="number" min="1" value="1" /></div>
-    <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button>
-  `;
+  const div = document.createElement("div"); div.className = "plan-row-card";
+  div.innerHTML = `<div class="field"><label>Plan / Etiqueta</label><input class="plan-label" /></div><div class="field"><label>Precio USD</label><input class="plan-precio" type="number" value="150" /></div><div class="field"><label>Noches</label><input class="plan-noches" type="number" min="1" value="1" /></div><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button>`;
   document.getElementById("admPlanesRows").appendChild(div);
 }
-
-function ltHtmlFilaPlanHabitacion(plan) {
-  return `
-    <div class="room-plan-row">
-      <div class="field"><label>Plan habitación</label><input class="hab-plan-label" value="${ltEscapeAttr(plan?.label || "")}" /></div>
-      <div class="field"><label>USD</label><input class="hab-plan-precio" type="number" value="${plan?.precioUsd ?? 85}" /></div>
-      <div class="field"><label>Noches</label><input class="hab-plan-noches" type="number" min="1" value="${plan?.noches ?? 1}" /></div>
-      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button>
-    </div>
-  `;
-}
+function ltHtmlFilaPlanHabitacion(plan) { return `<div class="room-plan-row"><div class="field"><label>Plan</label><input class="hab-plan-label" value="${ltEscapeAttr(plan?.label || "")}" /></div><div class="field"><label>USD</label><input class="hab-plan-precio" type="number" value="${plan?.precioUsd ?? 85}" /></div><div class="field"><label>Noches</label><input class="hab-plan-noches" type="number" min="1" value="${plan?.noches ?? 1}" /></div><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">×</button></div>`; }
 
 function ltRenderHabFotosThumbs(habId) {
   const box = document.querySelector(`.room-editor-card[data-hab-id="${habId}"] .hab-fotos-thumbs`);
   if (!box) return;
   const fotos = (ltHabFotosMap.get(habId) || []).slice(0, LT_MAX_FOTOS_TIRAS);
-  box.innerHTML = fotos.map((u, i) => `
-    <div class="avif-thumb" style="width:74px;">
-      <img src="${u}" style="height:42px;" />
-      <div class="avif-thumb-actions"><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoHab('${habId}',${i})">×</button></div>
-    </div>
-  `).join("");
+  box.innerHTML = fotos.map((u, i) => `<div class="avif-thumb" style="width:74px;"><img src="${u}" style="height:42px;" /><div class="avif-thumb-actions"><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoHab('${habId}',${i})">×</button></div></div>`).join("");
 }
-
-function ltQuitarFotoHab(habId, idx) {
-  const arr = (ltHabFotosMap.get(habId) || []).slice();
-  arr.splice(idx, 1);
-  ltHabFotosMap.set(habId, arr);
-  ltRenderHabFotosThumbs(habId);
-}
-
+function ltQuitarFotoHab(habId, idx) { const arr = (ltHabFotosMap.get(habId) || []).slice(); arr.splice(idx, 1); ltHabFotosMap.set(habId, arr); ltRenderHabFotosThumbs(habId); }
 async function ltSubirFotosHab(habId, input) {
   const files = Array.from(input.files || []).slice(0, LT_MAX_FOTOS_TIRAS);
   if (!files.length) return;
@@ -1770,18 +1611,13 @@ async function ltSubirFotosHab(habId, input) {
   for (const file of files) {
     const bmp = await createImageBitmap(file);
     const scale = Math.min(1, 1000 / bmp.width);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
+    const canvas = document.createElement("canvas"); canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
     canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
-    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78));
-    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
+    let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72)) || await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
     const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
     arr.push(dataUrl);
   }
-  ltHabFotosMap.set(habId, arr);
-  ltRenderHabFotosThumbs(habId);
+  ltHabFotosMap.set(habId, arr); ltRenderHabFotosThumbs(habId);
 }
 
 function ltRenderHabitacionesEditor(habitaciones) {
@@ -1793,150 +1629,75 @@ function ltRenderHabitacionesEditor(habitaciones) {
     const habId = h.id || ("HAB-" + i);
     const fotos = (Array.isArray(h.galeria) && h.galeria.length ? h.galeria : [h.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
     ltHabFotosMap.set(habId, fotos);
-    const planesHtml = (h.planes || []).map(pl => ltHtmlFilaPlanHabitacion(pl)).join("");
-    return `
-      <div class="room-editor-card" data-hab-id="${ltEscapeAttr(habId)}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <strong style="font-size:12px;">Habitación ${i + 1}</strong>
-          <div style="display:flex;gap:4px;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button>
-          </div>
-        </div>
-        <div class="form-row-3">
-          <div class="field"><label>Nombre tipo</label><input class="hab-nombre" value="${ltEscapeAttr(h.nombre || "")}" /></div>
-          <div class="field"><label>Precio base USD</label><input class="hab-precio" type="number" value="${h.precio ?? 85}" /></div>
-          <div class="field"><label>Detalle</label><input class="hab-detalle" value="${ltEscapeAttr(h.detalle || "")}" /></div>
-        </div>
-        <div class="field">
-          <label>Fotos habitación (hasta 3)</label>
-          <input type="file" accept="image/*" multiple onchange="ltSubirFotosHab('${ltEscapeAttr(habId)}', this)" />
-          <div class="avif-thumbs hab-fotos-thumbs"></div>
-        </div>
-        <div class="hab-planes-list" style="display:grid;gap:6px;">${planesHtml}</div>
-      </div>
-    `;
+    return `<div class="room-editor-card" data-hab-id="${ltEscapeAttr(habId)}"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;">Habitación ${i + 1}</strong><div style="display:flex;gap:4px;"><button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button></div></div><div class="form-row-3"><div class="field"><label>Nombre</label><input class="hab-nombre" value="${ltEscapeAttr(h.nombre || "")}" /></div><div class="field"><label>USD</label><input class="hab-precio" type="number" value="${h.precio ?? 85}" /></div><div class="field"><label>Detalle</label><input class="hab-detalle" value="${ltEscapeAttr(h.detalle || "")}" /></div></div><div class="field"><label>Fotos (hasta 3)</label><input type="file" accept="image/*" multiple onchange="ltSubirFotosHab('${ltEscapeAttr(habId)}', this)" /><div class="avif-thumbs hab-fotos-thumbs"></div></div><div class="hab-planes-list" style="display:grid;gap:6px;">${(h.planes || []).map(pl => ltHtmlFilaPlanHabitacion(pl)).join("")}</div></div>`;
   }).join("");
   list.forEach(h => ltRenderHabFotosThumbs(h.id));
   ltActualizarBtnAddHab();
 }
-
-function ltActualizarBtnAddHab() {
-  const count = document.querySelectorAll("#admHabitacionesEditor .room-editor-card").length;
-  const btn = document.getElementById("btnAddHabAdmin");
-  if (btn) btn.disabled = count >= 5;
-}
-
+function ltActualizarBtnAddHab() { const btn = document.getElementById("btnAddHabAdmin"); if (btn) btn.disabled = document.querySelectorAll("#admHabitacionesEditor .room-editor-card").length >= 5; }
 function ltAgregarHabitacionAdmin() {
   const box = document.getElementById("admHabitacionesEditor");
-  const cards = box.querySelectorAll(".room-editor-card");
-  if (cards.length >= 5) return;
-  const idx = cards.length + 1;
-  const habId = `HAB-${Date.now()}-${idx}`;
+  const count = box.querySelectorAll(".room-editor-card").length;
+  if (count >= 5) return;
+  const habId = `HAB-${Date.now()}-${count + 1}`;
   ltHabFotosMap.set(habId, []);
-  const div = document.createElement("div");
-  div.className = "room-editor-card";
-  div.dataset.habId = habId;
-  div.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-      <strong style="font-size:12px;">Habitación ${idx}</strong>
-      <div style="display:flex;gap:4px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button>
-      </div>
-    </div>
-    <div class="form-row-3">
-      <div class="field"><label>Nombre tipo</label><input class="hab-nombre" placeholder="Habitación Tipo ${idx}" /></div>
-      <div class="field"><label>Precio base USD</label><input class="hab-precio" type="number" value="95" /></div>
-      <div class="field"><label>Detalle</label><input class="hab-detalle" placeholder="Camas · A/A · Baño" /></div>
-    </div>
-    <div class="field">
-      <label>Fotos habitación (hasta 3)</label>
-      <input type="file" accept="image/*" multiple onchange="ltSubirFotosHab('${habId}', this)" />
-      <div class="avif-thumbs hab-fotos-thumbs"></div>
-    </div>
-    <div class="hab-planes-list" style="display:grid;gap:6px;">${ltHtmlFilaPlanHabitacion({ label: "Por noche", precioUsd: 95, noches: 1 })}</div>
-  `;
-  box.appendChild(div);
-  ltActualizarBtnAddHab();
+  const div = document.createElement("div"); div.className = "room-editor-card"; div.dataset.habId = habId;
+  div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;">Habitación ${count + 1}</strong><div style="display:flex;gap:4px;"><button type="button" class="btn btn-outline btn-sm" onclick="ltAgregarPlanHabitacion(this)">+ Plan</button><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.room-editor-card').remove();ltActualizarBtnAddHab();">Quitar</button></div></div><div class="form-row-3"><div class="field"><label>Nombre</label><input class="hab-nombre" /></div><div class="field"><label>USD</label><input class="hab-precio" type="number" value="95" /></div><div class="field"><label>Detalle</label><input class="hab-detalle" /></div></div><div class="field"><label>Fotos (hasta 3)</label><input type="file" accept="image/*" multiple onchange="ltSubirFotosHab('${habId}', this)" /><div class="avif-thumbs hab-fotos-thumbs"></div></div><div class="hab-planes-list" style="display:grid;gap:6px;">${ltHtmlFilaPlanHabitacion({ label: "Por noche", precioUsd: 95, noches: 1 })}</div>`;
+  box.appendChild(div); ltActualizarBtnAddHab();
 }
+function ltAgregarPlanHabitacion(btn) { const list = btn.closest(".room-editor-card")?.querySelector(".hab-planes-list"); if (!list) return; const tmp = document.createElement("div"); tmp.innerHTML = ltHtmlFilaPlanHabitacion({ label: "2 días / 1 noche", precioUsd: 110, noches: 1 }); list.appendChild(tmp.firstElementChild); }
 
-function ltAgregarPlanHabitacion(btn) {
-  const list = btn.closest(".room-editor-card")?.querySelector(".hab-planes-list");
-  if (!list) return;
-  const tmp = document.createElement("div");
-  tmp.innerHTML = ltHtmlFilaPlanHabitacion({ label: "2 días / 1 noche", precioUsd: 110, noches: 1 });
-  list.appendChild(tmp.firstElementChild);
-}
-
-function ltSetPortadaBorrador(idx) {
-  if (idx <= 0 || idx >= ltBorradorFotos.length) return;
-  const [elegida] = ltBorradorFotos.splice(idx, 1);
-  ltBorradorFotos.unshift(elegida);
-  ltRenderThumbsBorrador();
-}
-
+function ltSetPortadaBorrador(idx) { if (idx <= 0 || idx >= ltBorradorFotos.length) return; const [e] = ltBorradorFotos.splice(idx, 1); ltBorradorFotos.unshift(e); ltRenderThumbsBorrador(); }
 function ltRenderThumbsBorrador() {
   const thumbs = document.getElementById("admAvifThumbs");
   if (!thumbs) return;
-  thumbs.innerHTML = ltBorradorFotos.map((u, i) => `
-    <div class="avif-thumb">
-      <img src="${u}" alt="Foto ${i + 1}" />
-      <div>${i === 0 ? "Portada activa" : "#" + (i + 1)}</div>
-      <div class="avif-thumb-actions">
-        <button type="button" class="btn btn-outline btn-sm btn-cover ${i === 0 ? "is-cover" : ""}" onclick="ltSetPortadaBorrador(${i})">${i === 0 ? "Portada" : "Hacer portada"}</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, -1)">←</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, 1)">→</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})">×</button>
-      </div>
-    </div>
-  `).join("");
+  thumbs.innerHTML = ltBorradorFotos.map((u, i) => `<div class="avif-thumb"><img src="${u}" alt="Foto ${i + 1}" /><div>${i === 0 ? "Portada activa" : "#" + (i + 1)}</div><div class="avif-thumb-actions"><button type="button" class="btn btn-outline btn-sm btn-cover ${i === 0 ? "is-cover" : ""}" onclick="ltSetPortadaBorrador(${i})">${i === 0 ? "Portada" : "Hacer portada"}</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},-1)">←</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},1)">→</button><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})">×</button></div></div>`).join("");
 }
-function ltMoverFotoBorrador(idx, dir) {
-  const t = idx + dir;
-  if (t < 0 || t >= ltBorradorFotos.length) return;
-  [ltBorradorFotos[idx], ltBorradorFotos[t]] = [ltBorradorFotos[t], ltBorradorFotos[idx]];
-  ltRenderThumbsBorrador();
-}
+function ltMoverFotoBorrador(idx, dir) { const t = idx + dir; if (t < 0 || t >= ltBorradorFotos.length) return; [ltBorradorFotos[idx], ltBorradorFotos[t]] = [ltBorradorFotos[t], ltBorradorFotos[idx]]; ltRenderThumbsBorrador(); }
 function ltQuitarFotoBorrador(idx) { ltBorradorFotos.splice(idx, 1); ltRenderThumbsBorrador(); }
 
-function ltToggleHeroCalendario(ev) {
-  ev.stopPropagation();
-  const pop = document.getElementById("heroCalPop");
-  pop.classList.toggle("open");
-  if (pop.classList.contains("open")) ltRenderHeroCalendario();
+async function ltConvertirAvifDesdeInput() {
+  const input = document.getElementById("admFotosInput");
+  const files = Array.from(input?.files || []);
+  const status = document.getElementById("admAvifStatus");
+  if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
+  const disponibles = Math.max(0, LT_MAX_FOTOS_CARRUSEL - ltBorradorFotos.length);
+  const lote = files.slice(0, disponibles);
+  if (!lote.length) { status.textContent = `Máximo ${LT_MAX_FOTOS_CARRUSEL} fotos alcanzado. Usa × para quitar alguna.`; return; }
+  status.textContent = `Sumando ${lote.length} foto(s) a las ${ltBorradorFotos.length} actuales...`;
+  for (const file of lote) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1280 / bmp.width);
+    const canvas = document.createElement("canvas"); canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72)) || await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
+    const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
+    ltBorradorFotos.push(dataUrl);
+  }
+  input.value = "";
+  ltRenderThumbsBorrador();
+  status.textContent = `Total: ${ltBorradorFotos.length} foto(s) (máx. ${LT_MAX_FOTOS_CARRUSEL}).`;
 }
+
+function ltToggleHeroCalendario(ev) { ev.stopPropagation(); const pop = document.getElementById("heroCalPop"); pop.classList.toggle("open"); if (pop.classList.contains("open")) ltRenderHeroCalendario(); }
 function ltCerrarHeroCalendario() { document.getElementById("heroCalPop").classList.remove("open"); }
-function ltLimpiarFiltroFechas() {
-  ltFiltroCheckin = null; ltFiltroCheckout = null;
-  document.getElementById("heroFechasBtn").value = "Cualquier fecha";
-  ltRenderHeroCalendario(); ltAplicarFiltros();
-}
+function ltLimpiarFiltroFechas() { ltFiltroCheckin = null; ltFiltroCheckout = null; document.getElementById("heroFechasBtn").value = "Cualquier fecha"; ltRenderHeroCalendario(); ltAplicarFiltros(); }
 function ltPickFiltroFecha(iso) {
   const dt = ltParseIsoLocal(iso);
   if (!ltEnVentana40Dias(dt)) return;
-  if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) { ltFiltroCheckin = dt; ltFiltroCheckout = null; }
-  else ltFiltroCheckout = dt;
+  if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) { ltFiltroCheckin = dt; ltFiltroCheckout = null; } else ltFiltroCheckout = dt;
   const f1 = ltFiltroCheckin ? ltFiltroCheckin.toLocaleDateString("es-VE") : "";
   const f2 = ltFiltroCheckout ? ltFiltroCheckout.toLocaleDateString("es-VE") : "";
   document.getElementById("heroFechasBtn").value = f1 && f2 ? `${f1} - ${f2}` : (f1 || "Cualquier fecha");
   ltRenderHeroCalendario(); ltAplicarFiltros();
 }
 function ltRenderHeroCalendario() {
-  const cont = document.getElementById("heroMonthsContainer");
-  if (!cont) return;
-  const hoy = ltHoyStart();
-  const mesesMap = new Map();
-  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
-    const d = new Date(hoy.getTime() + i * 86400000);
-    const mk = `${d.getFullYear()}-${d.getMonth()}`;
-    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
-  }
-  const meses = Array.from(mesesMap.values()).slice(0, 2);
+  const cont = document.getElementById("heroMonthsContainer"); if (!cont) return;
+  const hoy = ltHoyStart(); const mesesMap = new Map();
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) { const d = new Date(hoy.getTime() + i * 86400000); const mk = `${d.getFullYear()}-${d.getMonth()}`; if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() }); }
   const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-  cont.innerHTML = meses.map(m => {
-    const firstDow = new Date(m.year, m.month, 1).getDay();
-    const total = new Date(m.year, m.month + 1, 0).getDate();
+  cont.innerHTML = Array.from(mesesMap.values()).slice(0, 2).map(m => {
+    const firstDow = new Date(m.year, m.month, 1).getDay(); const total = new Date(m.year, m.month + 1, 0).getDate();
     let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
     for (let day = 1; day <= total; day++) {
       const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
@@ -1949,18 +1710,11 @@ function ltRenderHeroCalendario() {
     }
     return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
   }).join("");
-  const res = document.getElementById("heroCalResumen");
-  if (res) {
-    res.textContent = ltFiltroCheckin && ltFiltroCheckout
-      ? `${ltFiltroCheckin.toLocaleDateString("es-VE")} → ${ltFiltroCheckout.toLocaleDateString("es-VE")}`
-      : (ltFiltroCheckin ? `Entrada: ${ltFiltroCheckin.toLocaleDateString("es-VE")} (elige salida)` : "Selecciona entrada y salida (próximos 40 días)");
-  }
 }
 document.addEventListener("click", () => ltCerrarHeroCalendario());
 
 function ltMapearBeneficios(habilidades) {
-  const t = (habilidades || []).join(" ").toLowerCase();
-  const out = [];
+  const t = (habilidades || []).join(" ").toLowerCase(); const out = [];
   if (t.includes("piscina")) out.push("piscina");
   if (t.includes("cocina") || t.includes("parrillera")) out.push("cocina");
   if (t.includes("pet") || t.includes("mascota")) out.push("mascotas");
@@ -1971,156 +1725,43 @@ function ltMapearBeneficios(habilidades) {
 }
 
 function ltAbrirZoom(propId, fotoIdx) {
-  const p = ltPropiedades.find(x => x.id === propId);
-  if (!p) return;
+  const p = ltPropiedades.find(x => x.id === propId); if (!p) return;
   const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
   if (!gal.length) return;
-  ltZoomPropId = propId;
-  ltZoomFotoIdx = Math.max(0, Math.min(gal.length - 1, fotoIdx || 0));
-  ltZoomActivo = false;
+  ltZoomPropId = propId; ltZoomFotoIdx = Math.max(0, Math.min(gal.length - 1, fotoIdx || 0)); ltZoomActivo = false;
   document.getElementById("btnZoomToggle").textContent = "Zoom 2x";
   document.getElementById("zoomTitle").textContent = p.nombre;
-  document.getElementById("btnZoomCotizar").onclick = () => { ltCerrarZoom(); ltAbrirModal(propId); };
-
-  const track = document.getElementById("zoomTrack");
-  track.innerHTML = gal.map((u, i) => `
-    <div class="zoom-slide">
-      <img src="${u}" alt="${ltEscapeAttr(p.nombre)} foto ${i + 1}" onclick="ltToggleZoom(this)" />
-    </div>
-  `).join("");
-
-  const thumbs = document.getElementById("zoomThumbs");
-  thumbs.innerHTML = gal.map((u, i) => `
-    <img src="${u}" class="${i === ltZoomFotoIdx ? "active" : ""}" onclick="ltIrFotoZoom(${i})" />
-  `).join("");
-
+  document.getElementById("zoomTrack").innerHTML = gal.map((u, i) => `<div class="zoom-slide"><img src="${u}" alt="${ltEscapeAttr(p.nombre)} ${i + 1}" onclick="ltToggleZoom(this)" /></div>`).join("");
+  document.getElementById("zoomThumbs").innerHTML = gal.map((u, i) => `<img src="${u}" class="${i === ltZoomFotoIdx ? "active" : ""}" onclick="ltIrFotoZoom(${i})" />`).join("");
   document.getElementById("zoomBackdrop").classList.add("open");
   requestAnimationFrame(() => ltIrFotoZoom(ltZoomFotoIdx, false));
 }
+function ltIrFotoZoom(idx, smooth = true) { const track = document.getElementById("zoomTrack"); if (!track) return; ltZoomFotoIdx = idx; track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? "smooth" : "auto" }); ltActualizarUiZoom(); }
+function ltOnZoomScroll() { const track = document.getElementById("zoomTrack"); if (!track) return; const total = track.querySelectorAll(".zoom-slide").length; if (!total) return; ltZoomFotoIdx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)))); ltActualizarUiZoom(); }
+function ltActualizarUiZoom() { const track = document.getElementById("zoomTrack"); const total = track ? track.querySelectorAll(".zoom-slide").length : 0; document.getElementById("zoomCounter").textContent = `${ltZoomFotoIdx + 1} / ${total}`; document.querySelectorAll("#zoomThumbs img").forEach((img, i) => img.classList.toggle("active", i === ltZoomFotoIdx)); }
+function ltToggleZoom(imgTarget) { const slideImg = imgTarget || document.querySelectorAll("#zoomTrack .zoom-slide img")[ltZoomFotoIdx]; if (!slideImg) return; ltZoomActivo = !slideImg.classList.contains("zoomed"); document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed")); if (ltZoomActivo) slideImg.classList.add("zoomed"); document.getElementById("btnZoomToggle").textContent = ltZoomActivo ? "Zoom 1x" : "Zoom 2x"; }
+function ltCerrarZoom() { ltZoomActivo = false; document.getElementById("zoomBackdrop").classList.remove("open"); }
 
-function ltIrFotoZoom(idx, smooth = true) {
-  const track = document.getElementById("zoomTrack");
-  if (!track) return;
-  ltZoomFotoIdx = idx;
-  track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
-  ltActualizarUiZoom();
-}
-
-function ltOnZoomScroll() {
-  const track = document.getElementById("zoomTrack");
-  if (!track) return;
-  const total = track.querySelectorAll(".zoom-slide").length;
-  if (!total) return;
-  ltZoomFotoIdx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
-  ltActualizarUiZoom();
-}
-
-function ltActualizarUiZoom() {
-  const track = document.getElementById("zoomTrack");
-  const total = track ? track.querySelectorAll(".zoom-slide").length : 0;
-  const counter = document.getElementById("zoomCounter");
-  if (counter) counter.textContent = `${ltZoomFotoIdx + 1} / ${total}`;
-  document.querySelectorAll("#zoomThumbs img").forEach((img, i) => img.classList.toggle("active", i === ltZoomFotoIdx));
-}
-
-function ltToggleZoom(imgTarget) {
-  const slideImg = imgTarget || document.querySelectorAll("#zoomTrack .zoom-slide img")[ltZoomFotoIdx];
-  if (!slideImg) return;
-  ltZoomActivo = !slideImg.classList.contains("zoomed");
-  document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed"));
-  if (ltZoomActivo) slideImg.classList.add("zoomed");
-  document.getElementById("btnZoomToggle").textContent = ltZoomActivo ? "Zoom 1x" : "Zoom 2x";
-}
-
-function ltCerrarZoom() {
-  ltZoomActivo = false;
-  document.getElementById("zoomBackdrop").classList.remove("open");
-}
-
-function ltMoverCardCarrusel(ev, id, dir) {
-  ev.stopPropagation();
-  const wrap = document.getElementById("carousel_" + id);
-  if (!wrap) return;
-  const total = wrap.querySelectorAll("img").length;
-  if (total <= 1) return;
-  const w = wrap.clientWidth || 1;
-  const cur = Math.round(wrap.scrollLeft / w);
-  const next = (cur + dir + total) % total;
-  wrap.scrollTo({ left: next * w, behavior: "smooth" });
-  ltCardFotoIdx.set(id, next);
-  ltSincronizarDotsCarrusel(id, next);
-}
-
-function ltSincronizarDotsCarrusel(id, idx) {
-  const dotsWrap = document.getElementById("dots_" + id);
-  if (!dotsWrap) return;
-  dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
-}
-
-function ltOnCardScroll(id, wrap) {
-  const w = wrap.clientWidth || 1;
-  const total = wrap.querySelectorAll("img").length;
-  if (total <= 1) return;
-  const idx = Math.max(0, Math.min(total - 1, Math.round(wrap.scrollLeft / w)));
-  ltCardFotoIdx.set(id, idx);
-  ltSincronizarDotsCarrusel(id, idx);
-}
+function ltMoverCardCarrusel(ev, id, dir) { ev.stopPropagation(); const wrap = document.getElementById("carousel_" + id); if (!wrap) return; const total = wrap.querySelectorAll("img").length; if (total <= 1) return; const w = wrap.clientWidth || 1; const next = (Math.round(wrap.scrollLeft / w) + dir + total) % total; wrap.scrollTo({ left: next * w, behavior: "smooth" }); ltCardFotoIdx.set(id, next); ltSincronizarDotsCarrusel(id, next); }
+function ltSincronizarDotsCarrusel(id, idx) { const d = document.getElementById("dots_" + id); if (d) d.querySelectorAll(".carousel-dot").forEach((el, i) => el.classList.toggle("active", i === idx)); }
+function ltOnCardScroll(id, wrap) { const w = wrap.clientWidth || 1; const total = wrap.querySelectorAll("img").length; if (total <= 1) return; const idx = Math.max(0, Math.min(total - 1, Math.round(wrap.scrollLeft / w))); ltCardFotoIdx.set(id, idx); ltSincronizarDotsCarrusel(id, idx); }
 
 function ltRenderCatalogo(lista, presupuestoMax = 0) {
-  document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"}`;
   document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
   const grid = document.getElementById("posadasGrid");
-  if (!lista.length) {
-    grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong><br>Haz clic en <b>lovetravel.lat</b> para registrar proveedores.</div>`;
-    return;
-  }
+  if (!lista.length) { grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong></div>`; return; }
   grid.innerHTML = lista.map(p => {
     const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
-    const skills = (p.habilidades || []).map(s => {
-      const active = ltComodidadFiltro && String(s).toLowerCase() === ltComodidadFiltro.toLowerCase();
-      return `<button type="button" class="skill-pill ${active ? "active" : ""}" onclick="event.stopPropagation();ltToggleComodidadFiltro('${ltEscapeAttr(s)}')">${ltEscapeAttr(s)}</button>`;
-    }).join("");
-    const ubicHtml = p.ubicacionUrl
-      ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>`
-      : `${p.distancia || p.zona}`;
+    const skills = (p.habilidades || []).map(s => `<button type="button" class="skill-pill ${ltComodidadFiltro && String(s).toLowerCase() === ltComodidadFiltro.toLowerCase() ? "active" : ""}" onclick="event.stopPropagation();ltToggleComodidadFiltro('${ltEscapeAttr(s)}')">${ltEscapeAttr(s)}</button>`).join("");
+    const ubicHtml = p.ubicacionUrl ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>` : `${p.distancia || p.zona}`;
     const slidesHtml = gal.map((u, i) => `<img src="${u}" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" onclick="ltAbrirZoom('${p.id}', ${i})" />`).join("");
-    const navHtml = gal.length > 1
-      ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button>
-         <button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button>
-         <div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>`
-      : "";
-    const planesProp = (p.paquetes && p.paquetes.length)
-      ? p.paquetes
-      : (p.habitaciones || []).flatMap(h => (h.planes && h.planes.length) ? h.planes : [{ precioUsd: h.precio || p.precioNoche || 0 }]);
+    const navHtml = gal.length > 1 ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button><button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button><div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>` : "";
+    const planesProp = (p.paquetes && p.paquetes.length) ? p.paquetes : (p.habitaciones || []).flatMap(h => (h.planes && h.planes.length) ? h.planes : [{ precioUsd: h.precio || p.precioNoche || 0 }]);
     const precios = planesProp.map(pl => Number(pl.precioUsd || 0)).filter(n => n > 0);
     const minPrecio = precios.length ? Math.min(...precios) : Number(p.precioNoche || 0);
-    const sugBadge = (presupuestoMax > 0 && minPrecio > presupuestoMax)
-      ? `<span class="card-sug">Sugerencia (+$${(minPrecio - presupuestoMax).toFixed(0)})</span>`
-      : "";
-    return `
-      <article class="card">
-        <div class="card-media">
-          <div class="card-img-wrap" id="carousel_${p.id}" onscroll="ltOnCardScroll('${p.id}', this)">${slidesHtml}</div>
-          ${navHtml}
-          <span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
-          <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
-        </div>
-        <div class="card-body">
-          <div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div>
-          <div class="card-sub">${ubicHtml} · ${p.estado || "La Guaira"} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
-          <div class="card-skills">${skills}</div>
-          <div class="card-meta-row">
-            <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
-            ${sugBadge}
-          </div>
-          <div class="card-footer">
-            <span class="price-abono">Ver planes y precios al cotizar</span>
-            <button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirModal('${p.id}')">Cotizar</button>
-          </div>
-        </div>
-      </article>
-    `;
+    const sugBadge = (presupuestoMax > 0 && minPrecio > presupuestoMax) ? `<span class="card-sug">Sugerencia (+$${(minPrecio - presupuestoMax).toFixed(0)})</span>` : "";
+    return `<article class="card"><div class="card-media"><div class="card-img-wrap" id="carousel_${p.id}" onscroll="ltOnCardScroll('${p.id}', this)">${slidesHtml}</div>${navHtml}<span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span><span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span></div><div class="card-body"><div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div><div class="card-sub">${ubicHtml} · ${p.estado || "La Guaira"} · Entrada ${p.horarioEntrada || "2:00 PM"}</div><div class="card-skills">${skills}</div><div class="card-meta-row"><span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>${sugBadge}</div><div class="card-footer"><span class="price-abono">Ver planes y precios al cotizar</span><button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirModal('${p.id}')">Cotizar</button></div></div></article>`;
   }).join("");
 }
 
@@ -2131,30 +1772,19 @@ function ltAplicarFiltros() {
   const diasFiltro = Number(document.getElementById("daysFilter")?.value || 0);
   const presupuestoMax = Number(document.getElementById("budgetFilter")?.value || 0);
   const huespedesFiltro = Number(document.getElementById("guestsInput")?.value || 1);
-
   const filtradas = ltPropiedades.filter(p => {
-    if (q) {
-      const txt = `${p.nombre} ${p.estado || ""} ${p.municipio || ""} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase();
-      if (!txt.includes(q)) return false;
-    }
+    if (q && !`${p.nombre} ${p.estado || ""} ${p.municipio || ""} ${p.zona} ${p.ubicacion} ${(p.habilidades || []).join(" ")}`.toLowerCase().includes(q)) return false;
     if (estFiltro && (p.estado || "La Guaira") !== estFiltro) return false;
     if (munFiltro && (p.municipio || "Vargas") !== munFiltro) return false;
     if (huespedesFiltro > 1 && Number(p.capacidadMax || 10) < huespedesFiltro && p.tipo === "posada") return false;
     if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
     if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
     if (ltComodidadFiltro && !(p.habilidades || []).some(h => String(h || "").trim().toLowerCase() === ltComodidadFiltro.toLowerCase())) return false;
-
-    const planesProp = (p.paquetes && p.paquetes.length)
-      ? p.paquetes
-      : (p.habitaciones || []).flatMap(h => (h.planes && h.planes.length) ? h.planes : [{ noches: 1, precioUsd: h.precio || p.precioNoche || 0 }]);
-
+    const planesProp = (p.paquetes && p.paquetes.length) ? p.paquetes : (p.habitaciones || []).flatMap(h => (h.planes && h.planes.length) ? h.planes : [{ noches: 1, precioUsd: h.precio || p.precioNoche || 0 }]);
     if (diasFiltro > 0) {
-      const matchDias = diasFiltro >= 4
-        ? planesProp.some(pl => Number(pl.noches || 1) >= 3) || (p.contrato?.permiteExtendida !== false)
-        : planesProp.some(pl => Number(pl.noches || 1) === diasFiltro || Number(pl.noches || 1) + 1 === diasFiltro);
-      if (!matchDias) return false;
+      const okDias = diasFiltro >= 4 ? planesProp.some(pl => Number(pl.noches || 1) >= 3) || (p.contrato?.permiteExtendida !== false) : planesProp.some(pl => Number(pl.noches || 1) === diasFiltro || Number(pl.noches || 1) + 1 === diasFiltro);
+      if (!okDias) return false;
     }
-
     if (presupuestoMax > 0) {
       const precios = planesProp.map(pl => Number(pl.precioUsd || 0)).filter(n => n > 0);
       const minPrecio = precios.length ? Math.min(...precios) : Number(p.precioNoche || 0);
@@ -2162,132 +1792,36 @@ function ltAplicarFiltros() {
     }
     return true;
   });
-
-  if (presupuestoMax > 0) {
-    filtradas.sort((a, b) => {
-      const pa = Math.min(...((a.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(a.precioNoche || 9999)])));
-      const pb = Math.min(...((b.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(b.precioNoche || 9999)])));
-      return Math.abs(pa - presupuestoMax) - Math.abs(pb - presupuestoMax);
-    });
-  }
-
+  if (presupuestoMax > 0) filtradas.sort((a, b) => Math.abs(Math.min(...((a.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(a.precioNoche || 9999)]))) - presupuestoMax) - Math.abs(Math.min(...((b.paquetes || []).map(x => Number(x.precioUsd || 0)).filter(Boolean).concat([Number(b.precioNoche || 9999)]))) - presupuestoMax));
   ltRenderFiltrosDinamicos();
   ltRenderCatalogo(filtradas, presupuestoMax);
 }
 
-function ltDiasRangoSeleccionado() {
-  if (!ltFechaInicio) return 0;
-  const fin = ltFechaFin || ltFechaInicio;
-  return Math.max(1, Math.round((fin.getTime() - ltFechaInicio.getTime()) / 86400000) + 1);
-}
-
-function ltObtenerHabitacionActual() {
-  if (!ltPropActual || !Array.isArray(ltPropActual.habitaciones)) return null;
-  return ltPropActual.habitaciones.find(h => h.id === ltHabActualId) || ltPropActual.habitaciones[0] || null;
-}
-
-function ltObtenerPaquetesActivos() {
-  if (!ltPropActual) return [];
-  const hab = ltPropActual.tipo === "posada" ? ltObtenerHabitacionActual() : null;
-  if (hab && Array.isArray(hab.planes) && hab.planes.length) return hab.planes;
-  if (Array.isArray(ltPropActual.paquetes) && ltPropActual.paquetes.length) return ltPropActual.paquetes;
-  return [{ label: "Por noche", precioUsd: hab?.precio || ltPropActual.precioNoche || 80, noches: 1 }];
-}
-
-function ltPoblarSelectorPaquetes(preserveValue) {
-  const paqSel = document.getElementById("cotPaquete");
-  if (!paqSel || !ltPropActual) return;
-  const paqs = ltObtenerPaquetesActivos();
-  const prev = preserveValue ? paqSel.value : "";
-  paqSel.innerHTML =
-    paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") +
-    `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`;
-  if (prev && Array.from(paqSel.options).some(o => o.value === prev)) paqSel.value = prev;
-}
-
-function ltSincronizarPlanPorDias() {
-  const sel = document.getElementById("cotPaquete");
-  if (!sel || !ltPropActual) return;
-  const dias = ltDiasRangoSeleccionado();
-  const paquetes = ltObtenerPaquetesActivos();
-  if (dias === 3) {
-    const idx = paquetes.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días"));
-    if (idx >= 0) sel.value = String(idx);
-  } else if (dias === 2) {
-    const idx = paquetes.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días"));
-    if (idx >= 0) sel.value = String(idx);
-  } else if (dias > 3) sel.value = "ASESOR";
-}
+function ltDiasRangoSeleccionado() { if (!ltFechaInicio) return 0; return Math.max(1, Math.round(((ltFechaFin || ltFechaInicio).getTime() - ltFechaInicio.getTime()) / 86400000) + 1); }
+function ltObtenerHabitacionActual() { return ltPropActual?.habitaciones?.find(h => h.id === ltHabActualId) || ltPropActual?.habitaciones?.[0] || null; }
+function ltObtenerPaquetesActivos() { const hab = ltPropActual?.tipo === "posada" ? ltObtenerHabitacionActual() : null; if (hab?.planes?.length) return hab.planes; if (ltPropActual?.paquetes?.length) return ltPropActual.paquetes; return [{ label: "Por noche", precioUsd: hab?.precio || ltPropActual?.precioNoche || 80, noches: 1 }]; }
+function ltPoblarSelectorPaquetes(preserveValue) { const s = document.getElementById("cotPaquete"); if (!s || !ltPropActual) return; const paqs = ltObtenerPaquetesActivos(); const prev = preserveValue ? s.value : ""; s.innerHTML = paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") + `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`; if (prev && Array.from(s.options).some(o => o.value === prev)) s.value = prev; }
+function ltSincronizarPlanPorDias() { const s = document.getElementById("cotPaquete"); if (!s || !ltPropActual) return; const d = ltDiasRangoSeleccionado(); const paqs = ltObtenerPaquetesActivos(); if (d === 3) { const i = paqs.findIndex(q => Number(q.noches) === 2 || String(q.label).includes("3 días")); if (i >= 0) s.value = String(i); } else if (d === 2) { const i = paqs.findIndex(q => Number(q.noches) === 1 || String(q.label).includes("2 días")); if (i >= 0) s.value = String(i); } else if (d > 3) s.value = "ASESOR"; }
 
 function ltCalcularCotizacion(p) {
-  const dias = ltDiasRangoSeleccionado();
-  const selVal = document.getElementById("cotPaquete").value;
-  const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
-  const paquetes = ltObtenerPaquetesActivos();
-  const paqIdx = parseInt(selVal, 10);
-  const paq = (!isNaN(paqIdx) && paquetes[paqIdx]) ? paquetes[paqIdx] : paquetes[0];
-
+  const dias = ltDiasRangoSeleccionado(); const selVal = document.getElementById("cotPaquete").value; const aCotizarAsesor = (selVal === "ASESOR") || (dias > 3);
+  const paqs = ltObtenerPaquetesActivos(); const paq = paqs[parseInt(selVal, 10)] || paqs[0];
   const huespedes = Math.max(1, parseInt(document.getElementById("cotHuespedes").value, 10) || 1);
   const contrato = p.contrato || { capacidadBase: 10, recargoExtraUsd: 30, aplicaRecargoSobreBase: true, reservaTipo: "porcentaje", reservaValor: 50 };
-  const capBase = Number(contrato.capacidadBase) || 10;
-  const extra = (contrato.aplicaRecargoSobreBase && huespedes > capBase) ? (huespedes - capBase) : 0;
-  const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0);
-  const baseUsd = Number(paq.precioUsd) || 0;
-  const totalUsd = baseUsd + recargoUsd;
-  const reservaUsd = contrato.reservaTipo === "fijo"
-    ? Math.min(totalUsd, Number(contrato.reservaValor) || 50)
-    : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
-  const saldoUsd = Math.max(0, totalUsd - reservaUsd);
-
-  const selPago = document.getElementById("cotTasa");
-  const opt = selPago?.selectedOptions?.[0];
-  const pagoNombre = opt ? opt.textContent : "Bolívares · Tasa Euro BCV";
-  const pagoTipo = opt?.dataset?.tipo || "EURO";
-  const pagoFactor = Number(opt?.dataset?.factor || 1) || 1;
-  const tasaVal = pagoTipo === "EURO" ? (LT_TASAS.EURO || 1180) : (pagoTipo === "CUSTOM" ? pagoFactor : 1);
+  const capBase = Number(contrato.capacidadBase) || 10; const extra = (contrato.aplicaRecargoSobreBase && huespedes > capBase) ? (huespedes - capBase) : 0;
+  const recargoUsd = extra * (Number(contrato.recargoExtraUsd) || 0); const baseUsd = Number(paq.precioUsd) || 0; const totalUsd = baseUsd + recargoUsd;
+  const reservaUsd = contrato.reservaTipo === "fijo" ? Math.min(totalUsd, Number(contrato.reservaValor) || 50) : Number((totalUsd * ((Number(contrato.reservaValor) || 50) / 100)).toFixed(2));
+  const opt = document.getElementById("cotTasa")?.selectedOptions?.[0]; const pagoNombre = opt ? opt.textContent : "Bolívares · Tasa Euro BCV"; const pagoTipo = opt?.dataset?.tipo || "EURO";
+  const tasaVal = pagoTipo === "EURO" ? (LT_TASAS.EURO || 1180) : (pagoTipo === "CUSTOM" ? (Number(opt?.dataset?.factor || 1) || 1) : 1);
   const hab = p.tipo === "posada" ? ltObtenerHabitacionActual() : null;
-
-  return {
-    dias, aCotizarAsesor,
-    habitacionNombre: hab ? hab.nombre : "",
-    paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)`, precioUsd: 0, noches: Math.max(1, (dias || 4) - 1) } : paq,
-    huespedes, capBase, extra,
-    baseUsd: aCotizarAsesor ? 0 : baseUsd,
-    recargoUsd: aCotizarAsesor ? 0 : recargoUsd,
-    totalUsd: aCotizarAsesor ? 0 : totalUsd,
-    reservaUsd: aCotizarAsesor ? 0 : reservaUsd,
-    saldoUsd: aCotizarAsesor ? 0 : saldoUsd,
-    pagoNombre, pagoTipo, tasaVal,
-    refTotal: aCotizarAsesor ? 0 : totalUsd * tasaVal,
-    refReserva: aCotizarAsesor ? 0 : reservaUsd * tasaVal
-  };
+  return { dias, aCotizarAsesor, habitacionNombre: hab ? hab.nombre : "", paq: aCotizarAsesor ? { label: `${dias || "4+"} días (A cotizar por asesor)` } : paq, huespedes, capBase, extra, baseUsd: aCotizarAsesor ? 0 : baseUsd, recargoUsd: aCotizarAsesor ? 0 : recargoUsd, totalUsd: aCotizarAsesor ? 0 : totalUsd, reservaUsd: aCotizarAsesor ? 0 : reservaUsd, saldoUsd: aCotizarAsesor ? 0 : Math.max(0, totalUsd - reservaUsd), pagoNombre, pagoTipo, tasaVal, refTotal: aCotizarAsesor ? 0 : totalUsd * tasaVal };
 }
 
 function ltRenderCotizacion() {
-  if (!ltPropActual) return;
-  const c = ltCalcularCotizacion(ltPropActual);
-  const resEl = document.getElementById("cotResultado");
-  const btn = document.getElementById("btnEnviarCot");
-  if (c.aCotizarAsesor) {
-    resEl.innerHTML = `
-      ${c.habitacionNombre ? `<div class="quote-row"><span>Habitación:</span><strong>${c.habitacionNombre}</strong></div>` : ""}
-      <div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div>
-      <div class="quote-row"><span>Personas:</span><strong>${c.huespedes}</strong></div>
-      <div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar — lo enviará el asesor</strong></div>
-    `;
-    if (btn) btn.textContent = "Enviar a Asesor";
-    return;
-  }
+  if (!ltPropActual) return; const c = ltCalcularCotizacion(ltPropActual); const resEl = document.getElementById("cotResultado"); const btn = document.getElementById("btnEnviarCot");
+  if (c.aCotizarAsesor) { resEl.innerHTML = `<div class="quote-row"><span>Estadía:</span><strong>${c.dias || "4+"} días</strong></div><div class="quote-row" style="color:var(--primary);"><span>Monto:</span><strong>Por cotizar por asesor</strong></div>`; if (btn) btn.textContent = "Enviar a Asesor"; return; }
   if (btn) btn.textContent = "Enviar Solicitud de Cotización";
-  resEl.innerHTML = `
-    ${c.habitacionNombre ? `<div class="quote-row"><span>Habitación:</span><strong>${c.habitacionNombre}</strong></div>` : ""}
-    <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
-    <div class="quote-row"><span>Adicional por persona (${c.extra} sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
-    <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
-    <div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div>
-    <div class="quote-row"><span>Saldo pendiente:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div>
-    <div class="quote-row" style="color:var(--muted);"><span>Referencia (${c.pagoNombre}):</span><strong>${c.pagoTipo === "EURO" ? "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 }) : "$" + c.refTotal.toFixed(2)}</strong></div>
-  `;
+  resEl.innerHTML = `<div class="quote-row"><span>Base:</span><strong>$${c.baseUsd.toFixed(2)}</strong></div><div class="quote-row"><span>Adicional (${c.extra}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div><div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div><div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div><div class="quote-row"><span>Saldo:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div><div class="quote-row" style="color:var(--muted);"><span>Ref:</span><strong>${c.pagoTipo === "EURO" ? "Bs. " + c.refTotal.toLocaleString("es-VE", { minimumFractionDigits: 2 }) : "$" + c.refTotal.toFixed(2)}</strong></div>`;
 }
 
 async function ltSincronizarBloqueosRemotos(idPosada) {
@@ -2295,528 +1829,163 @@ async function ltSincronizarBloqueosRemotos(idPosada) {
   try {
     const res = await fetch(`${LT_API_URL}?action=disponibilidad&id_posada=${encodeURIComponent(idPosada)}`);
     const data = await res.json();
-    if (data && data.ok && Array.isArray(data.bloqueos)) {
-      data.bloqueos.forEach(b => {
-        if (!b.fecha) return;
-        ltBloqueosRemotos.set(String(b.fecha), String(b.estado || "").toUpperCase() === "RESERVADO" ? "sold" : "low");
-      });
-      if (ltPropActual && ltPropActual.id === idPosada) ltRenderCalendario40Dias();
+    if (data?.ok && Array.isArray(data.bloqueos)) {
+      data.bloqueos.forEach(b => { if (b.fecha) ltBloqueosRemotos.set(String(b.fecha), String(b.estado || "").toUpperCase() === "RESERVADO" ? "sold" : "low"); });
+      if (ltPropActual?.id === idPosada) ltRenderCalendario40Dias();
     }
   } catch (_) {}
 }
 
 function ltRenderModalGaleria3() {
   if (!ltPropActual) return;
-  let gal = [];
-  if (ltPropActual.tipo === "posada") {
-    const hab = ltObtenerHabitacionActual();
-    if (hab && Array.isArray(hab.galeria) && hab.galeria.length) gal = hab.galeria.slice(0, LT_MAX_FOTOS_TIRAS);
-  }
+  let gal = ltPropActual.tipo === "posada" ? (ltObtenerHabitacionActual()?.galeria || []).slice(0, LT_MAX_FOTOS_TIRAS) : [];
   if (!gal.length) gal = ((ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
   ltModalFotoIdx = ((ltModalFotoIdx % gal.length) + gal.length) % gal.length;
-  document.getElementById("modalGallery").innerHTML = gal.map((u, i) =>
-    `<img src="${u}" alt="${ltEscapeAttr(ltPropActual.nombre)}" class="${i === ltModalFotoIdx ? "active" : ""}" onclick="ltModalFotoIdx=${i};ltRenderModalGaleria3();" />`
-  ).join("");
+  document.getElementById("modalGallery").innerHTML = gal.map((u, i) => `<img src="${u}" class="${i === ltModalFotoIdx ? "active" : ""}" onclick="ltModalFotoIdx=${i};ltRenderModalGaleria3();" />`).join("");
 }
 
 function ltRenderOpcionesHabitacionesModal() {
-  if (!ltPropActual) return;
-  const box = document.getElementById("roomsList");
-  if (!box) return;
+  const box = document.getElementById("roomsList"); if (!box || !ltPropActual) return;
   if (ltPropActual.tipo === "casa") {
     const galMaster = ((ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
-    const habBase = (ltPropActual.habitaciones && ltPropActual.habitaciones[0]) || {};
-    const detalleBase = habBase.detalle || (ltPropActual.distribucion ? `${ltPropActual.distribucion.habitaciones || ""} · ${ltPropActual.distribucion.banos || ""}` : "");
-    const paquetes = ltObtenerPaquetesActivos();
     const selVal = document.getElementById("cotPaquete")?.value || "0";
-    const thumbsHtml = galMaster.length > 1 ? `<div class="room-thumbs-3">${galMaster.map(u => `<img src="${u}" />`).join("")}</div>` : "";
-    box.innerHTML = paquetes.map((pl, idx) => `
-      <div class="room-card ${String(idx) === selVal ? "selected" : ""}" data-paq-idx="${idx}" onclick="ltSeleccionarPlanCasaModal(${idx})">
-        <img src="${galMaster[0] || ltPropActual.imagen}" alt="${ltEscapeAttr(pl.label)}" />
-        <div>
-          <div style="font-size:13px;font-weight:700;">Casa Completa · ${pl.label}</div>
-          <div style="font-size:11px;color:#166534;font-weight:700;">Disponible</div>
-          <div style="font-size:11px;color:var(--muted);">${detalleBase}</div>
-          ${thumbsHtml}
-          <div style="font-size:12px;font-weight:700;margin-top:4px;">$${pl.precioUsd}</div>
-        </div>
-      </div>
-    `).join("") + `
-      <div class="room-card ${selVal === "ASESOR" ? "selected" : ""}" data-paq-idx="ASESOR" onclick="ltSeleccionarPlanCasaModal('ASESOR')">
-        <img src="${galMaster[0] || ltPropActual.imagen}" alt="Más de 3 días" />
-        <div>
-          <div style="font-size:13px;font-weight:700;">Más de 3 días (A cotizar por asesor)</div>
-          <div style="font-size:11px;color:var(--primary);font-weight:700;">Estadía extendida</div>
-          <div style="font-size:11px;color:var(--muted);">${detalleBase}</div>
-          ${thumbsHtml}
-        </div>
-      </div>
-    `;
+    box.innerHTML = ltObtenerPaquetesActivos().map((pl, idx) => `<div class="room-card ${String(idx) === selVal ? "selected" : ""}" data-paq-idx="${idx}" onclick="ltSeleccionarPlanCasaModal(${idx})"><img src="${galMaster[0] || ltPropActual.imagen}" /><div><div style="font-size:13px;font-weight:700;">Casa Completa · ${pl.label}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">$${pl.precioUsd}</div></div></div>`).join("");
     return;
   }
-  box.innerHTML = (ltPropActual.habitaciones || []).map(h => {
-    const fotosHab = ((h.galeria && h.galeria.length) ? h.galeria : [h.imagen || ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
-    const thumbsHtml = fotosHab.length > 1 ? `<div class="room-thumbs-3">${fotosHab.map(u => `<img src="${u}" />`).join("")}</div>` : "";
-    const planesResumen = (h.planes && h.planes.length) ? `<div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:2px;">Planes: ${h.planes.map(pl => `${pl.label} ($${pl.precioUsd})`).join(" · ")}</div>` : "";
-    return `
-      <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')">
-        <img src="${fotosHab[0] || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
-        <div>
-          <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
-          <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
-          <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
-          ${planesResumen}
-          ${thumbsHtml}
-          <div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div>
-        </div>
-      </div>
-    `;
-  }).join("");
+  box.innerHTML = (ltPropActual.habitaciones || []).map(h => `<div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')"><img src="${h.imagen || ltPropActual.imagen}" /><div><div style="font-size:13px;font-weight:700;">${h.nombre}</div><div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div></div></div>`).join("");
 }
 
-function ltSeleccionarPlanCasaModal(paqIdx) {
-  const sel = document.getElementById("cotPaquete");
-  if (sel) sel.value = String(paqIdx);
-  document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.paqIdx === String(paqIdx)));
-  ltRenderCotizacion();
-}
-
-function ltSeleccionarHabitacionModal(habId) {
-  ltHabActualId = habId; ltModalFotoIdx = 0;
-  document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.habId === habId));
-  ltRenderModalGaleria3(); ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderCotizacion();
-}
-
-function ltOnChangePaquete() {
-  if (!ltPropActual) return;
-  if (ltPropActual.tipo === "casa") {
-    const val = document.getElementById("cotPaquete")?.value || "0";
-    document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.paqIdx === String(val)));
-  }
-  ltRenderCotizacion();
-}
+function ltSeleccionarPlanCasaModal(i) { const s = document.getElementById("cotPaquete"); if (s) s.value = String(i); document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.paqIdx === String(i))); ltRenderCotizacion(); }
+function ltSeleccionarHabitacionModal(id) { ltHabActualId = id; ltModalFotoIdx = 0; document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.habId === id)); ltRenderModalGaleria3(); ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderCotizacion(); }
+function ltOnChangePaquete() { if (ltPropActual?.tipo === "casa") { const val = document.getElementById("cotPaquete")?.value || "0"; document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.paqIdx === String(val))); } ltRenderCotizacion(); }
 
 function ltAbrirModal(id) {
-  ltPropActual = ltPropiedades.find(p => p.id === id);
-  if (!ltPropActual) return;
-  ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null;
-  ltModalFotoIdx = 0;
+  ltPropActual = ltPropiedades.find(p => p.id === id); if (!ltPropActual) return;
+  ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null; ltModalFotoIdx = 0;
   const hoy = ltHoyStart();
   ltFechaInicio = (ltFiltroCheckin && ltEnVentana40Dias(ltFiltroCheckin)) ? new Date(ltFiltroCheckin.getTime()) : new Date(hoy.getTime() + 86400000);
   ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout)) ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
   ltFechaHover = null;
-
   document.getElementById("modalBreadcrumb").textContent = `Inicio > ${ltPropActual.estado || "La Guaira"} > ${ltPropActual.municipio || "Vargas"} > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
   document.getElementById("modalTitle").textContent = ltPropActual.nombre;
-  const mapLink = ltPropActual.ubicacionUrl ? ` · <a href="${ltEscapeAttr(ltPropActual.ubicacionUrl)}" target="_blank" rel="noopener">Ver ubicación en mapa ↗</a>` : "";
+  const mapLink = ltPropActual.ubicacionUrl ? ` · <a href="${ltEscapeAttr(ltPropActual.ubicacionUrl)}" target="_blank" rel="noopener">Mapa ↗</a>` : "";
   document.getElementById("modalSubtitle").innerHTML = `${ltPropActual.ubicacion}${mapLink} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
   document.getElementById("cotMsg").textContent = "";
-  const cBox = document.getElementById("modalBackdrop").querySelector("#cotConflictBox");
-  if (cBox) { cBox.classList.remove("open"); cBox.textContent = ""; }
-
+  document.getElementById("cotConflictBox").classList.remove("open");
   ltRenderModalGaleria3();
   document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
   ltActualizarUiTasaEuro();
-
   const amenities = Array.from(new Set(ltPropActual.habilidades || []));
-  document.getElementById("modalAmenitiesBox").innerHTML = `
-    <div><strong>Todas las comodidades (${amenities.length}):</strong></div>
-    <div class="amenities-chips-modal">${amenities.map(a => `<span class="skill-pill">${ltEscapeAttr(a)}</span>`).join("")}</div>
-  `;
-
-  const distribucion = ltPropActual.distribucion
-    ? `<div><strong>Distribución:</strong> ${ltPropActual.distribucion.habitaciones || ""} · ${ltPropActual.distribucion.banos || ""} · ${ltPropActual.distribucion.camas || ""}</div>` : "";
+  document.getElementById("modalAmenitiesBox").innerHTML = `<div><strong>Todas las comodidades (${amenities.length}):</strong></div><div class="amenities-chips-modal">${amenities.map(a => `<span class="skill-pill">${ltEscapeAttr(a)}</span>`).join("")}</div>`;
   const edadNinos = ltPropActual.contrato?.edadNinosAdulto ?? 5;
-  const reglasLimpias = ltDedupReglas(ltPropActual.reglas || [], edadNinos);
-
-  document.getElementById("modalContratoBox").innerHTML = `
-    <div><strong>Condiciones del proveedor:</strong></div>
-    ${distribucion}
-    <div>• Niños mayores de ${edadNinos} años cotizan como adultos · Adicional por persona: $${ltPropActual.contrato?.recargoExtraUsd || 30}</div>
-    ${reglasLimpias.map(r => `<div>• ${r}</div>`).join("")}
-    <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
-  `;
-
+  document.getElementById("modalContratoBox").innerHTML = `<div><strong>Condiciones:</strong></div><div>• Niños mayores de ${edadNinos} años cotizan como adultos · Extra: $${ltPropActual.contrato?.recargoExtraUsd || 30}</div>${ltDedupReglas(ltPropActual.reglas || [], edadNinos).map(r => `<div>• ${r}</div>`).join("")}`;
   ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderOpcionesHabitacionesModal(); ltRenderCalendario40Dias(); ltRenderCotizacion();
   document.getElementById("modalBackdrop").classList.add("open");
   ltSincronizarBloqueosRemotos(ltPropActual.id);
 }
-
 function ltCerrarModal() { ltFechaHover = null; document.getElementById("modalBackdrop").classList.remove("open"); }
 function ltResetRango() { const hoy = ltHoyStart(); ltFechaInicio = new Date(hoy.getTime() + 86400000); ltFechaFin = null; ltFechaHover = null; ltRenderCalendario40Dias(); ltRenderCotizacion(); }
 function ltHoverFecha(iso) { if (!ltFechaInicio || ltFechaFin || ltFechaHover === iso) return; ltFechaHover = iso; ltRenderCalendario40Dias(); }
 
 function ltRenderCalendario40Dias() {
-  const cont = document.getElementById("monthsContainer");
-  if (!cont || !ltPropActual) return;
-  const hoy = ltHoyStart();
-  const diasMap = new Map();
-  const mesesMap = new Map();
-  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
-    const d = new Date(hoy.getTime() + i * 86400000);
-    const k = ltIsoLocal(d);
-    let estado = "avail";
-    if ((ltPropActual.diasAgotados || []).includes(i)) estado = "sold";
-    else if ((ltPropActual.diasUltimas || []).includes(i)) estado = "low";
-    if (ltBloqueosRemotos.has(k)) { const rem = ltBloqueosRemotos.get(k); if (rem === "sold") estado = "sold"; else if (estado === "avail") estado = "low"; }
-    diasMap.set(k, { d, estado });
-    const mk = `${d.getFullYear()}-${d.getMonth()}`;
-    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
-  }
-  const meses = Array.from(mesesMap.values()).slice(0, 2);
+  const cont = document.getElementById("monthsContainer"); if (!cont || !ltPropActual) return;
+  const hoy = ltHoyStart(); const diasMap = new Map(); const mesesMap = new Map();
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) { const d = new Date(hoy.getTime() + i * 86400000); const k = ltIsoLocal(d); let estado = (ltPropActual.diasAgotados || []).includes(i) ? "sold" : ((ltPropActual.diasUltimas || []).includes(i) ? "low" : "avail"); if (ltBloqueosRemotos.has(k)) { const rem = ltBloqueosRemotos.get(k); if (rem === "sold") estado = "sold"; else if (estado === "avail") estado = "low"; } diasMap.set(k, { d, estado }); const mk = `${d.getFullYear()}-${d.getMonth()}`; if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() }); }
   const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
   const finEfectivo = ltFechaFin || (ltFechaHover ? ltParseIsoLocal(ltFechaHover) : null);
-  cont.innerHTML = meses.map(m => {
-    const firstDow = new Date(m.year, m.month, 1).getDay();
-    const total = new Date(m.year, m.month + 1, 0).getDate();
+  cont.innerHTML = Array.from(mesesMap.values()).slice(0, 2).map(m => {
+    const firstDow = new Date(m.year, m.month, 1).getDay(); const total = new Date(m.year, m.month + 1, 0).getDate();
     let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
     for (let day = 1; day <= total; day++) {
-      const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
-      const k = ltIsoLocal(dObj);
-      const info = diasMap.get(k);
+      const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0); const k = ltIsoLocal(dObj); const info = diasMap.get(k);
       if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
       let selCls = "";
       if (ltFechaInicio && !ltFechaFin && dObj.getTime() === ltFechaInicio.getTime()) selCls = "selected endpoint";
-      else if (ltFechaInicio && finEfectivo) {
-        const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo;
-        const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio;
-        if (dObj >= minD && dObj <= maxD) { selCls = ltFechaFin ? "selected" : "preview"; if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint"; }
-      }
-      const clickAttr = info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`;
-      cells += `<div class="day-cell ${info.estado} ${selCls}" ${clickAttr}>${day}</div>`;
+      else if (ltFechaInicio && finEfectivo) { const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo; const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio; if (dObj >= minD && dObj <= maxD) { selCls = ltFechaFin ? "selected" : "preview"; if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint"; } }
+      cells += `<div class="day-cell ${info.estado} ${selCls}" ${info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`}>${day}</div>`;
     }
     return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
   }).join("");
   const bar = document.getElementById("dateSummaryBar");
-  if (!ltFechaInicio) bar.textContent = "Selecciona fechas (próximos 40 días)";
-  else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
-  else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
+  bar.textContent = !ltFechaInicio ? "Selecciona fechas (próximos 40 días)" : (!ltFechaFin ? `${ltFechaInicio.toLocaleDateString("es-VE")} → Elige salida` : `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`);
 }
 
 function ltPickFecha(iso, estado) {
-  if (estado === "sold") return;
-  const dt = ltParseIsoLocal(iso);
-  if (!ltEnVentana40Dias(dt)) return;
+  if (estado === "sold") return; const dt = ltParseIsoLocal(iso); if (!ltEnVentana40Dias(dt)) return;
   if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) { ltFechaInicio = dt; ltFechaFin = null; ltFechaHover = null; }
-  else { ltFechaFin = dt; ltFechaHover = null; ltSincronizarPlanPorDias(); if (ltPropActual && ltPropActual.tipo === "casa") ltRenderOpcionesHabitacionesModal(); }
+  else { ltFechaFin = dt; ltFechaHover = null; ltSincronizarPlanPorDias(); if (ltPropActual?.tipo === "casa") ltRenderOpcionesHabitacionesModal(); }
   ltRenderCalendario40Dias(); ltRenderCotizacion();
 }
 
 async function ltEnviarSolicitudCotizacion() {
-  const nombre = document.getElementById("cotNombre").value.trim();
-  const wa = document.getElementById("cotWhatsApp").value.trim();
-  const msgEl = document.getElementById("cotMsg");
-  const conflictEl = document.getElementById("cotConflictBox");
-  conflictEl.classList.remove("open"); conflictEl.textContent = "";
-  if (!nombre || !wa) { msgEl.textContent = "Por favor coloca tu nombre y tu número de WhatsApp para enviar la cotización."; return; }
-  if (!ltFechaInicio) { msgEl.textContent = "Selecciona al menos una fecha en el calendario."; return; }
+  const nombre = document.getElementById("cotNombre").value.trim(); const wa = document.getElementById("cotWhatsApp").value.trim(); const msgEl = document.getElementById("cotMsg");
+  if (!nombre || !wa) { msgEl.textContent = "Completa tu nombre y WhatsApp."; return; }
+  if (!ltFechaInicio) { msgEl.textContent = "Selecciona fechas."; return; }
   const finEfectivo = ltFechaFin || ltFechaInicio;
-  if (!ltEnVentana40Dias(ltFechaInicio) || !ltEnVentana40Dias(finEfectivo)) { msgEl.textContent = "Solo puedes reservar desde hoy dentro de los próximos 40 días."; return; }
-  msgEl.textContent = "";
-
   const c = ltCalcularCotizacion(ltPropActual);
-  const nueva = {
-    id: "COT-" + Date.now(), fecha: new Date().toLocaleString("es-VE"), nombre,
-    whatsapp: wa.replace(/[^\d]/g, ""), whatsappOriginal: wa,
-    propiedadId: ltPropActual.id, propiedadNombre: ltPropActual.nombre,
-    habitacionId: ltHabActualId || "", habitacionNombre: c.habitacionNombre || "",
-    ubicacionUrl: ltPropActual.ubicacionUrl || "",
-    checkin: ltIsoLocal(ltFechaInicio), checkout: ltIsoLocal(finEfectivo),
-    checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"), checkoutLabel: finEfectivo.toLocaleDateString("es-VE"),
-    dias: c.dias, aCotizarAsesor: c.aCotizarAsesor, paquete: c.paq.label, huespedes: c.huespedes,
-    tasaKey: c.pagoNombre, tasaVal: c.tasaVal, totalUsd: c.totalUsd, reservaUsd: c.reservaUsd, saldoUsd: c.saldoUsd, refTotal: c.refTotal,
-    facturaRef: "", estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "HOLD"
-  };
-
+  const nueva = { id: "COT-" + Date.now(), fecha: new Date().toLocaleString("es-VE"), nombre, whatsapp: wa.replace(/[^\d]/g, ""), whatsappOriginal: wa, propiedadId: ltPropActual.id, propiedadNombre: ltPropActual.nombre, habitacionId: ltHabActualId || "", habitacionNombre: c.habitacionNombre || "", ubicacionUrl: ltPropActual.ubicacionUrl || "", checkin: ltIsoLocal(ltFechaInicio), checkout: ltIsoLocal(finEfectivo), checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"), checkoutLabel: finEfectivo.toLocaleDateString("es-VE"), dias: c.dias, aCotizarAsesor: c.aCotizarAsesor, paquete: c.paq.label, huespedes: c.huespedes, tasaKey: c.pagoNombre, tasaVal: c.tasaVal, totalUsd: c.totalUsd, reservaUsd: c.reservaUsd, saldoUsd: c.saldoUsd, refTotal: c.refTotal, facturaRef: "", estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "HOLD" };
   try {
     const res = await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva }) });
     const data = await res.json();
-    if (data && data.ok === false && data.error_code === "FECHA_OCUPADA_RECIENTE") {
-      conflictEl.textContent = data.error || "Esta reserva fue justamente tomada hace unos minutos.";
-      conflictEl.classList.add("open");
-      await ltSincronizarBloqueosRemotos(ltPropActual.id);
-      return;
-    }
-    if (data && data.ok === false) { msgEl.textContent = data.error || "No se pudo registrar la cotización."; return; }
+    if (data?.ok === false && data.error_code === "FECHA_OCUPADA_RECIENTE") { const box = document.getElementById("cotConflictBox"); box.textContent = data.error; box.classList.add("open"); await ltSincronizarBloqueosRemotos(ltPropActual.id); return; }
   } catch (_) {}
-
-  ltCotizaciones.unshift(nueva); ltGuardarCotizaciones();
-  await ltSincronizarBloqueosRemotos(ltPropActual.id);
-  alert(c.aCotizarAsesor
-    ? `¡Solicitud enviada al asesor!\n${nombre}, recibimos tu solicitud para ${ltPropActual.nombre} (${c.dias} días).`
-    : `¡Solicitud enviada!\n${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.`);
-  document.getElementById("cotNombre").value = ""; document.getElementById("cotWhatsApp").value = "";
-  ltCerrarModal();
+  ltCotizaciones.unshift(nueva); ltGuardarCotizaciones(); await ltSincronizarBloqueosRemotos(ltPropActual.id);
+  alert(`¡Solicitud enviada! ${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.`);
+  document.getElementById("cotNombre").value = ""; document.getElementById("cotWhatsApp").value = ""; ltCerrarModal();
 }
 
-function ltLinkWhatsAppCotizacion(c) {
-  let tel = (c.whatsapp || "").replace(/[^\d]/g, "");
-  if (tel.startsWith("0")) tel = "58" + tel.slice(1);
-  else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel;
-  const fIni = c.checkinLabel || c.checkin; const fFin = c.checkoutLabel || c.checkout;
-  const parteMonto = c.aCotizarAsesor ? "plan extendido por cotizar" : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
-  const habTxt = c.habitacionNombre ? ` · ${c.habitacionNombre}` : "";
-  const prop = ltPropiedades.find(p => p.id === c.propiedadId);
-  const mapUrl = c.ubicacionUrl || prop?.ubicacionUrl || "";
-  const lineaMapa = mapUrl ? ` Ubicación: ${mapUrl}` : "";
-  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre}${habTxt} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}).${lineaMapa}`;
-  return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
-}
-
-function ltRenderCotizacionesAdmin() {
-  const box = document.getElementById("admListaCotizaciones");
-  if (!ltCotizaciones.length) { box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Aún no hay cotizaciones registradas.</div>`; return; }
-  box.innerHTML = ltCotizaciones.map(c => `
-    <div class="admin-item">
-      <div>
-        <strong style="font-size:14px;">${c.nombre}</strong> <span style="font-size:11px;color:var(--muted);">(${c.whatsappOriginal}) · ${c.fecha}</span>
-        <div style="font-size:12px;color:#334155;">${c.propiedadNombre}${c.habitacionNombre ? " · " + c.habitacionNombre : ""} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes} pers.</div>
-        <div style="font-size:11px;color:var(--muted);">${c.aCotizarAsesor ? "Por cotizar por asesor" : "Total $" + Number(c.totalUsd || 0).toFixed(2) + " · Reserva $" + Number(c.reservaUsd || 0).toFixed(2)}</div>
-      </div>
-      <div class="admin-item-actions">
-        <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
-        <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
-      </div>
-    </div>
-  `).join("");
-}
-
+function ltLinkWhatsAppCotizacion(c) { let tel = (c.whatsapp || "").replace(/[^\d]/g, ""); if (tel.startsWith("0")) tel = "58" + tel.slice(1); else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel; return `https://wa.me/${tel}?text=${encodeURIComponent(`Hola ${c.nombre}, te escribimos de lovetravel.lat por tu cotización de ${c.propiedadNombre} (${c.checkinLabel || c.checkin} al ${c.checkoutLabel || c.checkout}).`)}`; }
+function ltRenderCotizacionesAdmin() { const box = document.getElementById("admListaCotizaciones"); box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div><strong>${c.nombre}</strong> · ${c.propiedadNombre}<div style="font-size:11px;color:var(--muted);">${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout}</div></div><div class="admin-item-actions"><a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
 function ltEliminarCotizacion(id) { ltCotizaciones = ltCotizaciones.filter(c => c.id !== id); ltGuardarCotizaciones(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin(); }
-
-function ltRenderFacturacionAdmin() {
-  const box = document.getElementById("admListaFacturacion");
-  if (!ltCotizaciones.length) { box.innerHTML = `<div style="font-size:12px;color:var(--muted);">No hay cotizaciones para facturar todavía.</div>`; return; }
-  box.innerHTML = ltCotizaciones.map(c => `
-    <div class="admin-item">
-      <div style="flex:1;min-width:220px;">
-        <strong>${c.nombre}</strong> — ${c.propiedadNombre}
-        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
-          <input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° de factura o comprobante" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:160px;" />
-          <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button>
-        </div>
-      </div>
-    </div>
-  `).join("");
-}
-function ltGuardarFactura(id) { const item = ltCotizaciones.find(c => c.id === id); if (!item) return; item.facturaRef = (document.getElementById(`fac_${id}`)?.value || "").trim(); ltGuardarCotizaciones(); alert("Referencia de facturación guardada."); }
-
-function ltRenderDocumentosAdmin() {
-  const sel = document.getElementById("docClienteSel");
-  sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`;
-  const list = document.getElementById("admListaDocumentos");
-  if (!ltDocumentos.length) { list.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin documentos adjuntos todavía.</div>`; return; }
-  list.innerHTML = ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}<div style="font-size:11px;color:var(--muted);">${d.fecha} · ${d.sizeKb} KB</div></div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("");
-}
-
-function ltGuardarDocumentoCliente() {
-  const cotId = document.getElementById("docClienteSel").value;
-  const input = document.getElementById("docFileInput");
-  const file = input.files?.[0];
-  if (!cotId || !file) { alert("Selecciona un cliente y un archivo."); return; }
-  const cot = ltCotizaciones.find(c => c.id === cotId);
-  const rd = new FileReader();
-  rd.onload = () => { ltDocumentos.unshift({ id: "DOC-" + Date.now(), cotId, cliente: cot ? cot.nombre : "Cliente", archivo: file.name, sizeKb: (file.size / 1024).toFixed(1), fecha: new Date().toLocaleString("es-VE"), dataUrl: rd.result }); ltGuardarDocumentos(); input.value = ""; ltRenderDocumentosAdmin(); };
-  rd.readAsDataURL(file);
-}
+function ltRenderFacturacionAdmin() { const box = document.getElementById("admListaFacturacion"); box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div style="flex:1;"><strong>${c.nombre}</strong> — ${c.propiedadNombre}<div style="margin-top:6px;display:flex;gap:6px;"><input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° factura" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;" /><button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button></div></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
+function ltGuardarFactura(id) { const item = ltCotizaciones.find(c => c.id === id); if (!item) return; item.facturaRef = (document.getElementById(`fac_${id}`)?.value || "").trim(); ltGuardarCotizaciones(); alert("Factura guardada."); }
+function ltRenderDocumentosAdmin() { const sel = document.getElementById("docClienteSel"); sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`; const list = document.getElementById("admListaDocumentos"); list.innerHTML = ltDocumentos.length ? ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}</div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin documentos.</div>`; }
+function ltGuardarDocumentoCliente() { const cotId = document.getElementById("docClienteSel").value; const file = document.getElementById("docFileInput").files?.[0]; if (!cotId || !file) return; const cot = ltCotizaciones.find(c => c.id === cotId); const rd = new FileReader(); rd.onload = () => { ltDocumentos.unshift({ id: "DOC-" + Date.now(), cotId, cliente: cot ? cot.nombre : "Cliente", archivo: file.name, dataUrl: rd.result }); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }; rd.readAsDataURL(file); }
 function ltEliminarDoc(id) { ltDocumentos = ltDocumentos.filter(d => d.id !== id); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }
 
-function ltNuevoFormularioAdmin() {
-  document.getElementById("admEditId").value = "";
-  document.getElementById("admFormTitulo").textContent = "1. Registrar Proveedor";
-  document.getElementById("admTipo").value = "casa";
-  document.getElementById("admNombre").value = "";
-  document.getElementById("admEstado").value = "La Guaira";
-  ltOnAdminEstadoChange();
-  document.getElementById("admZona").value = "";
-  document.getElementById("admUbicacionRef").value = "";
-  document.getElementById("admUbicacionUrl").value = "";
-  document.getElementById("admEdadNinos").value = "5";
-  ltRenderPlanesEditor([{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 }, { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }]);
-  ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[1].habitaciones);
-  ltRenderComodidadesChecks(new Set(LT_COMODIDADES_BASE));
-  ltRenderPagosChecks(new Set(ltObtenerTodosMetodosPago().map(m => m.nombre)));
-  ltToggleSeccionHabitacionesAdmin();
-  ltBorradorFotos = []; ltRenderThumbsBorrador();
-  document.getElementById("admAvifStatus").textContent = "";
-  ltRenderAdminLista();
-}
-
-async function ltConvertirAvifDesdeInput() {
-  const files = Array.from(document.getElementById("admFotosInput").files || []).slice(0, LT_MAX_FOTOS_CARRUSEL);
-  const status = document.getElementById("admAvifStatus");
-  if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
-  status.textContent = `Optimizando ${files.length} foto(s)...`;
-  const nextFotos = [];
-  for (const file of files) {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1280 / bmp.width);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
-    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78));
-    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
-    const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
-    nextFotos.push(dataUrl);
-  }
-  ltBorradorFotos = nextFotos;
-  ltRenderThumbsBorrador();
-  status.textContent = `${ltBorradorFotos.length} foto(s) cargadas. Elige cuál será portada.`;
-}
+function ltNuevoFormularioAdmin() { document.getElementById("admEditId").value = ""; document.getElementById("admNombre").value = ""; document.getElementById("admZona").value = ""; ltBorradorFotos = []; ltRenderThumbsBorrador(); ltRenderAdminLista(); }
 
 async function ltGuardarPropiedadAdmin() {
   const editId = document.getElementById("admEditId").value.trim();
   const tipo = document.getElementById("admTipo").value;
   const estado = document.getElementById("admEstado")?.value || "La Guaira";
   const municipio = document.getElementById("admMunicipio")?.value || "Vargas";
-  const paquetes = Array.from(document.querySelectorAll("#admPlanesRows .plan-row-card")).map(row => {
-    const label = row.querySelector(".plan-label")?.value.trim();
-    const precioUsd = Number(row.querySelector(".plan-precio")?.value) || 0;
-    const noches = Number(row.querySelector(".plan-noches")?.value) || 1;
-    return label ? { label, precioUsd, noches } : null;
-  }).filter(Boolean);
-
+  const zona = document.getElementById("admZona").value.trim();
+  const paquetes = Array.from(document.querySelectorAll("#admPlanesRows .plan-row-card")).map(r => ({ label: r.querySelector(".plan-label")?.value.trim(), precioUsd: Number(r.querySelector(".plan-precio")?.value) || 0, noches: Number(r.querySelector(".plan-noches")?.value) || 1 })).filter(x => x.label);
   const serviciosChecks = Array.from(document.querySelectorAll("#admServiciosChecks input:checked")).map(i => i.value);
   const extrasTag = document.getElementById("admHabilidades").value.split(",").map(s => s.trim()).filter(Boolean);
   const habilidades = Array.from(new Set([...serviciosChecks, ...extrasTag]));
-
-  const edadNinos = Number(document.getElementById("admEdadNinos").value) || 5;
-  const minGrupo = Number(document.getElementById("admMinGrupo").value) || 7;
-  const reglasBase = [`Niños mayores de ${edadNinos} años cotizan como adultos.`, `Grupos familiares menores a ${minGrupo} personas pagan el monto completo del alquiler.`];
-  const reglasExtra = document.getElementById("admReglas").value.split("\n").map(s => s.trim()).filter(Boolean);
-  const reglas = Array.from(new Set([...reglasBase, ...reglasExtra]));
   const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
-  const zona = document.getElementById("admZona").value.trim();
-  const ubicacionRef = document.getElementById("admUbicacionRef").value.trim();
-  const ubicacionUrl = document.getElementById("admUbicacionUrl").value.trim();
-  const capBase = Number(document.getElementById("admCapBase").value) || 10;
-
   const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
-  const fotosFinal = (ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"])).slice(0, LT_MAX_FOTOS_CARRUSEL);
-
-  const habitaciones = tipo === "posada"
-    ? Array.from(document.querySelectorAll("#admHabitacionesEditor .room-editor-card")).slice(0, 5).map((card, i) => {
-        const nombre = card.querySelector(".hab-nombre")?.value.trim();
-        if (!nombre) return null;
-        const habId = card.dataset.habId || `HAB-${Date.now()}-${i}`;
-        const precio = Number(card.querySelector(".hab-precio")?.value) || 0;
-        const detalle = (card.querySelector(".hab-detalle")?.value || "").trim();
-        const fotosHab = (ltHabFotosMap.get(habId) || []).slice(0, LT_MAX_FOTOS_TIRAS);
-        const planes = Array.from(card.querySelectorAll(".room-plan-row")).map(r => {
-          const plLabel = r.querySelector(".hab-plan-label")?.value.trim();
-          const plPrecio = Number(r.querySelector(".hab-plan-precio")?.value) || 0;
-          const plNoches = Number(r.querySelector(".hab-plan-noches")?.value) || 1;
-          return plLabel ? { label: plLabel, precioUsd: plPrecio, noches: plNoches } : null;
-        }).filter(Boolean);
-        return { id: habId, nombre, estado: "Disponible", estadoColor: "#166534", detalle, precio, imagen: fotosHab[0] || fotosFinal[0] || "", galeria: fotosHab.length ? fotosHab : fotosFinal.slice(0, LT_MAX_FOTOS_TIRAS), planes };
-      }).filter(Boolean)
-    : (existente?.habitaciones?.length ? existente.habitaciones : [{ id: "CASA-FULL", nombre: `Casa Completa (Hasta ${capBase} personas)`, estado: "Disponible", estadoColor: "#166534", detalle: `${document.getElementById("admHabitacionesNum").value.trim()} · ${document.getElementById("admBanosNum").value.trim()}`, precio: paquetes[0]?.precioUsd || 290, imagen: fotosFinal[0] || "", galeria: fotosFinal.slice(0, LT_MAX_FOTOS_TIRAS), planes: [] }]);
-
-  const prop = {
-    id: editId || ("PROP-" + Date.now()), tipo, estado, municipio,
-    nombre: document.getElementById("admNombre").value.trim(), zona,
-    ubicacion: ubicacionRef || `${zona}, ${municipio}, ${estado}`, ubicacionUrl, distancia: ubicacionRef || zona,
-    distribucion: { habitaciones: document.getElementById("admHabitacionesNum").value.trim(), banos: document.getElementById("admBanosNum").value.trim(), camas: document.getElementById("admCamasDetalle").value.trim() },
-    rating: existente?.rating || 4.9, resenas: existente?.resenas || 1, capacidadMax: capBase, disponibleEstaSemana: true, badge: { tipo: "ok", texto: "Disponible hoy" },
-    contrato: { capacidadBase: capBase, minGrupoSinDesc: minGrupo, edadNinosAdulto: edadNinos, recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30, aplicaRecargoSobreBase: true, reservaTipo: document.getElementById("admReservaTipo").value, reservaValor: Number(document.getElementById("admReservaValor").value) || 50, minimoNoches: 1 },
-    paquetes, tasasPagos, reglas, habilidades, beneficios: ltMapearBeneficios(habilidades),
-    horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM", horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM",
-    precioNoche: paquetes[0]?.precioUsd || habitaciones[0]?.precio || 80, imagen: fotosFinal[0], galeria: fotosFinal,
-    diasAgotados: existente?.diasAgotados || [], diasUltimas: existente?.diasUltimas || [], habitaciones
-  };
-
-  let syncMsg = "Proveedor guardado localmente.";
+  const fotosFinal = (ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || [LT_DEMOS_INICIALES[0].imagen])).slice(0, LT_MAX_FOTOS_CARRUSEL);
+  const prop = { id: editId || ("PROP-" + Date.now()), tipo, estado, municipio, nombre: document.getElementById("admNombre").value.trim(), zona, ubicacion: document.getElementById("admUbicacionRef").value.trim() || `${zona}, ${municipio}, ${estado}`, ubicacionUrl: document.getElementById("admUbicacionUrl").value.trim(), distancia: document.getElementById("admUbicacionRef").value.trim() || zona, distribucion: { habitaciones: document.getElementById("admHabitacionesNum").value.trim(), banos: document.getElementById("admBanosNum").value.trim(), camas: document.getElementById("admCamasDetalle").value.trim() }, rating: existente?.rating || 4.9, resenas: existente?.resenas || 1, capacidadMax: Number(document.getElementById("admCapBase").value) || 10, disponibleEstaSemana: true, badge: { tipo: "ok", texto: "Disponible hoy" }, contrato: { capacidadBase: Number(document.getElementById("admCapBase").value) || 10, minGrupoSinDesc: Number(document.getElementById("admMinGrupo").value) || 7, edadNinosAdulto: Number(document.getElementById("admEdadNinos").value) || 5, recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30, aplicaRecargoSobreBase: true, reservaTipo: document.getElementById("admReservaTipo").value, reservaValor: Number(document.getElementById("admReservaValor").value) || 50, minimoNoches: 1 }, paquetes, tasasPagos, reglas: ltDedupReglas(document.getElementById("admReglas").value.split("\n"), Number(document.getElementById("admEdadNinos").value) || 5), habilidades, beneficios: ltMapearBeneficios(habilidades), horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM", horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM", precioNoche: paquetes[0]?.precioUsd || 80, imagen: fotosFinal[0], galeria: fotosFinal, diasAgotados: [], diasUltimas: [], habitaciones: existente?.habitaciones || LT_DEMOS_INICIALES[0].habitaciones };
+  let syncMsg = "Guardado local.";
   try {
     const res = await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop }) });
     const data = await res.json();
-    if (data && data.ok) {
-      if (data.calendar_id) prop.calendar_id = data.calendar_id;
-      if (data.proveedor_token) prop.proveedor_token = data.proveedor_token;
-      if (Array.isArray(data.galeria) && data.galeria.length) prop.galeria = data.galeria;
-      if (data.imagen) prop.imagen = data.imagen;
-      syncMsg = prop.proveedor_token ? `Proveedor guardado en Sheets/Drive. Token APK: ${prop.proveedor_token}` : "Proveedor guardado en Sheets/Drive.";
-      const banner = document.getElementById("admTokenBanner");
-      if (banner && prop.proveedor_token) { banner.style.display = "block"; banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Sincronizado en Sheets.`; }
-    } else syncMsg = `Guardado local, pero Sheets respondió: ${data?.error || "error"}`;
-  } catch (err) { syncMsg = `Guardado local; falló el envío a Sheets/Drive: ${err.message || err}`; }
-
-  const idx = ltPropiedades.findIndex(x => x.id === prop.id);
-  if (idx >= 0) ltPropiedades[idx] = prop; else ltPropiedades.unshift(prop);
-  ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); ltNuevoFormularioAdmin();
-  alert(syncMsg);
+    if (data?.ok) { if (data.proveedor_token) prop.proveedor_token = data.proveedor_token; if (Array.isArray(data.galeria) && data.galeria.length) prop.galeria = data.galeria; if (data.imagen) prop.imagen = data.imagen; syncMsg = prop.proveedor_token ? `Guardado en Sheets/Drive. Token: ${prop.proveedor_token}` : "Guardado en Sheets/Drive."; }
+  } catch (err) { syncMsg = `Guardado local; error Sheets: ${err.message || err}`; }
+  const idx = ltPropiedades.findIndex(x => x.id === prop.id); if (idx >= 0) ltPropiedades[idx] = prop; else ltPropiedades.unshift(prop);
+  ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); ltNuevoFormularioAdmin(); alert(syncMsg);
 }
 
 function ltEditarPropiedadAdmin(id) {
-  const p = ltPropiedades.find(x => x.id === id);
-  if (!p) return;
-  document.getElementById("admEditId").value = p.id;
-  document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`;
-  document.getElementById("admTipo").value = p.tipo || "casa";
-  document.getElementById("admEstado").value = p.estado || "La Guaira";
-  ltOnAdminEstadoChange();
-  document.getElementById("admMunicipio").value = p.municipio || "Vargas";
-  document.getElementById("admZona").value = p.zona || "";
-  document.getElementById("admNombre").value = p.nombre || "";
-  document.getElementById("admUbicacionRef").value = p.ubicacion || "";
-  document.getElementById("admUbicacionUrl").value = p.ubicacionUrl || "";
-  document.getElementById("admHabitacionesNum").value = p.distribucion?.habitaciones || "3 Hab con A/A";
-  document.getElementById("admBanosNum").value = p.distribucion?.banos || "2 Baños";
-  document.getElementById("admCamasDetalle").value = p.distribucion?.camas || "4 Matrimoniales + 2 Individuales";
-  document.getElementById("admEntrada").value = p.horarioEntrada || "2:00 PM";
-  document.getElementById("admSalida").value = p.horarioSalida || "12:00 PM";
-  document.getElementById("admCapBase").value = p.contrato?.capacidadBase || 10;
-  document.getElementById("admMinGrupo").value = p.contrato?.minGrupoSinDesc || 7;
-  document.getElementById("admEdadNinos").value = p.contrato?.edadNinosAdulto ?? 5;
-  document.getElementById("admRecargo").value = p.contrato?.recargoExtraUsd || 30;
-  document.getElementById("admReservaTipo").value = p.contrato?.reservaTipo || "fijo";
-  document.getElementById("admReservaValor").value = p.contrato?.reservaValor || 50;
-  ltRenderPlanesEditor(p.paquetes || []);
-  ltRenderHabitacionesEditor(p.habitaciones?.length ? p.habitaciones : LT_DEMOS_INICIALES[1].habitaciones);
-  ltToggleSeccionHabitacionesAdmin();
-
-  const habSet = new Set(p.habilidades || []);
-  ltRenderComodidadesChecks(habSet);
-  const allKnown = new Set(Array.from(document.querySelectorAll("#admServiciosChecks input")).map(cb => cb.value));
-  document.getElementById("admHabilidades").value = (p.habilidades || []).filter(h => !allKnown.has(h)).join(", ");
-  ltRenderPagosChecks(new Set(p.tasasPagos || ltObtenerTodosMetodosPago().map(m => m.nombre)));
-  document.getElementById("admReglas").value = (p.reglas || []).join("\n");
-  ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_CARRUSEL);
-  ltRenderThumbsBorrador();
-  document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
-  ltRenderAdminLista();
+  const p = ltPropiedades.find(x => x.id === id); if (!p) return;
+  document.getElementById("admEditId").value = p.id; document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`;
+  document.getElementById("admTipo").value = p.tipo || "casa"; document.getElementById("admEstado").value = p.estado || "La Guaira"; ltOnAdminEstadoChange();
+  document.getElementById("admMunicipio").value = p.municipio || "Vargas"; document.getElementById("admZona").value = p.zona || ""; document.getElementById("admNombre").value = p.nombre || "";
+  document.getElementById("admUbicacionRef").value = p.ubicacion || ""; document.getElementById("admUbicacionUrl").value = p.ubicacionUrl || "";
+  ltRenderPlanesEditor(p.paquetes || []); ltRenderHabitacionesEditor(p.habitaciones || LT_DEMOS_INICIALES[0].habitaciones); ltToggleSeccionHabitacionesAdmin();
+  ltRenderComodidadesChecks(new Set(p.habilidades || [])); ltRenderPagosChecks(new Set(p.tasasPagos || ltObtenerTodosMetodosPago().map(m => m.nombre)));
+  ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_CARRUSEL); ltRenderThumbsBorrador(); ltRenderAdminLista();
 }
 
 function ltMoverPropiedad(idx, dir) { const t = idx + dir; if (t < 0 || t >= ltPropiedades.length) return; [ltPropiedades[idx], ltPropiedades[t]] = [ltPropiedades[t], ltPropiedades[idx]]; ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
 function ltEliminarPropiedad(id) { ltPropiedades = ltPropiedades.filter(p => p.id !== id); ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
 function ltLimpiarTodoCatalogo() { ltPropiedades = []; ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
+function ltRenderAdminLista() { const box = document.getElementById("admListaPropiedades"); const q = (document.getElementById("admBuscarProv")?.value || "").trim().toLowerCase(); const editId = document.getElementById("admEditId")?.value || ""; const items = ltPropiedades.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.zona}`.toLowerCase().includes(q)); box.innerHTML = items.length ? items.map(({ p, idx }) => `<div class="admin-item ${p.id === editId ? "editing" : ""}"><div><strong style="font-size:13px;">${p.nombre}</strong><div style="font-size:11px;color:var(--muted);">${p.estado || "La Guaira"} / ${p.zona}</div></div><div class="admin-item-actions"><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},-1)">↑</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},1)">↓</button><button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin proveedores.</div>`; }
 
-function ltRenderAdminLista() {
-  const box = document.getElementById("admListaPropiedades");
-  const q = (document.getElementById("admBuscarProv")?.value || "").trim().toLowerCase();
-  const editId = document.getElementById("admEditId")?.value || "";
-  const items = ltPropiedades.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.municipio || ""} ${p.zona} ${p.tipo}`.toLowerCase().includes(q));
-  if (!items.length) { box.innerHTML = `<div style="font-size:12px;color:var(--muted);">Sin proveedores registrados.</div>`; return; }
-  box.innerHTML = items.map(({ p, idx }) => `
-    <div class="admin-item ${p.id === editId ? "editing" : ""}">
-      <div>
-        <strong style="font-size:13px;">${p.nombre}</strong>
-        <div style="font-size:11px;color:var(--muted);">${p.tipo.toUpperCase()} · ${p.estado || "La Guaira"} / ${p.zona} · Base $${p.paquetes?.[0]?.precioUsd || p.precioNoche}</div>
-      </div>
-      <div class="admin-item-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, -1)">↑</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx}, 1)">↓</button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button>
-        <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-ltPoblarGeoSelects();
-ltCargarTodo();
-ltActualizarUiTasaEuro();
-ltAplicarFiltros();
-ltSincronizarCatalogoRemoto();
+ltPoblarGeoSelects(); ltCargarTodo(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
 </script>
 </body>
 </html>
