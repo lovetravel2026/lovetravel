@@ -574,7 +574,7 @@ body {
           <div class="form-row">
             <div class="field">
               <label for="cotPaquete">Paquete / Días</label>
-              <select id="cotPaquete" onchange="ltRenderCotizacion()"></select>
+              <select id="cotPaquete" onchange="ltOnChangePaquete()"></select>
             </div>
             <div class="field">
               <label for="cotHuespedes">Personas</label>
@@ -827,7 +827,6 @@ body {
     </div>
   </div>
 </div>
-
 <script>
 const LT_API_URL = "https://script.google.com/macros/s/AKfycbyYDQwkHI38Q0eB5o5-C3yeqWxMuJjcphp4vurOwSL6l5xNmmBvtt2VXffJwzj7iH1GUQ/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
@@ -1004,6 +1003,23 @@ function ltEnVentana40Dias(dt) {
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function ltDedupReglas(reglas, edadNinos) {
+  const seen = new Set();
+  const needleNinos = `niños mayores de ${edadNinos} años`;
+  const out = [];
+  (Array.isArray(reglas) ? reglas : []).forEach(r => {
+    const txt = String(r || "").trim();
+    if (!txt) return;
+    const key = txt.toLowerCase();
+    if (key.includes(needleNinos)) return;
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(txt);
+    }
+  });
+  return out;
 }
 
 function ltCargarTodo() {
@@ -1643,20 +1659,124 @@ async function ltSincronizarBloqueosRemotos(idPosada) {
 
 function ltRenderModalGaleria3() {
   if (!ltPropActual) return;
-  const gal = ((ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
+  let gal = [];
+  if (ltPropActual.tipo === "posada") {
+    const hab = ltObtenerHabitacionActual();
+    if (hab && Array.isArray(hab.galeria) && hab.galeria.length) {
+      gal = hab.galeria.slice(0, LT_MAX_FOTOS_TIRAS);
+    }
+  }
+  if (!gal.length) {
+    gal = ((ltPropActual.galeria && ltPropActual.galeria.length)
+      ? ltPropActual.galeria
+      : [ltPropActual.imagen].filter(Boolean)
+    ).slice(0, LT_MAX_FOTOS_TIRAS);
+  }
   ltModalFotoIdx = ((ltModalFotoIdx % gal.length) + gal.length) % gal.length;
   document.getElementById("modalGallery").innerHTML = gal.map((u, i) =>
     `<img src="${u}" alt="${ltEscapeAttr(ltPropActual.nombre)}" class="${i === ltModalFotoIdx ? "active" : ""}" onclick="ltModalFotoIdx=${i};ltRenderModalGaleria3();" />`
   ).join("");
 }
 
+function ltRenderOpcionesHabitacionesModal() {
+  if (!ltPropActual) return;
+  const box = document.getElementById("roomsList");
+  if (!box) return;
+
+  if (ltPropActual.tipo === "casa") {
+    const galMaster = ((ltPropActual.galeria && ltPropActual.galeria.length)
+      ? ltPropActual.galeria
+      : [ltPropActual.imagen].filter(Boolean)
+    ).slice(0, LT_MAX_FOTOS_TIRAS);
+    const habBase = (ltPropActual.habitaciones && ltPropActual.habitaciones[0]) || {};
+    const detalleBase = habBase.detalle || (ltPropActual.distribucion
+      ? `${ltPropActual.distribucion.habitaciones || ""} · ${ltPropActual.distribucion.banos || ""}`
+      : "");
+    const paquetes = ltObtenerPaquetesActivos();
+    const selVal = document.getElementById("cotPaquete")?.value || "0";
+
+    const thumbsHtml = galMaster.length > 1
+      ? `<div class="room-thumbs-3">${galMaster.map(u => `<img src="${u}" alt="${ltEscapeAttr(ltPropActual.nombre)}" />`).join("")}</div>`
+      : "";
+
+    box.innerHTML = paquetes.map((pl, idx) => `
+      <div class="room-card ${String(idx) === selVal ? "selected" : ""}" data-paq-idx="${idx}" onclick="ltSeleccionarPlanCasaModal(${idx})">
+        <img src="${galMaster[0] || ltPropActual.imagen}" alt="${ltEscapeAttr(pl.label)}" />
+        <div>
+          <div style="font-size:13px;font-weight:700;">Casa Completa · ${pl.label}</div>
+          <div style="font-size:11px;color:#166534;font-weight:700;">Disponible</div>
+          <div style="font-size:11px;color:var(--muted);">${detalleBase}</div>
+          ${thumbsHtml}
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">$${pl.precioUsd}</div>
+        </div>
+      </div>
+    `).join("") + `
+      <div class="room-card ${selVal === "ASESOR" ? "selected" : ""}" data-paq-idx="ASESOR" onclick="ltSeleccionarPlanCasaModal('ASESOR')">
+        <img src="${galMaster[0] || ltPropActual.imagen}" alt="Más de 3 días" />
+        <div>
+          <div style="font-size:13px;font-weight:700;">Más de 3 días (A cotizar por asesor)</div>
+          <div style="font-size:11px;color:var(--primary);font-weight:700;">Estadía extendida</div>
+          <div style="font-size:11px;color:var(--muted);">${detalleBase}</div>
+          ${thumbsHtml}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = (ltPropActual.habitaciones || []).map(h => {
+    const fotosHab = ((h.galeria && h.galeria.length) ? h.galeria : [h.imagen || ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
+    const thumbsHtml = fotosHab.length > 1
+      ? `<div class="room-thumbs-3">${fotosHab.map(u => `<img src="${u}" alt="${ltEscapeAttr(h.nombre)}" />`).join("")}</div>`
+      : "";
+    const planesResumen = (h.planes && h.planes.length)
+      ? `<div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:2px;">Planes: ${h.planes.map(pl => `${pl.label} ($${pl.precioUsd})`).join(" · ")}</div>`
+      : "";
+    return `
+      <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')">
+        <img src="${fotosHab[0] || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
+        <div>
+          <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
+          <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
+          <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
+          ${planesResumen}
+          ${thumbsHtml}
+          <div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function ltSeleccionarPlanCasaModal(paqIdx) {
+  const sel = document.getElementById("cotPaquete");
+  if (sel) sel.value = String(paqIdx);
+  document.querySelectorAll("#roomsList .room-card").forEach(el => {
+    el.classList.toggle("selected", el.dataset.paqIdx === String(paqIdx));
+  });
+  ltRenderCotizacion();
+}
+
 function ltSeleccionarHabitacionModal(habId) {
   ltHabActualId = habId;
+  ltModalFotoIdx = 0;
   document.querySelectorAll("#roomsList .room-card").forEach(el => {
     el.classList.toggle("selected", el.dataset.habId === habId);
   });
+  ltRenderModalGaleria3();
   ltPoblarSelectorPaquetes(false);
   ltSincronizarPlanPorDias();
+  ltRenderCotizacion();
+}
+
+function ltOnChangePaquete() {
+  if (!ltPropActual) return;
+  if (ltPropActual.tipo === "casa") {
+    const val = document.getElementById("cotPaquete")?.value || "0";
+    document.querySelectorAll("#roomsList .room-card").forEach(el => {
+      el.classList.toggle("selected", el.dataset.paqIdx === String(val));
+    });
+  }
   ltRenderCotizacion();
 }
 
@@ -1688,40 +1808,19 @@ function ltAbrirModal(id) {
     ? `<div><strong>Distribución:</strong> ${ltPropActual.distribucion.habitaciones || ""} · ${ltPropActual.distribucion.banos || ""} · ${ltPropActual.distribucion.camas || ""}</div>`
     : "";
   const edadNinos = ltPropActual.contrato?.edadNinosAdulto ?? 5;
+  const reglasLimpias = ltDedupReglas(ltPropActual.reglas || [], edadNinos);
 
   document.getElementById("modalContratoBox").innerHTML = `
     <div><strong>Condiciones del proveedor:</strong></div>
     ${distribucion}
     <div>• Niños mayores de ${edadNinos} años cotizan como adultos · Adicional por persona: $${ltPropActual.contrato?.recargoExtraUsd || 30}</div>
-    ${(ltPropActual.reglas || []).map(r => `<div>• ${r}</div>`).join("")}
+    ${reglasLimpias.map(r => `<div>• ${r}</div>`).join("")}
     <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
   `;
 
-  document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => {
-    const fotosHab = ((h.galeria && h.galeria.length) ? h.galeria : [h.imagen || ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
-    const thumbsHtml = fotosHab.length > 1
-      ? `<div class="room-thumbs-3">${fotosHab.map(u => `<img src="${u}" alt="${ltEscapeAttr(h.nombre)}" />`).join("")}</div>`
-      : "";
-    const planesResumen = (h.planes && h.planes.length)
-      ? `<div style="font-size:11px;color:var(--teal);font-weight:600;margin-top:2px;">Planes: ${h.planes.map(pl => `${pl.label} ($${pl.precioUsd})`).join(" · ")}</div>`
-      : "";
-    return `
-      <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')">
-        <img src="${fotosHab[0] || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
-        <div>
-          <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
-          <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
-          <div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div>
-          ${planesResumen}
-          ${thumbsHtml}
-          <div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div>
-        </div>
-      </div>
-    `;
-  }).join("");
-
   ltPoblarSelectorPaquetes(false);
   ltSincronizarPlanPorDias();
+  ltRenderOpcionesHabitacionesModal();
   ltRenderCalendario40Dias();
   ltRenderCotizacion();
   document.getElementById("modalBackdrop").classList.add("open");
@@ -1822,6 +1921,7 @@ function ltPickFecha(iso, estado) {
     ltFechaFin = dt;
     ltFechaHover = null;
     ltSincronizarPlanPorDias();
+    if (ltPropActual && ltPropActual.tipo === "casa") ltRenderOpcionesHabitacionesModal();
   }
   ltRenderCalendario40Dias();
   ltRenderCotizacion();
