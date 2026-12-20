@@ -1243,6 +1243,8 @@ let ltFiltroCheckout = null;
 let ltZoomPropId = null;
 let ltZoomFotoIdx = 0;
 let ltZoomActivo = false;
+let ltZoomScrolling = false;
+let ltZoomScrollTimer = null;
 let ltAdminLockTimer = null;
 let ltVistaTimer = null;
 
@@ -1803,19 +1805,65 @@ function ltAbrirZoom(propId, fotoIdx) {
   document.getElementById("zoomBackdrop").classList.add("open");
   requestAnimationFrame(() => ltIrFotoZoom(ltZoomFotoIdx, false));
 }
-function ltIrFotoZoom(idx, smooth = true) { const track = document.getElementById("zoomTrack"); if (!track) return; ltZoomFotoIdx = idx; track.scrollTo({ left: idx * track.clientWidth, behavior: smooth ? "smooth" : "auto" }); ltActualizarUiZoom(); }
+
+function ltIrFotoZoom(idx, smooth = true) {
+  const track = document.getElementById("zoomTrack");
+  if (!track) return;
+  const total = track.querySelectorAll(".zoom-slide").length;
+  if (!total) return;
+
+  const target = Math.max(0, Math.min(total - 1, idx));
+  ltZoomFotoIdx = target;
+  ltActualizarUiZoom();
+
+  ltZoomScrolling = true;
+  clearTimeout(ltZoomScrollTimer);
+  track.scrollTo({
+    left: target * track.clientWidth,
+    behavior: smooth ? "smooth" : "auto"
+  });
+  ltZoomScrollTimer = setTimeout(() => {
+    ltZoomScrolling = false;
+  }, smooth ? 320 : 60);
+}
+
 function ltMoverFotoZoom(dir) {
   const track = document.getElementById("zoomTrack");
   if (!track) return;
   const total = track.querySelectorAll(".zoom-slide").length;
   if (total <= 1) return;
+
   const next = (ltZoomFotoIdx + dir + total) % total;
   ltZoomActivo = false;
   document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed"));
   ltIrFotoZoom(next, true);
 }
-function ltOnZoomScroll() { const track = document.getElementById("zoomTrack"); if (!track) return; const total = track.querySelectorAll(".zoom-slide").length; if (!total) return; ltZoomFotoIdx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / (track.clientWidth || 1)))); ltActualizarUiZoom(); }
-function ltActualizarUiZoom() { const track = document.getElementById("zoomTrack"); const total = track ? track.querySelectorAll(".zoom-slide").length : 0; document.getElementById("zoomCounter").textContent = `${ltZoomFotoIdx + 1} / ${total}`; document.querySelectorAll("#zoomThumbs img").forEach((img, i) => img.classList.toggle("active", i === ltZoomFotoIdx)); }
+
+function ltOnZoomScroll() {
+  if (ltZoomScrolling) return;
+  const track = document.getElementById("zoomTrack");
+  if (!track) return;
+  const total = track.querySelectorAll(".zoom-slide").length;
+  if (!total) return;
+
+  clearTimeout(ltZoomScrollTimer);
+  ltZoomScrollTimer = setTimeout(() => {
+    const w = track.clientWidth || 1;
+    const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+    if (idx !== ltZoomFotoIdx) {
+      ltZoomFotoIdx = idx;
+      ltActualizarUiZoom();
+    }
+  }, 90);
+}
+
+function ltActualizarUiZoom() {
+  const track = document.getElementById("zoomTrack");
+  const total = track ? track.querySelectorAll(".zoom-slide").length : 0;
+  document.getElementById("zoomCounter").textContent = `${ltZoomFotoIdx + 1} / ${total}`;
+  document.querySelectorAll("#zoomThumbs img").forEach((img, i) => img.classList.toggle("active", i === ltZoomFotoIdx));
+}
+
 function ltToggleZoom(imgTarget) {
   const slideImg = imgTarget || document.querySelectorAll("#zoomTrack .zoom-slide img")[ltZoomFotoIdx];
   if (!slideImg) return;
@@ -1823,11 +1871,19 @@ function ltToggleZoom(imgTarget) {
   document.querySelectorAll("#zoomTrack .zoom-slide img").forEach(im => im.classList.remove("zoomed"));
   if (ltZoomActivo) slideImg.classList.add("zoomed");
 }
-function ltCerrarZoom() { ltZoomActivo = false; document.getElementById("zoomBackdrop").classList.remove("open"); }
+
+function ltCerrarZoom() {
+  ltZoomActivo = false;
+  ltZoomScrolling = false;
+  clearTimeout(ltZoomScrollTimer);
+  document.getElementById("zoomBackdrop").classList.remove("open");
+}
 
 document.addEventListener("keydown", (e) => {
   const backdrop = document.getElementById("zoomBackdrop");
   if (!backdrop || !backdrop.classList.contains("open")) return;
+  if (e.repeat) return;
+
   if (e.key === "ArrowRight") {
     e.preventDefault();
     ltMoverFotoZoom(1);
