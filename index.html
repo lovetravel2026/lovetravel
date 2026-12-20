@@ -235,6 +235,21 @@ body {
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
 .card-img-wrap { position: relative; height: 175px; background: #e2e8f0; cursor: pointer; overflow: hidden; }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%; border: none;
+  background: rgba(15, 23, 42, 0.65); color: #fff; font-size: 15px;
+  cursor: pointer; display: grid; place-items: center;
+}
+.carousel-btn.prev { left: 8px; }
+.carousel-btn.next { right: 8px; }
+.carousel-dots {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 4px; background: rgba(15, 23, 42, 0.45); padding: 3px 7px; border-radius: 999px;
+}
+.carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+.carousel-dot.active { background: #fff; }
+
 .card-badge {
   position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
   font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
@@ -247,6 +262,8 @@ body {
 .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
 .card-title { font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; }
 .card-sub { font-size: 12px; color: var(--muted); }
+.card-sub a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.card-sub a:hover { text-decoration: underline; }
 .card-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
 .skill-pill { font-size: 10px; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
 .card-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; margin-top: 2px; }
@@ -277,9 +294,15 @@ body {
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-right: 40px; margin-bottom: 14px; flex-wrap: wrap; }
 .modal-head h2 { font-size: 23px; font-weight: 800; color: var(--navy); }
 .modal-head-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.modal-head-sub a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.modal-head-sub a:hover { text-decoration: underline; }
 .verified-pill { background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+
+.modal-carousel { position: relative; margin-bottom: 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; }
+.modal-carousel img { width: 100%; height: 260px; object-fit: cover; display: block; }
 .gallery-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
-.gallery-strip img { height: 74px; width: 112px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex: 0 0 auto; cursor: pointer; }
+.gallery-strip img { height: 68px; width: 104px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; flex: 0 0 auto; cursor: pointer; opacity: 0.75; }
+.gallery-strip img.active { border-color: var(--primary); opacity: 1; }
 
 .modal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
 .cal-panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
@@ -312,12 +335,13 @@ body {
 .room-card img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; }
 .quote-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 12px; display: grid; gap: 8px; }
 .quote-row { display: flex; justify-content: space-between; gap: 8px; }
-
-/* ADMIN REDISEÑADO */
-.admin-header-bar {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  padding-right: 36px;
+.conflict-box {
+  display: none; background: #fffbeb; border: 1px solid #f59e0b; color: #92400e;
+  border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 600;
 }
+.conflict-box.open { display: block; }
+
+.admin-header-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-right: 36px; }
 .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin: 12px 0 14px; }
 .tab-btn { background: #f1f5f9; color: #334155; border: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .tab-btn.active { background: var(--navy); color: #fff; }
@@ -355,8 +379,9 @@ body {
 .field textarea { min-height: 68px; resize: vertical; }
 .checks-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
 .avif-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.avif-thumb { width: 84px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; font-size: 10px; text-align: center; }
-.avif-thumb img { width: 100%; height: 52px; object-fit: cover; border-radius: 5px; }
+.avif-thumb { width: 104px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; font-size: 10px; text-align: center; background: #f8fafc; }
+.avif-thumb img { width: 100%; height: 56px; object-fit: cover; border-radius: 5px; }
+.avif-thumb-actions { display: flex; justify-content: center; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
 .admin-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .admin-item.editing { border-color: var(--primary); background: #fffaf8; }
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -411,7 +436,7 @@ body {
     </div>
     <div class="search-field" onclick="ltToggleHeroCalendario(event)">
       <div>
-        <label for="heroFechasBtn">Fechas</label>
+        <label for="heroFechasBtn">Fechas (40 días)</label>
         <input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" />
       </div>
     </div>
@@ -431,7 +456,7 @@ body {
 
     <div class="hero-cal-pop" id="heroCalPop" onclick="event.stopPropagation()">
       <div class="hero-cal-top">
-        <strong id="heroCalResumen">Selecciona entrada y salida</strong>
+        <strong id="heroCalResumen">Selecciona entrada y salida (próximos 40 días)</strong>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltroFechas()">Cualquier fecha</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="ltCerrarHeroCalendario()">Listo</button>
@@ -484,6 +509,12 @@ body {
       </div>
       <span class="verified-pill"><span class="dot-live"></span> Cotización rápida</span>
     </div>
+
+    <div class="modal-carousel">
+      <img id="modalMainImg" src="" alt="" />
+      <button type="button" class="carousel-btn prev" onclick="ltMoverModalCarrusel(-1)">‹</button>
+      <button type="button" class="carousel-btn next" onclick="ltMoverModalCarrusel(1)">›</button>
+    </div>
     <div class="gallery-strip" id="modalGallery"></div>
 
     <div class="modal-grid">
@@ -514,7 +545,7 @@ body {
             </div>
             <div class="field">
               <label for="cotHuespedes">Personas</label>
-              <input id="cotHuespedes" type="number" min="1" max="30" value="10" onchange="ltRenderCotizacion()" />
+              <input id="cotHuespedes" type="number" min="1" max="40" value="10" onchange="ltRenderCotizacion()" />
             </div>
           </div>
           <div class="field">
@@ -535,6 +566,7 @@ body {
             </div>
           </div>
           <div id="cotResultado"></div>
+          <div class="conflict-box" id="cotConflictBox"></div>
           <div id="cotMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
         </div>
 
@@ -554,7 +586,7 @@ body {
     <div class="admin-header-bar">
       <div>
         <h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2>
-        <span style="font-size:12px;color:var(--muted);">Gestión de proveedores, planes, comodidades y condiciones</span>
+        <span style="font-size:12px;color:var(--muted);">Gestión de proveedores, planes, comodidades, ubicación y condiciones</span>
       </div>
     </div>
 
@@ -612,13 +644,12 @@ body {
             <input type="hidden" id="admEditId" />
 
             <div class="admin-steps" id="admStepsNav">
-              <button type="button" class="step-btn active" data-step="stepDatos" onclick="ltCambiarPasoAdmin(this)">1. Proveedor y Categoría</button>
+              <button type="button" class="step-btn active" data-step="stepDatos" onclick="ltCambiarPasoAdmin(this)">1. Proveedor y Ubicación</button>
               <button type="button" class="step-btn" data-step="stepPlanes" onclick="ltCambiarPasoAdmin(this)">2. Planes</button>
               <button type="button" class="step-btn" data-step="stepComodidades" onclick="ltCambiarPasoAdmin(this)">3. Comodidades</button>
               <button type="button" class="step-btn" data-step="stepCondiciones" onclick="ltCambiarPasoAdmin(this)">4. Condiciones</button>
             </div>
 
-            <!-- PASO 1: PROVEEDOR + CATEGORIA -->
             <div class="step-card active" id="stepDatos">
               <div class="form-row">
                 <div class="field">
@@ -637,12 +668,18 @@ body {
                 <label for="admNombre">Nombre del proveedor / propiedad</label>
                 <input id="admNombre" placeholder="Ej: Casa Camurí Grande - La Guaira" required />
               </div>
-              <div class="field">
-                <label for="admUbicacionRef">Ubicación / Referencia exacta</label>
-                <input id="admUbicacionRef" placeholder="A pocos metros del río Camurí Grande, Edo. La Guaira" />
+              <div class="form-row">
+                <div class="field">
+                  <label for="admUbicacionRef">Ubicación / Referencia exacta</label>
+                  <input id="admUbicacionRef" placeholder="A pocos metros del río Camurí Grande" />
+                </div>
+                <div class="field">
+                  <label for="admUbicacionUrl">URL de ubicación (Google Maps / enlace)</label>
+                  <input id="admUbicacionUrl" type="url" placeholder="https://maps.google.com/?q=..." />
+                </div>
               </div>
               <div class="field">
-                <label for="admFotosInput">Fotos (10+ permitidas · optimización AVIF)</label>
+                <label for="admFotosInput">Fotos (10+ permitidas · ordena con ← / → o Portada)</label>
                 <input id="admFotosInput" type="file" accept="image/*" multiple />
                 <div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   <button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Convertir a AVIF</button>
@@ -652,7 +689,6 @@ body {
               </div>
             </div>
 
-            <!-- PASO 2: PLANES -->
             <div class="step-card" id="stepPlanes">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:12px;color:var(--muted);">Aplica tanto para Casas como para Posadas.</span>
@@ -665,7 +701,6 @@ body {
               </div>
             </div>
 
-            <!-- PASO 3: COMODIDADES -->
             <div class="step-card" id="stepComodidades">
               <div class="amenity-grid" id="admServiciosChecks">
                 <label class="amenity-pill"><input type="checkbox" value="Piscina" checked /> Piscina</label>
@@ -689,7 +724,6 @@ body {
               </div>
             </div>
 
-            <!-- PASO 4: CONDICIONES -->
             <div class="step-card" id="stepCondiciones">
               <div class="form-row">
                 <div class="field"><label for="admEntrada">Hora de entrada (Check-in)</label><input id="admEntrada" value="8:00 AM" /></div>
@@ -697,7 +731,7 @@ body {
               </div>
               <div class="form-row-3">
                 <div class="field"><label for="admCapBase">Capacidad base (pers.)</label><input id="admCapBase" type="number" value="10" /></div>
-                <div class="field"><label for="admRecargo">Extra por persona ($)</label><input id="admRecargo" type="number" value="30" /></div>
+                <div class="field"><label for="admRecargo">Adicional por persona después de los planes ($)</label><input id="admRecargo" type="number" value="30" /></div>
                 <div class="field"><label for="admEdadNinos">Niños cotizan desde (años)</label><input id="admEdadNinos" type="number" min="0" value="5" /></div>
               </div>
               <div class="form-row-3">
@@ -709,8 +743,8 @@ body {
                 <div class="field"><label for="admReservaValor">Valor reserva</label><input id="admReservaValor" type="number" value="50" /></div>
               </div>
               <div class="field">
-                <label for="admReglas">Reglas extra del contrato (una por línea)</label>
-                <textarea id="admReglas">Menos personas mantienen el mismo precio; persona extra $30.</textarea>
+                <label for="admReglas">Observaciones / reglas extra (sin montos fijos de extra)</label>
+                <textarea id="admReglas">Menos personas mantienen el mismo precio.</textarea>
               </div>
               <div class="field">
                 <label>Métodos y tasas</label>
@@ -761,6 +795,7 @@ const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
 const LT_DOCS_KEY = "LOVETRAVEL_DOCUMENTOS_V1";
 const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
+const LT_VENTANA_DIAS = 40;
 
 const LT_TASAS = {
   EURO: Number(localStorage.getItem(LT_TASA_EURO_KEY)) || 1180,
@@ -774,6 +809,7 @@ const LT_DEMOS_INICIALES = [
     nombre: "Casa Camurí Grande - La Guaira",
     zona: "Camurí Grande",
     ubicacion: "Camurí Grande, Edo. La Guaira (a pocos metros del río Camurí Grande)",
+    ubicacionUrl: "https://maps.google.com/?q=Camuri+Grande+La+Guaira+Venezuela",
     distancia: "A pocos metros del río Camurí Grande",
     rating: 4.9,
     resenas: 48,
@@ -786,10 +822,7 @@ const LT_DEMOS_INICIALES = [
       { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
     ],
     tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas", "Binance (USDT)"],
-    reglas: [
-      "Niños mayores de 5 años cotizan como adultos.",
-      "Grupos familiares menores a 7 personas pagan el monto completo del alquiler."
-    ],
+    reglas: ["Menos personas mantienen el mismo precio."],
     habilidades: ["Piscina", "Área de parrillera", "3 Habitaciones con A/A", "2 Baños", "Cocina equipada", "Wi-Fi", "Pet friendly"],
     beneficios: ["piscina", "cocina", "mascotas", "wifi", "cerca_playa"],
     horarioEntrada: "8:00 AM",
@@ -809,6 +842,7 @@ const LT_DEMOS_INICIALES = [
     nombre: "Posada Casa del Mar - Chuspa",
     zona: "Chuspa",
     ubicacion: "Frente al Mar, Chuspa, La Guaira",
+    ubicacionUrl: "https://maps.google.com/?q=Chuspa+La+Guaira+Venezuela",
     distancia: "A 3 min de la playa",
     rating: 4.9,
     resenas: 124,
@@ -842,6 +876,8 @@ let ltFiltroActivo = "todas";
 let ltZonaActiva = "";
 let ltPropActual = null;
 let ltHabActualId = null;
+let ltModalFotoIdx = 0;
+let ltCardFotoIdx = new Map();
 let ltFechaInicio = null;
 let ltFechaFin = null;
 let ltFechaHover = null;
@@ -862,6 +898,22 @@ function ltParseIsoLocal(iso) {
   const dt = new Date(y, (m || 1) - 1, d || 1);
   dt.setHours(0, 0, 0, 0);
   return dt;
+}
+
+function ltHoyStart() {
+  const h = new Date();
+  h.setHours(0, 0, 0, 0);
+  return h;
+}
+
+function ltEnVentana40Dias(dt) {
+  const hoy = ltHoyStart();
+  const limite = new Date(hoy.getTime() + (LT_VENTANA_DIAS - 1) * 86400000);
+  return dt >= hoy && dt <= limite;
+}
+
+function ltEscapeAttr(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
 function ltCargarTodo() {
@@ -993,7 +1045,7 @@ function ltRenderPlanesEditor(planes) {
   const list = (planes && planes.length) ? planes : [{ label: "2 días / 1 noche", precioUsd: 260, noches: 1 }];
   box.innerHTML = list.map(q => `
     <div class="plan-row-card">
-      <div class="field"><label>Plan / Etiqueta</label><input class="plan-label" value="${q.label || ""}" placeholder="3 días / 2 noches (10 pers.)" /></div>
+      <div class="field"><label>Plan / Etiqueta</label><input class="plan-label" value="${ltEscapeAttr(q.label || "")}" placeholder="3 días / 2 noches (10 pers.)" /></div>
       <div class="field"><label>Precio USD</label><input class="plan-precio" type="number" value="${q.precioUsd || 0}" /></div>
       <div class="field"><label>Noches</label><input class="plan-noches" type="number" min="1" value="${q.noches || 1}" /></div>
       <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">Quitar</button>
@@ -1014,6 +1066,34 @@ function ltAgregarFilaPlan() {
   box.appendChild(div);
 }
 
+function ltRenderThumbsBorrador() {
+  const thumbs = document.getElementById("admAvifThumbs");
+  if (!thumbs) return;
+  thumbs.innerHTML = ltBorradorFotos.map((u, i) => `
+    <div class="avif-thumb">
+      <img src="${u}" />
+      <div>${i === 0 ? "Portada" : "#" + (i + 1)}</div>
+      <div class="avif-thumb-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, -1)" title="Mover izquierda">←</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i}, 1)" title="Mover derecha">→</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})" title="Quitar">×</button>
+      </div>
+    </div>
+  `).join("");
+}
+function ltMoverFotoBorrador(idx, dir) {
+  const t = idx + dir;
+  if (t < 0 || t >= ltBorradorFotos.length) return;
+  const tmp = ltBorradorFotos[idx];
+  ltBorradorFotos[idx] = ltBorradorFotos[t];
+  ltBorradorFotos[t] = tmp;
+  ltRenderThumbsBorrador();
+}
+function ltQuitarFotoBorrador(idx) {
+  ltBorradorFotos.splice(idx, 1);
+  ltRenderThumbsBorrador();
+}
+
 function ltToggleHeroCalendario(ev) {
   ev.stopPropagation();
   const pop = document.getElementById("heroCalPop");
@@ -1030,6 +1110,7 @@ function ltLimpiarFiltroFechas() {
 }
 function ltPickFiltroFecha(iso) {
   const dt = ltParseIsoLocal(iso);
+  if (!ltEnVentana40Dias(dt)) return;
   if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) {
     ltFiltroCheckin = dt;
     ltFiltroCheckout = null;
@@ -1045,9 +1126,9 @@ function ltPickFiltroFecha(iso) {
 function ltRenderHeroCalendario() {
   const cont = document.getElementById("heroMonthsContainer");
   if (!cont) return;
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const hoy = ltHoyStart();
   const mesesMap = new Map();
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
     const d = new Date(hoy.getTime() + i * 86400000);
     const mk = `${d.getFullYear()}-${d.getMonth()}`;
     if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
@@ -1060,7 +1141,7 @@ function ltRenderHeroCalendario() {
     let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
     for (let day = 1; day <= total; day++) {
       const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
-      if (dObj < hoy) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
+      if (!ltEnVentana40Dias(dObj)) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
       const k = ltIsoLocal(dObj);
       let cls = "avail";
       if (ltFiltroCheckin && !ltFiltroCheckout && dObj.getTime() === ltFiltroCheckin.getTime()) cls = "selected endpoint";
@@ -1073,7 +1154,7 @@ function ltRenderHeroCalendario() {
   if (res) {
     res.textContent = ltFiltroCheckin && ltFiltroCheckout
       ? `${ltFiltroCheckin.toLocaleDateString("es-VE")} → ${ltFiltroCheckout.toLocaleDateString("es-VE")}`
-      : (ltFiltroCheckin ? `Entrada: ${ltFiltroCheckin.toLocaleDateString("es-VE")} (elige salida)` : "Selecciona entrada y salida");
+      : (ltFiltroCheckin ? `Entrada: ${ltFiltroCheckin.toLocaleDateString("es-VE")} (elige salida)` : "Selecciona entrada y salida (próximos 40 días)");
   }
 }
 document.addEventListener("click", () => ltCerrarHeroCalendario());
@@ -1090,6 +1171,16 @@ function ltMapearBeneficios(habilidades) {
   return out;
 }
 
+function ltMoverCardCarrusel(ev, id, dir) {
+  ev.stopPropagation();
+  const p = ltPropiedades.find(x => x.id === id);
+  const gal = (p?.galeria && p.galeria.length) ? p.galeria : [p?.imagen].filter(Boolean);
+  if (gal.length <= 1) return;
+  const cur = ltCardFotoIdx.get(id) || 0;
+  ltCardFotoIdx.set(id, (cur + dir + gal.length) % gal.length);
+  ltAplicarFiltros();
+}
+
 function ltRenderCatalogo(lista) {
   document.getElementById("totalPosadasBadge").textContent = `${lista.length} Propiedad${lista.length === 1 ? "" : "es"} (La Guaira)`;
   document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
@@ -1099,19 +1190,31 @@ function ltRenderCatalogo(lista) {
     return;
   }
   grid.innerHTML = lista.map(p => {
+    const gal = (p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean);
+    const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
+    const imgSrc = gal[idx] || p.imagen;
     const precioBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].precioUsd : (p.precioNoche || 0);
     const labelBase = (p.paquetes && p.paquetes[0]) ? p.paquetes[0].label : "/ noche";
     const skills = (p.habilidades || []).slice(0, 3).map(s => `<span class="skill-pill">${s}</span>`).join("");
+    const ubicHtml = p.ubicacionUrl
+      ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>`
+      : `${p.distancia || p.zona}`;
+    const navHtml = gal.length > 1
+      ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button>
+         <button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button>
+         <div class="carousel-dots">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>`
+      : "";
     return `
       <article class="card">
         <div class="card-img-wrap" onclick="ltAbrirModal('${p.id}')">
-          <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+          <img src="${imgSrc}" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" />
+          ${navHtml}
           <span class="card-badge"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;"></span>${p.badge?.texto || "Disponible"}</span>
           <span class="card-tipo-tag">${p.tipo === "casa" ? "Casa" : "Posada"}</span>
         </div>
         <div class="card-body">
           <div class="card-title" onclick="ltAbrirModal('${p.id}')">${p.nombre}</div>
-          <div class="card-sub">${p.distancia || p.zona} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
+          <div class="card-sub">${ubicHtml} · Entrada ${p.horarioEntrada || "2:00 PM"}</div>
           <div class="card-skills">${skills}</div>
           <div class="card-meta-row">
             <span class="card-rating">★ ${p.rating || 4.9} (${p.resenas || 1})</span>
@@ -1247,7 +1350,7 @@ function ltRenderCotizacion() {
   if (btn) btn.textContent = "Enviar Solicitud de Cotización";
   resEl.innerHTML = `
     <div class="quote-row"><span>Base (${c.paq.label}):</span><strong>$${c.baseUsd.toFixed(2)}</strong></div>
-    <div class="quote-row"><span>Extras (${c.extra} pers. sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
+    <div class="quote-row"><span>Adicional por persona (${c.extra} sobre ${c.capBase}):</span><strong>+$${c.recargoUsd.toFixed(2)}</strong></div>
     <div class="quote-row"><span>Total USD:</span><strong>$${c.totalUsd.toFixed(2)}</strong></div>
     <div class="quote-row"><span>Reserva hoy:</span><strong>$${c.reservaUsd.toFixed(2)}</strong></div>
     <div class="quote-row"><span>Saldo pendiente:</span><strong>$${c.saldoUsd.toFixed(2)}</strong></div>
@@ -1271,22 +1374,42 @@ async function ltSincronizarBloqueosRemotos(idPosada) {
   } catch (_) {}
 }
 
+function ltRenderModalCarrusel() {
+  if (!ltPropActual) return;
+  const gal = (ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen].filter(Boolean);
+  ltModalFotoIdx = ((ltModalFotoIdx % gal.length) + gal.length) % gal.length;
+  const mainImg = document.getElementById("modalMainImg");
+  if (mainImg) mainImg.src = gal[ltModalFotoIdx] || "";
+  document.getElementById("modalGallery").innerHTML = gal.map((u, i) =>
+    `<img src="${u}" alt="${ltEscapeAttr(ltPropActual.nombre)}" class="${i === ltModalFotoIdx ? "active" : ""}" onclick="ltModalFotoIdx=${i};ltRenderModalCarrusel();" />`
+  ).join("");
+}
+function ltMoverModalCarrusel(dir) {
+  ltModalFotoIdx += dir;
+  ltRenderModalCarrusel();
+}
+
 function ltAbrirModal(id) {
   ltPropActual = ltPropiedades.find(p => p.id === id);
   if (!ltPropActual) return;
   ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null;
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  ltFechaInicio = ltFiltroCheckin ? new Date(ltFiltroCheckin.getTime()) : new Date(hoy.getTime() + 86400000);
-  ltFechaFin = ltFiltroCheckout ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
+  ltModalFotoIdx = 0;
+  const hoy = ltHoyStart();
+  ltFechaInicio = (ltFiltroCheckin && ltEnVentana40Dias(ltFiltroCheckin)) ? new Date(ltFiltroCheckin.getTime()) : new Date(hoy.getTime() + 86400000);
+  ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout)) ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
   ltFechaHover = null;
 
   document.getElementById("modalBreadcrumb").textContent = `Inicio > La Guaira > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
   document.getElementById("modalTitle").textContent = ltPropActual.nombre;
-  document.getElementById("modalSubtitle").textContent = `${ltPropActual.ubicacion} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
+  const mapLink = ltPropActual.ubicacionUrl
+    ? ` · <a href="${ltEscapeAttr(ltPropActual.ubicacionUrl)}" target="_blank" rel="noopener">Ver ubicación en mapa ↗</a>`
+    : "";
+  document.getElementById("modalSubtitle").innerHTML = `${ltPropActual.ubicacion}${mapLink} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
   document.getElementById("cotMsg").textContent = "";
+  const cBox = document.getElementById("modalBackdrop").querySelector("#cotConflictBox");
+  if (cBox) { cBox.classList.remove("open"); cBox.textContent = ""; }
 
-  const gal = (ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen];
-  document.getElementById("modalGallery").innerHTML = gal.map(u => `<img src="${u}" alt="${ltPropActual.nombre}" onclick="ltPropActual.imagen='${u}';ltRenderCalendario40Dias();" />`).join("");
+  ltRenderModalCarrusel();
 
   const paqSel = document.getElementById("cotPaquete");
   const paqs = ltPropActual.paquetes && ltPropActual.paquetes.length ? ltPropActual.paquetes : [{ label: "Por noche", precioUsd: ltPropActual.precioNoche || 80 }];
@@ -1305,14 +1428,14 @@ function ltAbrirModal(id) {
   document.getElementById("modalContratoBox").innerHTML = `
     <div><strong>Condiciones del proveedor:</strong></div>
     ${distribucion}
-    <div>• Niños mayores de ${edadNinos} años cotizan como adultos · Extra: $${ltPropActual.contrato?.recargoExtraUsd || 30}/pers.</div>
+    <div>• Niños mayores de ${edadNinos} años cotizan como adultos · Adicional por persona: $${ltPropActual.contrato?.recargoExtraUsd || 30}</div>
     ${(ltPropActual.reglas || []).map(r => `<div>• ${r}</div>`).join("")}
     <div><strong>Pagos aceptados:</strong> ${(ltPropActual.tasasPagos || []).join(" · ")}</div>
   `;
 
   document.getElementById("roomsList").innerHTML = (ltPropActual.habitaciones || []).map(h => `
     <div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" onclick="ltHabActualId='${h.id}';ltAbrirModal('${ltPropActual.id}')">
-      <img src="${h.imagen || ltPropActual.imagen}" alt="${h.nombre}" />
+      <img src="${h.imagen || ltPropActual.imagen}" alt="${ltEscapeAttr(h.nombre)}" />
       <div>
         <div style="font-size:13px;font-weight:700;">${h.nombre}</div>
         <div style="font-size:11px;color:${h.estadoColor || "#166534"};font-weight:700;">${h.estado || "Disponible"}</div>
@@ -1335,7 +1458,7 @@ function ltCerrarModal() {
 }
 
 function ltResetRango() {
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const hoy = ltHoyStart();
   ltFechaInicio = new Date(hoy.getTime() + 86400000);
   ltFechaFin = null;
   ltFechaHover = null;
@@ -1353,11 +1476,11 @@ function ltHoverFecha(iso) {
 function ltRenderCalendario40Dias() {
   const cont = document.getElementById("monthsContainer");
   if (!cont || !ltPropActual) return;
-  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const hoy = ltHoyStart();
   const diasMap = new Map();
   const mesesMap = new Map();
 
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
     const d = new Date(hoy.getTime() + i * 86400000);
     const k = ltIsoLocal(d);
     let estado = "avail";
@@ -1406,7 +1529,7 @@ function ltRenderCalendario40Dias() {
   }).join("");
 
   const bar = document.getElementById("dateSummaryBar");
-  if (!ltFechaInicio) bar.textContent = "Selecciona fechas";
+  if (!ltFechaInicio) bar.textContent = "Selecciona fechas (próximos 40 días)";
   else if (!ltFechaFin) bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → Selecciona salida (1 día)`;
   else bar.textContent = `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`;
 }
@@ -1414,6 +1537,7 @@ function ltRenderCalendario40Dias() {
 function ltPickFecha(iso, estado) {
   if (estado === "sold") return;
   const dt = ltParseIsoLocal(iso);
+  if (!ltEnVentana40Dias(dt)) return;
   if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) {
     ltFechaInicio = dt;
     ltFechaFin = null;
@@ -1431,6 +1555,10 @@ async function ltEnviarSolicitudCotizacion() {
   const nombre = document.getElementById("cotNombre").value.trim();
   const wa = document.getElementById("cotWhatsApp").value.trim();
   const msgEl = document.getElementById("cotMsg");
+  const conflictEl = document.getElementById("cotConflictBox");
+  conflictEl.classList.remove("open");
+  conflictEl.textContent = "";
+
   if (!nombre || !wa) {
     msgEl.textContent = "Por favor coloca tu nombre y tu número de WhatsApp para enviar la cotización.";
     return;
@@ -1439,8 +1567,13 @@ async function ltEnviarSolicitudCotizacion() {
     msgEl.textContent = "Selecciona al menos una fecha en el calendario.";
     return;
   }
-  msgEl.textContent = "";
   const finEfectivo = ltFechaFin || ltFechaInicio;
+  if (!ltEnVentana40Dias(ltFechaInicio) || !ltEnVentana40Dias(finEfectivo)) {
+    msgEl.textContent = "Solo puedes reservar desde hoy dentro de los próximos 40 días (sin días pasados).";
+    return;
+  }
+  msgEl.textContent = "";
+
   const c = ltCalcularCotizacion(ltPropActual);
   const nueva = {
     id: "COT-" + Date.now(),
@@ -1450,6 +1583,7 @@ async function ltEnviarSolicitudCotizacion() {
     whatsappOriginal: wa,
     propiedadId: ltPropActual.id,
     propiedadNombre: ltPropActual.nombre,
+    ubicacionUrl: ltPropActual.ubicacionUrl || "",
     checkin: ltIsoLocal(ltFechaInicio),
     checkout: ltIsoLocal(finEfectivo),
     checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
@@ -1465,17 +1599,30 @@ async function ltEnviarSolicitudCotizacion() {
     saldoUsd: c.saldoUsd,
     refTotal: c.refTotal,
     facturaRef: "",
-    estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "Nueva"
+    estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "HOLD"
   };
-  ltCotizaciones.unshift(nueva);
-  ltGuardarCotizaciones();
 
   try {
-    await fetch(LT_API_URL, {
+    const res = await fetch(LT_API_URL, {
       method: "POST",
       body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva })
     });
+    const data = await res.json();
+    if (data && data.ok === false && data.error_code === "FECHA_OCUPADA_RECIENTE") {
+      conflictEl.textContent = data.error || "Esta reserva fue justamente tomada hace unos minutos. Déjanos confirmar disponibilidad y te damos respuesta en unos minutos, o sugiere un cambio de fecha en el calendario.";
+      conflictEl.classList.add("open");
+      await ltSincronizarBloqueosRemotos(ltPropActual.id);
+      return;
+    }
+    if (data && data.ok === false) {
+      msgEl.textContent = data.error || "No se pudo registrar la cotización.";
+      return;
+    }
   } catch (_) {}
+
+  ltCotizaciones.unshift(nueva);
+  ltGuardarCotizaciones();
+  await ltSincronizarBloqueosRemotos(ltPropActual.id);
 
   alert(
     c.aCotizarAsesor
@@ -1496,7 +1643,10 @@ function ltLinkWhatsAppCotizacion(c) {
   const parteMonto = c.aCotizarAsesor
     ? "plan extendido por cotizar"
     : `total $${Number(c.totalUsd || 0).toFixed(2)}`;
-  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}). En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
+  const prop = ltPropiedades.find(p => p.id === c.propiedadId);
+  const mapUrl = c.ubicacionUrl || prop?.ubicacionUrl || "";
+  const lineaMapa = mapUrl ? ` Ubicación: ${mapUrl}` : "";
+  const texto = `Hola ${c.nombre}, te escribimos de lovetravel.lat. Vimos tu cotización para ${c.propiedadNombre} (${fIni} al ${fFin}, ${c.huespedes} personas, ${parteMonto}).${lineaMapa} En breves momentos te atenderá nuestro asesor de ventas para completar tu solicitud de reserva.`;
   return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -1619,13 +1769,14 @@ function ltNuevoFormularioAdmin() {
   document.getElementById("admNombre").value = "";
   document.getElementById("admZona").value = "";
   document.getElementById("admUbicacionRef").value = "";
+  document.getElementById("admUbicacionUrl").value = "";
   document.getElementById("admEdadNinos").value = "5";
   ltRenderPlanesEditor([
     { label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 },
     { label: "2 días / 1 noche (10 personas)", precioUsd: 260, noches: 1 }
   ]);
   ltBorradorFotos = [];
-  document.getElementById("admAvifThumbs").innerHTML = "";
+  ltRenderThumbsBorrador();
   document.getElementById("admAvifStatus").textContent = "";
   ltRenderAdminLista();
 }
@@ -1633,7 +1784,6 @@ function ltNuevoFormularioAdmin() {
 async function ltConvertirAvifDesdeInput() {
   const files = Array.from(document.getElementById("admFotosInput").files || []);
   const status = document.getElementById("admAvifStatus");
-  const thumbs = document.getElementById("admAvifThumbs");
   if (!files.length) { status.textContent = "Primero selecciona una o varias fotos."; return; }
   status.textContent = `Optimizando ${files.length} foto(s)...`;
   for (const file of files) {
@@ -1645,15 +1795,14 @@ async function ltConvertirAvifDesdeInput() {
     canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
 
     let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.72));
-    let fmt = "AVIF";
-    if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78)); fmt = "WEBP"; }
-    if (!blob) { blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82)); fmt = "JPEG"; }
+    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.78));
+    if (!blob) blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.82));
 
     const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
     ltBorradorFotos.push(dataUrl);
-    thumbs.innerHTML += `<div class="avif-thumb"><img src="${dataUrl}" /><div>${fmt} ${(blob.size / 1024).toFixed(0)}KB</div></div>`;
   }
-  status.textContent = `${ltBorradorFotos.length} foto(s) convertidas y listas.`;
+  ltRenderThumbsBorrador();
+  status.textContent = `${ltBorradorFotos.length} foto(s) listas en carrusel.`;
 }
 
 async function ltGuardarPropiedadAdmin() {
@@ -1685,6 +1834,7 @@ async function ltGuardarPropiedadAdmin() {
   }).filter(Boolean);
   const zona = document.getElementById("admZona").value.trim();
   const ubicacionRef = document.getElementById("admUbicacionRef").value.trim();
+  const ubicacionUrl = document.getElementById("admUbicacionUrl").value.trim();
   const capBase = Number(document.getElementById("admCapBase").value) || 10;
 
   const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
@@ -1696,6 +1846,7 @@ async function ltGuardarPropiedadAdmin() {
     nombre: document.getElementById("admNombre").value.trim(),
     zona,
     ubicacion: ubicacionRef || `${zona}, La Guaira, Venezuela`,
+    ubicacionUrl,
     distancia: ubicacionRef || zona,
     distribucion: {
       habitaciones: document.getElementById("admHabitacionesNum").value.trim(),
@@ -1744,7 +1895,7 @@ async function ltGuardarPropiedadAdmin() {
       const banner = document.getElementById("admTokenBanner");
       if (banner && prop.proveedor_token) {
         banner.style.display = "block";
-        banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Calendario sincronizado.`;
+        banner.innerHTML = `<strong>Token APK Proveedor (${prop.nombre}):</strong> <code>${prop.proveedor_token}</code> · Sincronizado en Sheets.`;
       }
     }
   } catch (_) {}
@@ -1769,6 +1920,7 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admZona").value = p.zona || "";
   document.getElementById("admNombre").value = p.nombre || "";
   document.getElementById("admUbicacionRef").value = p.ubicacion || "";
+  document.getElementById("admUbicacionUrl").value = p.ubicacionUrl || "";
   document.getElementById("admHabitacionesNum").value = p.distribucion?.habitaciones || "3 Hab con A/A";
   document.getElementById("admBanosNum").value = p.distribucion?.banos || "2 Baños";
   document.getElementById("admCamasDetalle").value = p.distribucion?.camas || "4 Matrimoniales + 2 Individuales";
@@ -1791,7 +1943,7 @@ function ltEditarPropiedadAdmin(id) {
   document.getElementById("admReglas").value = (p.reglas || []).join("\n");
   document.getElementById("admHabitaciones").value = (p.habitaciones || []).map(h => `${h.nombre}|${h.precio}|${h.detalle || ""}`).join("\n");
   ltBorradorFotos = (p.galeria || []).slice();
-  document.getElementById("admAvifThumbs").innerHTML = ltBorradorFotos.map(u => `<div class="avif-thumb"><img src="${u}" /><div>Cargada</div></div>`).join("");
+  ltRenderThumbsBorrador();
   document.getElementById("admAvifStatus").textContent = `${ltBorradorFotos.length} foto(s) actuales.`;
   ltRenderAdminLista();
 }
