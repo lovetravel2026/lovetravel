@@ -162,6 +162,12 @@ body {
 .guide-card h3 { font-size: 16px; color: var(--navy); }
 .guide-card p { font-size: 13px; color: var(--muted); }
 
+.demo-focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(232, 119, 85, 0.22);
+  background: #fffaf8 !important;
+}
+
 .hero {
   position: relative;
   min-height: 320px;
@@ -477,8 +483,6 @@ body {
   background: #fffaf8;
 }
 .room-card img { width: 118px; height: 82px; object-fit: cover; border-radius: 10px; }
-.room-thumbs-3 { display: flex; gap: 5px; margin-top: 6px; }
-.room-thumbs-3 img { width: 34px; height: 24px; border-radius: 5px; object-fit: cover; border: 1px solid var(--border); }
 
 .quote-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 12px; display: grid; gap: 8px; }
 .quote-row { display: flex; justify-content: space-between; gap: 8px; }
@@ -695,6 +699,26 @@ body {
           <p>Una vez verificado el pago, te enviamos el recibo oficial de tu reserva junto con la ubicación exacta y las condiciones de estadía para tu conformidad.</p>
         </article>
       </div>
+
+      <section class="form-box" style="margin-top:24px;position:relative;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:16px;color:var(--navy);">Simulación en vivo: cómo buscar y cotizar</h3>
+            <span id="demoPasoTexto" style="font-size:12px;color:var(--muted);">Pulsa "Reproducir demo" para ver el llenado campo a campo.</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="ltIniciarDemoReserva()">Reproducir demo</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ltDetenerDemoReserva()">Detener</button>
+          </div>
+        </div>
+        <div class="form-row-3" style="margin-top:10px;">
+          <div class="field"><label>Ubicación</label><input id="demoUbicacion" readonly placeholder="La Guaira / Camurí Grande" /></div>
+          <div class="field"><label>Presupuesto (USD)</label><input id="demoPresupuesto" readonly placeholder="300" /></div>
+          <div class="field"><label>Nombre y WhatsApp</label><input id="demoContacto" readonly placeholder="Kevin · +58 4141234567" /></div>
+        </div>
+        <div id="demoWaPreview" class="quote-box" style="margin-top:8px;white-space:pre-line;"></div>
+      </section>
+
       <div style="margin-top:24px;text-align:center;">
         <button type="button" class="btn btn-primary" onclick="ltCambiarVista('viewInicio', document.querySelector('#mainNavLinks a[data-view=viewInicio]'))">Ir al catálogo para cotizar</button>
       </div>
@@ -753,7 +777,7 @@ body {
 
   <a
     class="fab-btn fab-wa"
-    href="https://wa.me/584241953260?text=Vengo%20desde%20tu%20portal%20de%20lovetravel.lat%2C%20quer%C3%ADa%20comunicarme%20contigo."
+    href="https://wa.me/584241953260?text=Hola%2C%20estuve%20revisando%20lovetravel.lat%20y%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20sobre%20sus%20alojamientos."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escribir por WhatsApp"
@@ -834,14 +858,29 @@ body {
               <option value="USD">Divisas / Binance USDT (1:1)</option>
             </select>
           </div>
+          <div class="field">
+            <label for="cotNombre">Tu nombre (obligatorio)</label>
+            <input id="cotNombre" type="text" placeholder="Ej: José Pérez" />
+          </div>
           <div class="form-row">
             <div class="field">
-              <label for="cotNombre">Tu nombre (obligatorio)</label>
-              <input id="cotNombre" type="text" placeholder="Ej: José Pérez" />
+              <label for="cotPais">País (código)</label>
+              <select id="cotPais" onchange="ltOnChangePaisCot()">
+                <option value="58" data-max="10" selected>🇻🇪 Venezuela (+58)</option>
+                <option value="57" data-max="10">🇨🇴 Colombia (+57)</option>
+                <option value="34" data-max="9">🇪🇸 España (+34)</option>
+                <option value="1" data-max="10">🇺🇸/🇨🇦 EE.UU. / Canadá (+1)</option>
+                <option value="52" data-max="10">🇲🇽 México (+52)</option>
+                <option value="54" data-max="10">🇦🇷 Argentina (+54)</option>
+                <option value="56" data-max="9">🇨🇱 Chile (+56)</option>
+                <option value="51" data-max="9">🇵🇪 Perú (+51)</option>
+                <option value="593" data-max="9">🇪🇨 Ecuador (+593)</option>
+                <option value="507" data-max="8">🇵🇦 Panamá (+507)</option>
+              </select>
             </div>
             <div class="field">
-              <label for="cotWhatsApp">Tu WhatsApp (obligatorio)</label>
-              <input id="cotWhatsApp" type="tel" placeholder="Ej: 04141234567" />
+              <label for="cotWhatsApp">Tu WhatsApp (<span id="cotTelMaxHint">máx. 10 dígitos</span>)</label>
+              <input id="cotWhatsApp" type="tel" inputmode="numeric" placeholder="Ej: 4141234567" oninput="ltSanitizarTelCot()" />
             </div>
           </div>
           <div id="cotResultado"></div>
@@ -1138,6 +1177,19 @@ const LT_VENTANA_DIAS = 40;
 const LT_MAX_FOTOS_TIRAS = 3;
 const LT_MAX_FOTOS_CARRUSEL = 20;
 
+const LT_PAISES_TEL = {
+  "58":  { max: 10, label: "Venezuela (+58)" },
+  "57":  { max: 10, label: "Colombia (+57)" },
+  "34":  { max: 9,  label: "España (+34)" },
+  "1":   { max: 10, label: "EE.UU. / Canadá (+1)" },
+  "52":  { max: 10, label: "México (+52)" },
+  "54":  { max: 10, label: "Argentina (+54)" },
+  "56":  { max: 9,  label: "Chile (+56)" },
+  "51":  { max: 9,  label: "Perú (+51)" },
+  "593": { max: 9,  label: "Ecuador (+593)" },
+  "507": { max: 8,  label: "Panamá (+507)" }
+};
+
 const LT_COMODIDADES_BASE = [
   "Piscina",
   "Área de parrillera",
@@ -1308,6 +1360,7 @@ let ltZoomScrolling = false;
 let ltZoomScrollTimer = null;
 let ltAdminLockTimer = null;
 let ltVistaTimer = null;
+let ltDemoTimers = [];
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -1344,6 +1397,85 @@ function ltCambiarVista(viewId, linkEl) {
     requestAnimationFrame(() => {
       destino.classList.remove("enter-from-right");
       destino.classList.add("active");
+    });
+  });
+}
+
+/* Teléfono internacional con límite por país */
+function ltOnChangePaisCot() {
+  const cod = document.getElementById("cotPais")?.value || "58";
+  const cfg = LT_PAISES_TEL[cod] || { max: 10 };
+  const hint = document.getElementById("cotTelMaxHint");
+  if (hint) hint.textContent = `máx. ${cfg.max} dígitos`;
+  ltSanitizarTelCot();
+}
+
+function ltSanitizarTelCot() {
+  const cod = document.getElementById("cotPais")?.value || "58";
+  const cfg = LT_PAISES_TEL[cod] || { max: 10 };
+  const inp = document.getElementById("cotWhatsApp");
+  if (!inp) return;
+  let digits = inp.value.replace(/\D/g, "");
+  if (cod === "58" && digits.startsWith("0")) digits = digits.slice(1);
+  inp.value = digits.slice(0, cfg.max);
+}
+
+/* Demo animada en "Cómo reservar" */
+function ltDetenerDemoReserva() {
+  ltDemoTimers.forEach(t => clearTimeout(t));
+  ltDemoTimers = [];
+  ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("demo-focus");
+  });
+}
+
+function ltEscribirSimulado(elId, texto, cb) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
+    const node = document.getElementById(id);
+    if (node) node.classList.toggle("demo-focus", id === elId);
+  });
+  el.value = "";
+  let i = 0;
+  const step = () => {
+    if (i <= texto.length) {
+      el.value = texto.slice(0, i++);
+      ltDemoTimers.push(setTimeout(step, 45));
+    } else if (cb) {
+      ltDemoTimers.push(setTimeout(cb, 260));
+    }
+  };
+  step();
+}
+
+function ltIniciarDemoReserva() {
+  ltDetenerDemoReserva();
+  const paso = document.getElementById("demoPasoTexto");
+  const prev = document.getElementById("demoWaPreview");
+  if (prev) prev.textContent = "";
+  if (paso) paso.textContent = "1/4 Eligiendo ubicación en el buscador...";
+  ltEscribirSimulado("demoUbicacion", "La Guaira · Camurí Grande", () => {
+    if (paso) paso.textContent = "2/4 Ajustando presupuesto aproximado...";
+    ltEscribirSimulado("demoPresupuesto", "300", () => {
+      if (paso) paso.textContent = "3/4 Completando nombre y WhatsApp (+58)...";
+      ltEscribirSimulado("demoContacto", "Kevin · +58 4141234567", () => {
+        ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove("demo-focus");
+        });
+        if (paso) paso.textContent = "4/4 ¡Listo! Así recibe el equipo tu cotización para escribirte por WhatsApp:";
+        if (prev) {
+          prev.textContent =
+            "Hola Kevin, te escribimos de lovetravel.lat por tu cotización:\n" +
+            "• Proveedor: Villa Tutti\n" +
+            "• Personas: 10\n" +
+            "• Estadía: 3 día(s) · 23/12/2026 (8:00 AM) al 25/12/2026 (4:00 PM)\n" +
+            "• Método de pago: Pago Móvil (Tasa Euro BCV)\n" +
+            "• Total $290.00 (Reserva $50.00)";
+        }
+      });
     });
   });
 }
@@ -1672,6 +1804,11 @@ function ltAbrirModalAdmin() {
   if (!document.querySelector("#admPlanesRows .plan-row-card")) ltRenderPlanesEditor([{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 }]);
   if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[0].habitaciones);
   ltToggleSeccionHabitacionesAdmin();
+  if (document.getElementById("adminPanelBox")?.style.display === "block") {
+    ltRenderCotizacionesAdmin();
+    ltRenderFacturacionAdmin();
+    ltRenderDocumentosAdmin();
+  }
 }
 function ltCerrarModalAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
 function ltAutocompletarClaveTemp(el) { if (el && !el.disabled && !el.value) el.value = LT_ADMIN_KEY_TEMP; }
@@ -2012,7 +2149,12 @@ function ltAplicarFiltros() {
   ltRenderCatalogo(filtradas, presupuestoMax);
 }
 
-function ltDiasRangoSeleccionado() { if (!ltFechaInicio) return 0; return Math.max(1, Math.round(((ltFechaFin || ltFechaInicio).getTime() - ltFechaInicio.getTime()) / 86400000) + 1); }
+function ltDiasRangoSeleccionado() {
+  if (!ltFechaInicio) return 0;
+  const fin = ltFechaFin || ltFechaInicio;
+  return Math.max(1, Math.round((fin.getTime() - ltFechaInicio.getTime()) / 86400000) + 1);
+}
+
 function ltObtenerHabitacionActual() { return ltPropActual?.habitaciones?.find(h => h.id === ltHabActualId) || ltPropActual?.habitaciones?.[0] || null; }
 function ltObtenerPaquetesActivos() { const hab = ltPropActual?.tipo === "posada" ? ltObtenerHabitacionActual() : null; if (hab?.planes?.length) return hab.planes; if (ltPropActual?.paquetes?.length) return ltPropActual.paquetes; return [{ label: "Por noche", precioUsd: hab?.precio || ltPropActual?.precioNoche || 80, noches: 1 }]; }
 function ltPoblarSelectorPaquetes(preserveValue) { const s = document.getElementById("cotPaquete"); if (!s || !ltPropActual) return; const paqs = ltObtenerPaquetesActivos(); const prev = preserveValue ? s.value : ""; s.innerHTML = paqs.map((q, i) => `<option value="${i}">${q.label} — $${q.precioUsd}</option>`).join("") + `<option value="ASESOR">Más de 3 días (A cotizar por asesor)</option>`; if (prev && Array.from(s.options).some(o => o.value === prev)) s.value = prev; }
@@ -2078,8 +2220,15 @@ function ltAbrirModal(id) {
   ltPropActual = ltPropiedades.find(p => p.id === id); if (!ltPropActual) return;
   ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null; ltModalFotoIdx = 0;
   const hoy = ltHoyStart();
-  ltFechaInicio = (ltFiltroCheckin && ltEnVentana40Dias(ltFiltroCheckin)) ? new Date(ltFiltroCheckin.getTime()) : new Date(hoy.getTime() + 86400000);
-  ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout)) ? new Date(ltFiltroCheckout.getTime()) : new Date(hoy.getTime() + 3 * 86400000);
+  if (ltFiltroCheckin && ltEnVentana40Dias(ltFiltroCheckin)) {
+    ltFechaInicio = new Date(ltFiltroCheckin.getTime());
+    ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout) && ltFiltroCheckout >= ltFechaInicio)
+      ? new Date(ltFiltroCheckout.getTime())
+      : new Date(ltFechaInicio.getTime());
+  } else {
+    ltFechaInicio = new Date(hoy.getTime() + 86400000);
+    ltFechaFin = new Date(hoy.getTime() + 3 * 86400000);
+  }
   ltFechaHover = null;
   document.getElementById("modalBreadcrumb").textContent = `Inicio > ${ltPropActual.estado || "La Guaira"} > ${ltPropActual.municipio || "Vargas"} > ${ltPropActual.zona} > ${ltPropActual.nombre}`;
   document.getElementById("modalTitle").textContent = ltPropActual.nombre;
@@ -2087,6 +2236,7 @@ function ltAbrirModal(id) {
   document.getElementById("modalSubtitle").innerHTML = `${ltPropActual.ubicacion}${mapLink} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
   document.getElementById("cotMsg").textContent = "";
   document.getElementById("cotConflictBox").classList.remove("open");
+  ltOnChangePaisCot();
   ltRenderModalGaleria3();
   document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
   ltActualizarUiTasaEuro();
@@ -2133,28 +2283,113 @@ function ltPickFecha(iso, estado) {
 }
 
 async function ltEnviarSolicitudCotizacion() {
-  const nombre = document.getElementById("cotNombre").value.trim(); const wa = document.getElementById("cotWhatsApp").value.trim(); const msgEl = document.getElementById("cotMsg");
-  if (!nombre || !wa) { msgEl.textContent = "Completa tu nombre y WhatsApp."; return; }
+  const nombre = document.getElementById("cotNombre").value.trim();
+  const codPais = document.getElementById("cotPais")?.value || "58";
+  const cfgPais = LT_PAISES_TEL[codPais] || { max: 10 };
+  ltSanitizarTelCot();
+  const waLocal = document.getElementById("cotWhatsApp").value.trim();
+  const msgEl = document.getElementById("cotMsg");
+  if (!nombre || !waLocal) { msgEl.textContent = "Completa tu nombre y WhatsApp."; return; }
+  if (waLocal.length < Math.min(8, cfgPais.max)) { msgEl.textContent = `Ingresa un número válido para +${codPais}.`; return; }
   if (!ltFechaInicio) { msgEl.textContent = "Selecciona fechas."; return; }
   const finEfectivo = ltFechaFin || ltFechaInicio;
   const c = ltCalcularCotizacion(ltPropActual);
-  const nueva = { id: "COT-" + Date.now(), fecha: new Date().toLocaleString("es-VE"), nombre, whatsapp: wa.replace(/[^\d]/g, ""), whatsappOriginal: wa, propiedadId: ltPropActual.id, propiedadNombre: ltPropActual.nombre, habitacionId: ltHabActualId || "", habitacionNombre: c.habitacionNombre || "", ubicacionUrl: ltPropActual.ubicacionUrl || "", checkin: ltIsoLocal(ltFechaInicio), checkout: ltIsoLocal(finEfectivo), checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"), checkoutLabel: finEfectivo.toLocaleDateString("es-VE"), dias: c.dias, aCotizarAsesor: c.aCotizarAsesor, paquete: c.paq.label, huespedes: c.huespedes, tasaKey: c.pagoNombre, tasaVal: c.tasaVal, totalUsd: c.totalUsd, reservaUsd: c.reservaUsd, saldoUsd: c.saldoUsd, refTotal: c.refTotal, facturaRef: "", estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "HOLD" };
+  const waFull = `${codPais}${waLocal}`;
+  const nueva = {
+    id: "COT-" + Date.now(),
+    fecha: new Date().toLocaleString("es-VE"),
+    nombre,
+    codigoPais: codPais,
+    whatsapp: waFull,
+    whatsappOriginal: `+${codPais} ${waLocal}`,
+    propiedadId: ltPropActual.id,
+    propiedadNombre: ltPropActual.nombre,
+    habitacionId: ltHabActualId || "",
+    habitacionNombre: c.habitacionNombre || "",
+    ubicacionUrl: ltPropActual.ubicacionUrl || "",
+    horarioEntrada: ltPropActual.horarioEntrada || "2:00 PM",
+    horarioSalida: ltPropActual.horarioSalida || "12:00 PM",
+    checkin: ltIsoLocal(ltFechaInicio),
+    checkout: ltIsoLocal(finEfectivo),
+    checkinLabel: ltFechaInicio.toLocaleDateString("es-VE"),
+    checkoutLabel: finEfectivo.toLocaleDateString("es-VE"),
+    dias: c.dias,
+    aCotizarAsesor: c.aCotizarAsesor,
+    paquete: c.paq.label,
+    huespedes: c.huespedes,
+    tasaKey: c.pagoNombre,
+    tasaVal: c.tasaVal,
+    totalUsd: c.totalUsd,
+    reservaUsd: c.reservaUsd,
+    saldoUsd: c.saldoUsd,
+    refTotal: c.refTotal,
+    facturaRef: "",
+    estado: c.aCotizarAsesor ? "Por cotizar (Asesor)" : "HOLD"
+  };
   try {
     const res = await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "registrarCotizacion", cotizacion: nueva }) });
     const data = await res.json();
     if (data?.ok === false && data.error_code === "FECHA_OCUPADA_RECIENTE") { const box = document.getElementById("cotConflictBox"); box.textContent = data.error; box.classList.add("open"); await ltSincronizarBloqueosRemotos(ltPropActual.id); return; }
   } catch (_) {}
-  ltCotizaciones.unshift(nueva); ltGuardarCotizaciones(); await ltSincronizarBloqueosRemotos(ltPropActual.id);
-  alert(`¡Solicitud enviada! ${nombre}, recibimos tu cotización para ${ltPropActual.nombre}.`);
-  document.getElementById("cotNombre").value = ""; document.getElementById("cotWhatsApp").value = ""; ltCerrarModal();
+  ltCotizaciones.unshift(nueva);
+  ltGuardarCotizaciones();
+  ltRenderCotizacionesAdmin();
+  ltRenderFacturacionAdmin();
+  ltRenderDocumentosAdmin();
+  await ltSincronizarBloqueosRemotos(ltPropActual.id);
+  alert(`¡Solicitud enviada! ${nombre}, recibimos tu cotización para ${ltPropActual.nombre} (${c.dias} día(s)).`);
+  document.getElementById("cotNombre").value = "";
+  document.getElementById("cotWhatsApp").value = "";
+  ltCerrarModal();
 }
 
-function ltLinkWhatsAppCotizacion(c) { let tel = (c.whatsapp || "").replace(/[^\d]/g, ""); if (tel.startsWith("0")) tel = "58" + tel.slice(1); else if (tel.length === 10 && !tel.startsWith("58")) tel = "58" + tel; return `https://wa.me/${tel}?text=${encodeURIComponent(`Hola ${c.nombre}, te escribimos de lovetravel.lat por tu cotización de ${c.propiedadNombre} (${c.checkinLabel || c.checkin} al ${c.checkoutLabel || c.checkout}).`)}`; }
-function ltRenderCotizacionesAdmin() { const box = document.getElementById("admListaCotizaciones"); box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div><strong>${c.nombre}</strong> · ${c.propiedadNombre}<div style="font-size:11px;color:var(--muted);">${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout}</div></div><div class="admin-item-actions"><a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
+function ltLinkWhatsAppCotizacion(c) {
+  const cod = String(c.codigoPais || "58").replace(/\D/g, "") || "58";
+  const maxDig = (LT_PAISES_TEL[cod] || { max: 10 }).max;
+  let local = String(c.whatsapp || "").replace(/\D/g, "");
+  if (local.startsWith(cod) && local.length > maxDig) local = local.slice(cod.length);
+  if (cod === "58" && local.startsWith("0")) local = local.slice(1);
+  local = local.slice(-maxDig);
+  const tel = `${cod}${local}`;
+
+  const fIni = c.checkinLabel || c.checkin;
+  const fFin = c.checkoutLabel || c.checkout;
+  const prop = ltPropiedades.find(p => p.id === c.propiedadId);
+  const hIn = c.horarioEntrada || prop?.horarioEntrada || "2:00 PM";
+  const hOut = c.horarioSalida || prop?.horarioSalida || "12:00 PM";
+  const dias = c.dias || 1;
+  const proveedor = c.propiedadNombre || prop?.nombre || "Propiedad";
+  const metodo = c.tasaKey || "Por confirmar";
+  const personas = c.huespedes || 1;
+  const monto = c.aCotizarAsesor
+    ? "Plan extendido (por cotizar por asesor)"
+    : `Total $${Number(c.totalUsd || 0).toFixed(2)} (Reserva $${Number(c.reservaUsd || 0).toFixed(2)})`;
+  const mapUrl = c.ubicacionUrl || prop?.ubicacionUrl || "";
+
+  const texto = [
+    `Hola ${c.nombre}, te escribimos de lovetravel.lat por tu cotización:`,
+    `• Proveedor: ${proveedor}${c.habitacionNombre ? " (" + c.habitacionNombre + ")" : ""}`,
+    `• Personas: ${personas}`,
+    `• Estadía: ${dias} día(s) · ${fIni} (${hIn}) al ${fFin} (${hOut})`,
+    `• Método de pago: ${metodo}`,
+    `• ${monto}`,
+    mapUrl ? `• Ubicación: ${mapUrl}` : ""
+  ].filter(Boolean).join("\n");
+
+  return `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`;
+}
+
+function ltRenderCotizacionesAdmin() {
+  const box = document.getElementById("admListaCotizaciones");
+  if (!box) return;
+  box.innerHTML = ltCotizaciones.length
+    ? ltCotizaciones.map(c => `<div class="admin-item"><div><strong>${c.nombre}</strong> · ${c.propiedadNombre}<div style="font-size:11px;color:var(--muted);">${c.dias || 1} día(s) · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes || 1} pers. · ${c.tasaKey || ""}</div></div><div class="admin-item-actions"><a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button></div></div>`).join("")
+    : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`;
+}
 function ltEliminarCotizacion(id) { ltCotizaciones = ltCotizaciones.filter(c => c.id !== id); ltGuardarCotizaciones(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin(); }
-function ltRenderFacturacionAdmin() { const box = document.getElementById("admListaFacturacion"); box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div style="flex:1;"><strong>${c.nombre}</strong> — ${c.propiedadNombre}<div style="margin-top:6px;display:flex;gap:6px;"><input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° factura" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;" /><button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button></div></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
+function ltRenderFacturacionAdmin() { const box = document.getElementById("admListaFacturacion"); if (!box) return; box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div style="flex:1;"><strong>${c.nombre}</strong> — ${c.propiedadNombre}<div style="margin-top:6px;display:flex;gap:6px;"><input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° factura" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;" /><button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button></div></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
 function ltGuardarFactura(id) { const item = ltCotizaciones.find(c => c.id === id); if (!item) return; item.facturaRef = (document.getElementById(`fac_${id}`)?.value || "").trim(); ltGuardarCotizaciones(); alert("Factura guardada."); }
-function ltRenderDocumentosAdmin() { const sel = document.getElementById("docClienteSel"); sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`; const list = document.getElementById("admListaDocumentos"); list.innerHTML = ltDocumentos.length ? ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}</div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin documentos.</div>`; }
+function ltRenderDocumentosAdmin() { const sel = document.getElementById("docClienteSel"); if (!sel) return; sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`; const list = document.getElementById("admListaDocumentos"); if (!list) return; list.innerHTML = ltDocumentos.length ? ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}</div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin documentos.</div>`; }
 function ltGuardarDocumentoCliente() { const cotId = document.getElementById("docClienteSel").value; const file = document.getElementById("docFileInput").files?.[0]; if (!cotId || !file) return; const cot = ltCotizaciones.find(c => c.id === cotId); const rd = new FileReader(); rd.onload = () => { ltDocumentos.unshift({ id: "DOC-" + Date.now(), cotId, cliente: cot ? cot.nombre : "Cliente", archivo: file.name, dataUrl: rd.result }); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }; rd.readAsDataURL(file); }
 function ltEliminarDoc(id) { ltDocumentos = ltDocumentos.filter(d => d.id !== id); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }
 
