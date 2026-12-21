@@ -324,6 +324,35 @@ body {
 .footer-bar { background: #fff; border-top: 1px solid var(--border); padding: 18px 20px; text-align: center; font-size: 12px; color: var(--muted); }
 .footer-bar strong { color: var(--navy); }
 
+/* Botones flotantes WhatsApp y TikTok */
+.floating-social {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 90;
+}
+.fab-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.fab-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.32);
+}
+.fab-btn svg { width: 26px; height: 26px; display: block; }
+.fab-wa { background: #25d366; }
+.fab-tt { background: #111827; border: 1px solid rgba(255, 255, 255, 0.18); }
+
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
   display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
@@ -519,6 +548,9 @@ body {
   .grid { grid-template-columns: 1fr; }
   .gallery-strip-3 { grid-template-columns: repeat(3, 1fr); }
   .months-grid, .form-row, .form-row-3, .plan-row-card, .room-plan-row { grid-template-columns: 1fr; }
+  .floating-social { right: 14px; bottom: 14px; gap: 10px; }
+  .fab-btn { width: 48px; height: 48px; }
+  .fab-btn svg { width: 24px; height: 24px; }
 }
 </style>
 </head>
@@ -703,6 +735,35 @@ body {
 <footer class="footer-bar">
   <strong>lovetravel.lat</strong> · Casas y posadas en Venezuela · Pago Móvil (Tasa Euro BCV), Divisas y Binance (USDT).
 </footer>
+
+<!-- Botones flotantes TikTok y WhatsApp -->
+<div class="floating-social" aria-label="Redes y contacto">
+  <a
+    class="fab-btn fab-tt"
+    href="https://www.tiktok.com/@lovetravel.lat?_r=1&_t=ZS-9COkLb0pFO1"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Ver contenido en TikTok"
+    title="Síguenos en TikTok"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.9a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.16 6.34 6.34 0 0 0 9.34 21.5a6.34 6.34 0 0 0 6.34-6.34V8.81a8.26 8.26 0 0 0 4.82 1.54V6.9a4.8 4.8 0 0 1-.91-.21Z"/>
+    </svg>
+  </a>
+
+  <a
+    class="fab-btn fab-wa"
+    href="https://wa.me/584241953260?text=Vengo%20desde%20tu%20portal%20de%20lovetravel.lat%2C%20quer%C3%ADa%20comunicarme%20contigo."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp"
+    title="Escríbenos por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2a9.94 9.94 0 0 0-8.46 15.16L2 22l4.98-1.53A9.94 9.94 0 1 0 12.04 2Zm0 18.18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.96.91.93-2.88-.2-.3a8.21 8.21 0 1 1 6.71 3.59Zm4.51-6.15c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.64.8-.78.97-.29.18-.53.06a6.72 6.72 0 0 1-1.98-1.22 7.42 7.42 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5s.25-.29.37-.43.16-.25.25-.41.04-.31-.02-.43-.55-1.33-.76-1.82-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.82 4.82 0 0 0 1 2.55 11.02 11.02 0 0 0 4.22 3.73c.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18s.2-1.08.14-1.18-.22-.16-.47-.28Z"/>
+    </svg>
+  </a>
+</div>
 
 <!-- ZOOM / CARRUSEL INSTAGRAM LIMPIO (SIN BOTÓN ZOOM 2x NI COTIZAR) -->
 <div class="modal-backdrop" id="zoomBackdrop" style="z-index:160;" onclick="if(event.target === this) ltCerrarZoom()">
