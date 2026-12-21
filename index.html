@@ -524,6 +524,62 @@ body {
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 .token-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 10px 12px; border-radius: 10px; font-size: 12px; }
 
+/* Estilos Recibos LT 2.V.KS (LOVE TRAVEL) integrados en Facturación */
+.lt-rec-sheet {
+  position: relative;
+  background: #fff;
+  border: 1px solid #2A222D;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.lt-rec-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #D1007F;
+  opacity: 0.12;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+  z-index: 0;
+}
+.lt-rec-watermark small { display: block; font-size: 16px; letter-spacing: 4px; color: #F07B16; }
+.lt-rec-content { position: relative; z-index: 1; }
+.lt-rec-header {
+  background: #F8F1F4;
+  border: 1px solid #2A222D;
+  border-top: 4px solid #D1007F;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lt-rec-badge {
+  border: 2px solid #D1007F;
+  color: #D1007F;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+}
+table.lt-rec-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
+table.lt-rec-table th, table.lt-rec-table td { border: 1px solid #2A222D; padding: 5px 7px; vertical-align: middle; }
+table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: center; }
+.lt-rec-num { color: #C62828; font-family: "Courier New", monospace; font-weight: 800; font-size: 14px; text-align: center; }
+.lt-rec-box { border: 1px solid #2A222D; padding: 7px 9px; font-size: 10.5px; line-height: 1.4; margin-bottom: 7px; background: rgba(255,255,255,0.85); }
+.lt-rec-paid { background: #EBF8F1; font-weight: 700; }
+.lt-rec-pending { background: #FFF6E5; font-weight: 700; }
+.lt-rec-srv-row { background: #FAF6F8; border: 1px solid #E5DAE0; border-radius: 10px; padding: 8px; display: grid; gap: 6px; }
+.lt-rec-srv-grid { display: grid; grid-template-columns: 1.2fr 0.6fr 0.9fr auto; gap: 6px; align-items: end; }
+
 @media (max-width: 1120px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
   .search-bar { grid-template-columns: repeat(2, 1fr); border-radius: 18px; }
@@ -533,7 +589,7 @@ body {
 @media (max-width: 680px) {
   .search-bar { grid-template-columns: 1fr; border-radius: 18px; }
   .grid { grid-template-columns: 1fr; }
-  .months-grid, .form-row, .form-row-3, .plan-row-card, .room-plan-row { grid-template-columns: 1fr; }
+  .months-grid, .form-row, .form-row-3, .plan-row-card, .room-plan-row, .lt-rec-srv-grid { grid-template-columns: 1fr; }
   .floating-social { right: 14px; bottom: 14px; gap: 10px; }
   .fab-btn { width: 48px; height: 48px; }
   .fab-btn svg { width: 24px; height: 24px; }
@@ -1186,8 +1242,78 @@ body {
 
       <div id="tabFacturacion" class="tab-pane">
         <div class="form-box">
-          <h3 style="font-size:15px;">Facturación y Referencias</h3>
+          <h3 style="font-size:15px;">Facturación y Recibos de Abono (LOVE TRAVEL)</h3>
           <div id="admListaFacturacion" style="display:grid;gap:10px;"></div>
+        </div>
+
+        <div id="reciboEditorBox" class="form-box" style="display:none;margin-top:14px;background:#FCF9FA;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h3 style="font-size:16px;color:#A00061;">Recibo de Abono · <span id="recEdTitulo"></span></h3>
+              <span style="font-size:11px;color:var(--muted);">LOVE TRAVEL · RIF J-507463699 · Vista previa en vivo y guardado en Google Drive</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-wa btn-sm" onclick="ltEnviarReciboWhatsApp()">WhatsApp</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="ltImprimirReciboPreview()">Imprimir / PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ltGenerarYGuardarReciboDrive()">Guardar en Drive</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('reciboEditorBox').style.display='none'">Cerrar</button>
+            </div>
+          </div>
+
+          <div class="modal-grid" style="margin-top:10px;">
+            <div style="display:grid;gap:8px;">
+              <input type="hidden" id="recCotId" />
+              <div class="form-row">
+                <div class="field"><label for="recNum">N.º Comprobante</label><input id="recNum" type="number" min="1" value="1" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field"><label for="recFecha">Fecha de emisión</label><input id="recFecha" type="date" oninput="ltActualizarVistaRecibo()" /></div>
+              </div>
+              <div class="field"><label for="recCliente">Nombre del cliente *</label><input id="recCliente" type="text" oninput="ltActualizarVistaRecibo()" /></div>
+              <div class="form-row">
+                <div class="field"><label for="recRif">RIF o Cédula</label><input id="recRif" type="text" placeholder="V-20.749.523" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field"><label for="recTel">Teléfono</label><input id="recTel" type="text" oninput="ltActualizarVistaRecibo()" /></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="recEntrada">Entrada (texto / fecha y hora)</label><input id="recEntrada" type="text" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field"><label for="recSalida">Salida (texto / fecha y hora)</label><input id="recSalida" type="text" oninput="ltActualizarVistaRecibo()" /></div>
+              </div>
+
+              <div class="field">
+                <label>Servicios Incluidos</label>
+                <div id="recServiciosList" style="display:grid;gap:6px;"></div>
+                <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;width:100%;" onclick="ltAgregarServicioRecibo()">+ Agregar servicio</button>
+              </div>
+
+              <div class="form-row">
+                <div class="field"><label for="recAbono">Abono recibido ($)</label><input id="recAbono" type="number" step="0.01" min="0" value="0" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field">
+                  <label for="recMetodo">Método de pago</label>
+                  <select id="recMetodo" onchange="ltOnChangeMetodoRecibo()">
+                    <option>Efectivo Divisas</option>
+                    <option>Zelle</option>
+                    <option>Pago Móvil</option>
+                    <option>Transferencia</option>
+                    <option>Binance</option>
+                    <option>Mixto</option>
+                  </select>
+                </div>
+              </div>
+
+              <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--navy);">
+                <input id="recCalcBs" type="checkbox" style="width:auto;" onchange="ltActualizarVistaRecibo()" />
+                Calcular abono en Bs. (Abono × Tasa Euro BCV)
+              </label>
+
+              <div class="form-row">
+                <div class="field"><label for="recTasaBcv">Tasa Euro BCV (Bs.)</label><input id="recTasaBcv" type="number" step="0.01" min="0" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field"><label for="recRef">N.º de referencia bancaria</label><input id="recRef" type="text" placeholder="Ej. 420358" oninput="ltActualizarVistaRecibo()" /></div>
+              </div>
+
+              <div class="field"><label for="recObs">Observaciones adicionales (opcional)</label><textarea id="recObs" oninput="ltActualizarVistaRecibo()"></textarea></div>
+              <div id="recStatus" style="font-size:12px;color:var(--muted);font-weight:600;"></div>
+            </div>
+
+            <div class="lt-rec-sheet" id="ltReciboPreviewBox"></div>
+          </div>
         </div>
       </div>
 
@@ -1206,7 +1332,7 @@ body {
   </div>
 </div>
 <script>
-const LT_API_URL = "https://script.google.com/macros/s/AKfycbzMvWdb-rEnN-e9h5Enw_781hfiGdfPU2yQEpPz16gPSMHD3ylZ_8xyQhDeC6as3vFyaA/exec";
+const LT_API_URL = "https://script.google.com/macros/s/AKfycbw1fINV1F3rENQCSUOJYoe-F3Z9dPvSlKj260gGMGFSJbaH4G-4EjpyEQiR1KmiuVs6TQ/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
 const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
 const LT_DOCS_KEY = "LOVETRAVEL_DOCUMENTOS_V1";
@@ -1407,6 +1533,14 @@ let ltZoomScrollTimer = null;
 let ltAdminLockTimer = null;
 let ltVistaTimer = null;
 let ltDemoTimers = [];
+
+const LT_REC_CONFIG = {
+  agencyName: "LOVE TRAVEL",
+  agencySubtitle: "Agencia de Viajes y Turismo",
+  agencyRif: "J-507463699",
+  fixedTerms: "(LOS MONTOS DE RESERVACIÓN NO TIENEN REINTEGRO, NI DEVOLUCIÓN, UNA VEZ EMITIDA LA FICHA DE RESERVA). En caso de que el cliente no pueda asistir a la fecha acordada pierde la totalidad del monto abonado."
+};
+let ltRecServicios = [];
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -2440,8 +2574,289 @@ function ltRenderCotizacionesAdmin() {
     : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`;
 }
 function ltEliminarCotizacion(id) { ltCotizaciones = ltCotizaciones.filter(c => c.id !== id); ltGuardarCotizaciones(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin(); }
-function ltRenderFacturacionAdmin() { const box = document.getElementById("admListaFacturacion"); if (!box) return; box.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<div class="admin-item"><div style="flex:1;"><strong>${c.nombre}</strong> — ${c.propiedadNombre}<div style="margin-top:6px;display:flex;gap:6px;"><input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° factura" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;" /><button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar</button></div></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`; }
-function ltGuardarFactura(id) { const item = ltCotizaciones.find(c => c.id === id); if (!item) return; item.facturaRef = (document.getElementById(`fac_${id}`)?.value || "").trim(); ltGuardarCotizaciones(); alert("Factura guardada."); }
+function ltGuardarFactura(id) { const item = ltCotizaciones.find(c => c.id === id); if (!item) return; item.facturaRef = (document.getElementById(`fac_${id}`)?.value || "").trim(); ltGuardarCotizaciones(); alert("Referencia guardada."); }
+
+/* Motor Recibos LT 2.V.KS (LOVE TRAVEL) */
+function ltFmtNumVe(n) { return (isNaN(n) ? 0 : n).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function ltFmtUsdRec(n) { return "$" + ltFmtNumVe(n); }
+function ltFmtBsRec(n) { return "Bs. " + ltFmtNumVe(n); }
+function ltPadRec(n) { return String(Math.max(1, parseInt(n || 1, 10))).padStart(3, "0"); }
+function ltFmtFechaCortaRec(iso) { if (!iso) return "—"; const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; }
+
+function ltNumeroALetras(monto) {
+  const centsTotal = Math.round(Math.max(0, monto) * 100);
+  const dolares = Math.floor(centsTotal / 100);
+  const centavos = centsTotal % 100;
+  const units = ["","UN","DOS","TRES","CUATRO","CINCO","SEIS","SIETE","OCHO","NUEVE","DIEZ","ONCE","DOCE","TRECE","CATORCE","QUINCE","DIECISÉIS","DIECISIETE","DIECIOCHO","DIECINUEVE","VEINTE","VEINTIÚN","VEINTIDÓS","VEINTITRÉS","VEINTICUATRO","VEINTICINCO","VEINTISÉIS","VEINTISIETE","VEINTIOCHO","VEINTINUEVE"];
+  const tens = ["","","","TREINTA","CUARENTA","CINCUENTA","SESENTA","SETENTA","OCHENTA","NOVENTA"];
+  const hundreds = ["","CIENTO","DOSCIENTOS","TRESCIENTOS","CUATROCIENTOS","QUINIENTOS","SEISCIENTOS","SETECIENTOS","OCHOCIENTOS","NOVECIENTOS"];
+  const c999 = (n) => {
+    if (n === 0) return "";
+    if (n === 100) return "CIEN";
+    const h = Math.floor(n / 100), rem = n % 100;
+    const r = rem < 30 ? units[rem] : (rem % 10 === 0 ? tens[Math.floor(rem / 10)] : `${tens[Math.floor(rem / 10)]} Y ${units[rem % 10]}`);
+    return [h ? hundreds[h] : "", r].filter(Boolean).join(" ");
+  };
+  const conv = (n) => {
+    if (n === 0) return "CERO";
+    const m = Math.floor(n / 1000000), k = Math.floor((n % 1000000) / 1000), r = n % 1000;
+    return [m > 0 ? (m === 1 ? "UN MILLÓN" : `${c999(m)} MILLONES`) : "", k > 0 ? (k === 1 ? "MIL" : `${c999(k)} MIL`) : "", r > 0 ? c999(r) : ""].filter(Boolean).join(" ");
+  };
+  const dTxt = dolares === 0 ? "CERO DÓLARES" : dolares === 1 ? "UN DÓLAR" : `${conv(dolares)} DÓLARES`;
+  const cTxt = centavos === 0 ? "EXACTOS" : centavos === 1 ? "CON UN CENTAVO" : `CON ${conv(centavos)} CENTAVOS`;
+  return `${dTxt} ${cTxt}`;
+}
+
+function ltRenderFacturacionAdmin() {
+  const box = document.getElementById("admListaFacturacion");
+  if (!box) return;
+  box.innerHTML = ltCotizaciones.length
+    ? ltCotizaciones.map(c => `
+        <div class="admin-item">
+          <div style="flex:1;">
+            <strong>${ltEscapeAttr(c.nombre)}</strong> — ${ltEscapeAttr(c.propiedadNombre)}
+            <div style="font-size:11px;color:var(--muted);">
+              Total: $${Number(c.totalUsd || 0).toFixed(2)} · Abono: $${Number(c.reservaUsd || 0).toFixed(2)} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout}
+              ${c.reciboUrl ? ` · <a href="${ltEscapeAttr(c.reciboUrl)}" target="_blank" rel="noopener">Ver PDF en Drive ↗</a>` : ""}
+            </div>
+            <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+              <input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || "")}" placeholder="N° ref bancaria" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:140px;" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar Ref</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirEditorRecibo('${c.id}')">Recibo de Abono</button>
+            </div>
+          </div>
+        </div>
+      `).join("")
+    : `<div style="font-size:12px;color:var(--muted);">Sin cotizaciones.</div>`;
+}
+
+function ltAbrirEditorRecibo(id) {
+  const c = ltCotizaciones.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById("recCotId").value = c.id;
+  document.getElementById("recEdTitulo").textContent = c.nombre;
+  const nroGuardado = c.reciboNro ? parseInt(String(c.reciboNro).replace(/\D/g, ""), 10) : (ltCotizaciones.length);
+  document.getElementById("recNum").value = nroGuardado || 1;
+  document.getElementById("recFecha").value = new Date().toISOString().split("T")[0];
+  document.getElementById("recCliente").value = c.nombre || "";
+  document.getElementById("recRif").value = c.rifCliente || "";
+  document.getElementById("recTel").value = c.whatsappOriginal || (c.whatsapp ? `+${c.whatsapp}` : "");
+  document.getElementById("recEntrada").value = `${c.checkinLabel || c.checkin} · ${c.horarioEntrada || "2:00 PM"}`;
+  document.getElementById("recSalida").value = `${c.checkoutLabel || c.checkout} · ${c.horarioSalida || "12:00 PM"}`;
+  document.getElementById("recAbono").value = Number(c.reservaUsd || 0).toFixed(2);
+  document.getElementById("recTasaBcv").value = Number(c.tasaVal > 1 ? c.tasaVal : (LT_TASAS.EURO || 1180)).toFixed(2);
+  document.getElementById("recRef").value = c.facturaRef || "";
+  document.getElementById("recObs").value = "";
+
+  const mTxt = String(c.tasaKey || "");
+  const selMet = document.getElementById("recMetodo");
+  if (/pago m[oó]vil/i.test(mTxt)) selMet.value = "Pago Móvil";
+  else if (/binance/i.test(mTxt)) selMet.value = "Binance";
+  else if (/zelle/i.test(mTxt)) selMet.value = "Zelle";
+  else if (/transfer/i.test(mTxt)) selMet.value = "Transferencia";
+  else selMet.value = "Efectivo Divisas";
+  document.getElementById("recCalcBs").checked = (selMet.value === "Pago Móvil" || selMet.value === "Transferencia");
+
+  ltRecServicios = [{
+    qty: `${c.dias || 1} DÍA(S) · ${c.huespedes || 1} PERS.`,
+    desc: `${c.propiedadNombre}${c.habitacionNombre ? " (" + c.habitacionNombre + ")" : ""} - ${c.paquete || "Estadía"}`,
+    units: 1,
+    price: Number(c.totalUsd || 0)
+  }];
+  ltRenderServiciosRecibo();
+  ltActualizarVistaRecibo();
+  document.getElementById("recStatus").innerHTML = c.reciboUrl ? `Respaldo actual: <a href="${c.reciboUrl}" target="_blank" rel="noopener">Abrir PDF en Drive ↗</a>` : "";
+  document.getElementById("reciboEditorBox").style.display = "block";
+}
+
+function ltOnChangeMetodoRecibo() {
+  const m = document.getElementById("recMetodo").value;
+  document.getElementById("recCalcBs").checked = (m === "Pago Móvil" || m === "Transferencia");
+  ltActualizarVistaRecibo();
+}
+
+function ltRenderServiciosRecibo() {
+  const cont = document.getElementById("recServiciosList");
+  if (!cont) return;
+  cont.innerHTML = ltRecServicios.map((s, idx) => `
+    <div class="lt-rec-srv-row">
+      <input type="text" placeholder="Descripción" value="${ltEscapeAttr(s.desc)}" oninput="ltRecServicios[${idx}].desc=this.value;ltActualizarVistaRecibo();" />
+      <div class="lt-rec-srv-grid">
+        <input type="text" placeholder="Cant./Detalle" value="${ltEscapeAttr(s.qty)}" oninput="ltRecServicios[${idx}].qty=this.value;ltActualizarVistaRecibo();" />
+        <input type="number" min="1" value="${s.units}" oninput="ltRecServicios[${idx}].units=Math.max(1,parseInt(this.value||1,10));ltActualizarVistaRecibo();" />
+        <input type="number" min="0" step="0.01" value="${s.price}" oninput="ltRecServicios[${idx}].price=Math.max(0,parseFloat(this.value||0));ltActualizarVistaRecibo();" />
+        <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarServicioRecibo(${idx})">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+function ltAgregarServicioRecibo() { ltRecServicios.push({ qty: "1", desc: "", units: 1, price: 0 }); ltRenderServiciosRecibo(); ltActualizarVistaRecibo(); }
+function ltEliminarServicioRecibo(i) { if (ltRecServicios.length <= 1) ltRecServicios[0] = { qty: "1", desc: "", units: 1, price: 0 }; else ltRecServicios.splice(i, 1); ltRenderServiciosRecibo(); ltActualizarVistaRecibo(); }
+
+function ltObtenerDatosRecibo() {
+  const num = ltPadRec(document.getElementById("recNum").value);
+  const fecha = ltFmtFechaCortaRec(document.getElementById("recFecha").value);
+  const cliente = (document.getElementById("recCliente").value || "").trim().toUpperCase();
+  const rif = (document.getElementById("recRif").value || "").trim().toUpperCase() || "NO ESPECIFICADO";
+  const tel = (document.getElementById("recTel").value || "").trim() || "—";
+  const entrada = (document.getElementById("recEntrada").value || "").trim().toUpperCase();
+  const salida = (document.getElementById("recSalida").value || "").trim().toUpperCase();
+  const metodo = document.getElementById("recMetodo").value;
+  const ref = (document.getElementById("recRef").value || "").trim().toUpperCase();
+  const tasa = Math.max(0, parseFloat(document.getElementById("recTasaBcv").value || 0));
+  const calcBs = document.getElementById("recCalcBs").checked;
+  const obs = (document.getElementById("recObs").value || "").trim().toUpperCase();
+  const total = ltRecServicios.reduce((sum, s) => sum + (s.units * s.price), 0);
+  const abono = Math.min(Math.max(0, parseFloat(document.getElementById("recAbono").value || 0)), total);
+  const resta = Math.max(0, total - abono);
+  const pagado = total > 0 && resta <= 0.009;
+  const montoBs = (calcBs && tasa > 0 && abono > 0) ? abono * tasa : 0;
+  return { num, fecha, cliente, rif, tel, entrada, salida, metodo, ref, tasa, calcBs, obs, total, abono, resta, pagado, montoBs };
+}
+
+function ltConstruirHtmlInternoRecibo(d) {
+  const rowsSrv = ltRecServicios.map(s => {
+    const sub = s.units * s.price;
+    const qtyLabel = (s.units > 1 && !s.qty.toLowerCase().includes("x")) ? `${s.units} x ${s.qty}` : s.qty;
+    return `<tr><td style="text-align:center;">${(qtyLabel || "1").toUpperCase()}</td><td><strong>${(s.desc || "SERVICIO TURÍSTICO").toUpperCase()}</strong></td><td style="text-align:right;">${ltFmtUsdRec(s.price)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(sub)}</strong></td></tr>`;
+  }).join("");
+  const received = d.abono > 0 ? d.abono : d.total;
+  const resumen = ltRecServicios.map(s => s.desc.trim()).filter(Boolean).join("; ") || "servicios contratados";
+  const periodo = (d.entrada || d.salida) ? `. Período: ${d.entrada ? "Entrada " + d.entrada : ""}${d.entrada && d.salida ? " / " : ""}${d.salida ? "Salida " + d.salida : ""}` : "";
+  const constancia = `La agencia de viajes y turismo ${LT_REC_CONFIG.agencyName} (RIF ${LT_REC_CONFIG.agencyRif}), hace constar que ha recibido la cantidad de ${ltNumeroALetras(received)} (${ltFmtUsdRec(received)}) por parte del ciudadano(a) ${d.cliente || "NO ESPECIFICADO"}, titular de la cédula/RIF ${d.rif}, por concepto de: ${resumen}${periodo}.`;
+  const compromiso = [
+    d.pagado ? "COMPROBANTE CANCELADO EN SU TOTALIDAD. NO EXISTE SALDO PENDIENTE POR ESTA TRANSACCIÓN." : `EL CLIENTE SE COMPROMETE A REALIZAR EL PAGO POR LA CANTIDAD DE ${ltFmtUsdRec(d.resta)} RESTANTES PREVIO O AL MOMENTO DE LA PRESTACIÓN DEL SERVICIO.`,
+    LT_REC_CONFIG.fixedTerms,
+    d.obs ? `OBSERVACIONES: ${d.obs}` : ""
+  ].filter(Boolean).join("<br />");
+
+  return `
+    <div class="lt-rec-watermark">LOVE TRAVEL<small>RIF J-507463699</small></div>
+    <div class="lt-rec-content">
+      <div class="lt-rec-header">
+        <div class="lt-rec-badge">LOVE TRAVEL</div>
+        <div style="text-align:right;">
+          <div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div>
+          <div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div>
+          <div style="font-size:10px;color:#A00061;font-weight:700;">RIF: J-507463699</div>
+        </div>
+      </div>
+      <table class="lt-rec-table">
+        <tr><td style="width:110px;"><strong>CLIENTE:</strong></td><td colspan="3"><strong>${d.cliente || "—"}</strong></td></tr>
+        <tr><td><strong>RIF / CÉDULA:</strong></td><td>${d.rif}</td><td style="width:48px;"><strong>TEL:</strong></td><td>${d.tel}</td></tr>
+      </table>
+      <table class="lt-rec-table">
+        <tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:130px;">N.º ${d.num}</td></tr>
+        <tr><td colspan="2"><strong>MÉTODO: ${d.metodo.toUpperCase()}${d.ref ? " · REF: " + d.ref : ""}</strong></td><td><strong>FECHA: ${d.fecha}</strong></td></tr>
+        ${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#FAF6F8;"><td colspan="2" style="color:#A00061;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}
+        ${(d.entrada || d.salida) ? `<tr style="background:#FAF6F8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}
+      </table>
+      <table class="lt-rec-table">
+        <thead><tr><th style="width:105px;">CANTIDAD</th><th>DESCRIPCIÓN</th><th style="width:82px;">PRECIO</th><th style="width:86px;">TOTAL</th></tr></thead>
+        <tbody>${rowsSrv}</tbody>
+        <tfoot>
+          <tr style="background:#F1E7EC;font-weight:800;"><td style="text-align:center;">TOTAL</td><td>${ltRecServicios.length} servicio(s)</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td></tr>
+          <tr><td style="text-align:center;"><strong>ABONO</strong></td><td>Pagado (${d.metodo})${d.montoBs > 0 ? " · " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " · Ref: " + d.ref : ""}</td><td style="text-align:right;">${ltFmtUsdRec(d.abono)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.abono)}</strong></td></tr>
+          <tr class="${d.pagado ? "lt-rec-paid" : "lt-rec-pending"}"><td style="text-align:center;"><strong>RESTA</strong></td><td>${d.pagado ? "PAGADO EN SU TOTALIDAD" : "SALDO PENDIENTE"}</td><td style="text-align:right;">${ltFmtUsdRec(d.resta)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.resta)}</strong></td></tr>
+        </tfoot>
+      </table>
+      <div class="lt-rec-box">${constancia}</div>
+      <div class="lt-rec-box">${compromiso}</div>
+      <div style="text-align:center;font-size:10px;color:#635866;margin-top:10px;">LOVE TRAVEL · RIF J-507463699 · Gracias por preferirnos</div>
+    </div>
+  `;
+}
+
+function ltActualizarVistaRecibo() {
+  const box = document.getElementById("ltReciboPreviewBox");
+  if (!box) return;
+  box.innerHTML = ltConstruirHtmlInternoRecibo(ltObtenerDatosRecibo());
+}
+
+function ltConstruirHtmlRecibo() {
+  const d = ltObtenerDatosRecibo();
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>
+    body{font-family:Arial,sans-serif;color:#1A161D;padding:22px;margin:0;}
+    .lt-rec-sheet{position:relative;border:1px solid #2A222D;padding:22px;max-width:720px;margin:auto;}
+    .lt-rec-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);font-size:50px;font-weight:900;color:#D1007F;opacity:0.12;text-align:center;white-space:nowrap;}
+    .lt-rec-watermark small{display:block;font-size:16px;color:#F07B16;}
+    .lt-rec-content{position:relative;z-index:1;}
+    .lt-rec-header{background:#F8F1F4;border:1px solid #2A222D;border-top:4px solid #D1007F;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:#fff;}
+    table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;}
+    table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;}
+    table.lt-rec-table th{background:#F1E7EC;font-weight:800;}
+    .lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}
+    .lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;}
+    .lt-rec-paid{background:#EBF8F1;font-weight:700;}
+    .lt-rec-pending{background:#FFF6E5;font-weight:700;}
+  </style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`;
+}
+
+function ltImprimirReciboPreview() {
+  const w = window.open("", "_blank");
+  w.document.write(ltConstruirHtmlRecibo());
+  w.document.close();
+  w.print();
+}
+
+function ltEnviarReciboWhatsApp() {
+  const d = ltObtenerDatosRecibo();
+  const msg = [
+    `*COMPROBANTE DE PAGO N.º ${d.num} - LOVE TRAVEL* (RIF J-507463699)`,
+    `Cliente: ${d.cliente}`,
+    `Total: ${ltFmtUsdRec(d.total)}`,
+    `Abono: ${ltFmtUsdRec(d.abono)} (${d.metodo})${d.montoBs > 0 ? " · " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " · Ref: " + d.ref : ""}`,
+    d.tasa > 0 ? `Tasa Euro BCV: ${ltFmtBsRec(d.tasa)}` : null,
+    d.pagado ? "Estado: PAGADO COMPLETO" : `Restante: ${ltFmtUsdRec(d.resta)}`
+  ].filter(Boolean).join("\n");
+  const tel = String(d.tel || "").replace(/\D/g, "");
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+async function ltGenerarYGuardarReciboDrive() {
+  const cotId = document.getElementById("recCotId").value;
+  const d = ltObtenerDatosRecibo();
+  const st = document.getElementById("recStatus");
+  st.textContent = "Generando PDF y guardando en Google Drive...";
+  try {
+    const res = await fetch(LT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "guardarReciboDrive",
+        pin: LT_ADMIN_KEY_TEMP,
+        recibo: {
+          cotId,
+          nroRecibo: d.num,
+          cliente: d.cliente,
+          abonoUsd: d.abono,
+          saldoUsd: d.resta,
+          referencia: d.ref,
+          html: ltConstruirHtmlRecibo()
+        }
+      })
+    });
+    const data = await res.json();
+    if (data?.ok) {
+      const c = ltCotizaciones.find(x => x.id === cotId);
+      if (c) {
+        c.reciboNro = data.nroRecibo;
+        c.reciboUrl = data.url;
+        c.facturaRef = d.ref;
+        c.rifCliente = document.getElementById("recRif").value.trim();
+        ltGuardarCotizaciones();
+        ltRenderFacturacionAdmin();
+      }
+      st.innerHTML = `Guardado en Drive: <a href="${data.url}" target="_blank" rel="noopener">Abrir PDF ↗</a>`;
+    } else {
+      st.textContent = `Error: ${data?.error || "no se pudo guardar"}`;
+    }
+  } catch (err) {
+    st.textContent = `Error de red: ${err.message || err}`;
+  }
+}
+
 function ltRenderDocumentosAdmin() { const sel = document.getElementById("docClienteSel"); if (!sel) return; sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`; const list = document.getElementById("admListaDocumentos"); if (!list) return; list.innerHTML = ltDocumentos.length ? ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}</div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin documentos.</div>`; }
 function ltGuardarDocumentoCliente() { const cotId = document.getElementById("docClienteSel").value; const file = document.getElementById("docFileInput").files?.[0]; if (!cotId || !file) return; const cot = ltCotizaciones.find(c => c.id === cotId); const rd = new FileReader(); rd.onload = () => { ltDocumentos.unshift({ id: "DOC-" + Date.now(), cotId, cliente: cot ? cot.nombre : "Cliente", archivo: file.name, dataUrl: rd.result }); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }; rd.readAsDataURL(file); }
 function ltEliminarDoc(id) { ltDocumentos = ltDocumentos.filter(d => d.id !== id); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }
@@ -2492,3 +2907,5 @@ ltPoblarGeoSelects(); ltCargarTodo(); ltActualizarUiTasaEuro(); ltAplicarFiltros
 </script>
 </body>
 </html>
+
+  
