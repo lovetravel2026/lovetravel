@@ -373,7 +373,7 @@ body {
   border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 18px; color: var(--navy); z-index: 5;
 }
 .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-right: 40px; margin-bottom: 12px; flex-wrap: wrap; }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-right: 40px; margin-bottom: 14px; flex-wrap: wrap; }
 .modal-head h2 { font-size: 23px; font-weight: 800; color: var(--navy); }
 .modal-head-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .modal-head-sub a { color: var(--teal); font-weight: 600; text-decoration: none; }
@@ -420,23 +420,6 @@ body {
   border: 2px solid transparent; cursor: pointer; flex: 0 0 auto; opacity: 0.72;
 }
 .zoom-thumbs img.active { border-color: var(--primary); opacity: 1; }
-
-.gallery-strip-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 156px));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.gallery-strip-3 img {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 2px solid var(--border);
-  cursor: pointer;
-  display: block;
-}
-.gallery-strip-3 img.active { border-color: var(--primary); }
 
 .modal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
 .cal-panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; }
@@ -550,7 +533,6 @@ body {
 @media (max-width: 680px) {
   .search-bar { grid-template-columns: 1fr; border-radius: 18px; }
   .grid { grid-template-columns: 1fr; }
-  .gallery-strip-3 { grid-template-columns: repeat(3, 1fr); }
   .months-grid, .form-row, .form-row-3, .plan-row-card, .room-plan-row { grid-template-columns: 1fr; }
   .floating-social { right: 14px; bottom: 14px; gap: 10px; }
   .fab-btn { width: 48px; height: 48px; }
@@ -700,23 +682,89 @@ body {
         </article>
       </div>
 
-      <section class="form-box" style="margin-top:24px;position:relative;">
+      <section class="form-box demo-quote-stage" style="margin-top:24px;position:relative;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
-            <h3 style="font-size:16px;color:var(--navy);">Simulación en vivo: cómo buscar y cotizar</h3>
-            <span id="demoPasoTexto" style="font-size:12px;color:var(--muted);">Pulsa "Reproducir demo" para ver el llenado campo a campo.</span>
+            <h3 style="font-size:16px;color:var(--navy);">Demo interactiva · Ventana de cotización</h3>
+            <span id="demoPasoTexto" style="font-size:12px;color:var(--muted);">Pulsa "Reproducir demo" para ver cómo se llena cada campo.</span>
           </div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-primary btn-sm" onclick="ltIniciarDemoReserva()">Reproducir demo</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="ltDetenerDemoReserva()">Detener</button>
           </div>
         </div>
-        <div class="form-row-3" style="margin-top:10px;">
-          <div class="field"><label>Ubicación</label><input id="demoUbicacion" readonly placeholder="La Guaira / Camurí Grande" /></div>
-          <div class="field"><label>Presupuesto (USD)</label><input id="demoPresupuesto" readonly placeholder="300" /></div>
-          <div class="field"><label>Nombre y WhatsApp</label><input id="demoContacto" readonly placeholder="Kevin · +58 4141234567" /></div>
+
+        <div class="modal-grid" style="margin-top:12px;">
+          <div class="cal-panel">
+            <div class="cal-header-row">
+              <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
+              <span class="pill-meta" id="demoRangoBadge">21/12/2026 → 23/12/2026 (3 días)</span>
+            </div>
+            <div class="date-summary-bar" id="demoDateBar">21/12/2026 → 23/12/2026 (3 días)</div>
+            <div class="info-box">
+              <div><strong>Todas las comodidades (10):</strong></div>
+              <div class="amenities-chips-modal">
+                <span class="skill-pill">Piscina</span>
+                <span class="skill-pill">Área de parrillera</span>
+                <span class="skill-pill">Cocina equipada con utensilios</span>
+                <span class="skill-pill">Sala</span>
+                <span class="skill-pill">Wi-Fi</span>
+                <span class="skill-pill">Pet friendly</span>
+                <span class="skill-pill">Cerca del río / playa</span>
+              </div>
+            </div>
+            <div class="info-box">
+              <div><strong>Condiciones:</strong></div>
+              <div>• Niños mayores de 5 años cotizan como adultos · Extra: $30</div>
+              <div>• Menos personas mantienen el mismo precio.</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Opciones / Tipos de Habitación</h3>
+            <div class="room-card selected" id="demoRoomCard">
+              <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" alt="Villa Tutti" />
+              <div>
+                <div style="font-size:13px;font-weight:700;">Casa Completa · 3 días / 2 noches (10 personas)</div>
+                <div style="font-size:12px;font-weight:700;margin-top:4px;">$290</div>
+              </div>
+            </div>
+
+            <div class="quote-box">
+              <div class="form-row">
+                <div class="field">
+                  <label for="demoPaquete">Paquete / Días</label>
+                  <select id="demoPaquete" disabled>
+                    <option>3 días / 2 noches (10 personas) — $290</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="demoPersonas">Personas</label>
+                  <input id="demoPersonas" type="text" readonly value="10" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="demoPago">Moneda / Método de pago del proveedor</label>
+                <input id="demoPago" type="text" readonly value="Pago Móvil (Tasa Euro BCV)" />
+              </div>
+              <div class="field">
+                <label for="demoNombre">Tu nombre (obligatorio)</label>
+                <input id="demoNombre" type="text" readonly placeholder="Ej: José Pérez" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="demoPais">País (código)</label>
+                  <input id="demoPais" type="text" readonly value="🇻🇪 Venezuela (+58)" />
+                </div>
+                <div class="field">
+                  <label for="demoWhatsApp">Tu WhatsApp (máx. 10 dígitos)</label>
+                  <input id="demoWhatsApp" type="text" readonly placeholder="Ej: 4141234567" />
+                </div>
+              </div>
+              <div id="demoWaPreview" style="white-space:pre-line;color:var(--navy);font-weight:600;"></div>
+            </div>
+          </div>
         </div>
-        <div id="demoWaPreview" class="quote-box" style="margin-top:8px;white-space:pre-line;"></div>
       </section>
 
       <div style="margin-top:24px;text-align:center;">
@@ -804,7 +852,7 @@ body {
   </div>
 </div>
 
-<!-- MODAL DETALLE + 40 DIAS + COTIZADOR CLIENTE -->
+<!-- MODAL DETALLE + 40 DIAS + COTIZADOR CLIENTE (SIN 3 IMÁGENES SUPERIORES) -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) ltCerrarModal()">
   <div class="modal" role="dialog" aria-modal="true">
     <button type="button" class="modal-close" onclick="ltCerrarModal()">&times;</button>
@@ -816,8 +864,6 @@ body {
       </div>
       <span class="verified-pill"><span class="dot-live"></span> Cotización rápida</span>
     </div>
-
-    <div class="gallery-strip-3" id="modalGallery"></div>
 
     <div class="modal-grid">
       <div class="cal-panel">
@@ -1160,7 +1206,7 @@ body {
   </div>
 </div>
 <script>
-const LT_API_URL = "https://script.google.com/macros/s/AKfycbxtmOs-Ey7KDL32X7HSsvdnx45L5qF4CRpahWppyApO-dl2KBVBGHrrrhT8asTCY8M1VA/exec";
+const LT_API_URL = "https://script.google.com/macros/s/AKfycbzMvWdb-rEnN-e9h5Enw_781hfiGdfPU2yQEpPz16gPSMHD3ylZ_8xyQhDeC6as3vFyaA/exec";
 const LT_STORAGE_KEY = "LOVETRAVEL_CATALOGO_V3";
 const LT_COTIZACIONES_KEY = "LOVETRAVEL_COTIZACIONES_V1";
 const LT_DOCS_KEY = "LOVETRAVEL_DOCUMENTOS_V1";
@@ -1420,20 +1466,20 @@ function ltSanitizarTelCot() {
   inp.value = digits.slice(0, cfg.max);
 }
 
-/* Demo animada en "Cómo reservar" */
+/* Demo interactiva animada (réplica de ventana de cotización) */
 function ltDetenerDemoReserva() {
   ltDemoTimers.forEach(t => clearTimeout(t));
   ltDemoTimers = [];
-  ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
+  ["demoPaquete", "demoPersonas", "demoPago", "demoNombre", "demoPais", "demoWhatsApp", "demoRoomCard"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove("demo-focus");
   });
 }
 
-function ltEscribirSimulado(elId, texto, cb) {
+function ltEscribirCampoDemo(elId, texto, cb) {
   const el = document.getElementById(elId);
   if (!el) return;
-  ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
+  ["demoPaquete", "demoPersonas", "demoPago", "demoNombre", "demoPais", "demoWhatsApp", "demoRoomCard"].forEach(id => {
     const node = document.getElementById(id);
     if (node) node.classList.toggle("demo-focus", id === elId);
   });
@@ -1442,7 +1488,7 @@ function ltEscribirSimulado(elId, texto, cb) {
   const step = () => {
     if (i <= texto.length) {
       el.value = texto.slice(0, i++);
-      ltDemoTimers.push(setTimeout(step, 45));
+      ltDemoTimers.push(setTimeout(step, 40));
     } else if (cb) {
       ltDemoTimers.push(setTimeout(cb, 260));
     }
@@ -1454,30 +1500,40 @@ function ltIniciarDemoReserva() {
   ltDetenerDemoReserva();
   const paso = document.getElementById("demoPasoTexto");
   const prev = document.getElementById("demoWaPreview");
+  const dateBar = document.getElementById("demoDateBar");
+  const rangoBadge = document.getElementById("demoRangoBadge");
   if (prev) prev.textContent = "";
-  if (paso) paso.textContent = "1/4 Eligiendo ubicación en el buscador...";
-  ltEscribirSimulado("demoUbicacion", "La Guaira · Camurí Grande", () => {
-    if (paso) paso.textContent = "2/4 Ajustando presupuesto aproximado...";
-    ltEscribirSimulado("demoPresupuesto", "300", () => {
-      if (paso) paso.textContent = "3/4 Completando nombre y WhatsApp (+58)...";
-      ltEscribirSimulado("demoContacto", "Kevin · +58 4141234567", () => {
-        ["demoUbicacion", "demoPresupuesto", "demoContacto"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.classList.remove("demo-focus");
+  if (dateBar) dateBar.textContent = "21/12/2026 → 23/12/2026 (3 días)";
+  if (rangoBadge) rangoBadge.textContent = "21/12/2026 → 23/12/2026 (3 días)";
+
+  if (paso) paso.textContent = "1/5 Seleccionando opción y paquete...";
+  document.getElementById("demoRoomCard")?.classList.add("demo-focus");
+  ltDemoTimers.push(setTimeout(() => {
+    if (paso) paso.textContent = "2/5 Confirmando personas y método de pago...";
+    ltEscribirCampoDemo("demoPersonas", "10", () => {
+      ltEscribirCampoDemo("demoPago", "Pago Móvil (Tasa Euro BCV)", () => {
+        if (paso) paso.textContent = "3/5 Escribiendo nombre del cliente...";
+        ltEscribirCampoDemo("demoNombre", "Kevin", () => {
+          if (paso) paso.textContent = "4/5 Validando país (+58) y WhatsApp...";
+          ltEscribirCampoDemo("demoPais", "🇻🇪 Venezuela (+58)", () => {
+            ltEscribirCampoDemo("demoWhatsApp", "4141234567", () => {
+              ltDetenerDemoReserva();
+              if (paso) paso.textContent = "5/5 Listo para enviar por WhatsApp al equipo:";
+              if (prev) {
+                prev.textContent =
+                  "Hola Kevin, te escribimos de lovetravel.lat por tu cotización:\n" +
+                  "• Proveedor: Villa Tutti\n" +
+                  "• Personas: 10\n" +
+                  "• Estadía: 3 día(s) · 21/12/2026 (8:00 AM) al 23/12/2026 (4:00 PM)\n" +
+                  "• Método de pago: Pago Móvil (Tasa Euro BCV)\n" +
+                  "• Total $290.00 (Reserva $50.00)";
+              }
+            });
+          });
         });
-        if (paso) paso.textContent = "4/4 ¡Listo! Así recibe el equipo tu cotización para escribirte por WhatsApp:";
-        if (prev) {
-          prev.textContent =
-            "Hola Kevin, te escribimos de lovetravel.lat por tu cotización:\n" +
-            "• Proveedor: Villa Tutti\n" +
-            "• Personas: 10\n" +
-            "• Estadía: 3 día(s) · 23/12/2026 (8:00 AM) al 25/12/2026 (4:00 PM)\n" +
-            "• Método de pago: Pago Móvil (Tasa Euro BCV)\n" +
-            "• Total $290.00 (Reserva $50.00)";
-        }
       });
     });
-  });
+  }, 450));
 }
 
 function ltIsoLocal(dateObj) {
@@ -2194,11 +2250,8 @@ async function ltSincronizarBloqueosRemotos(idPosada) {
 }
 
 function ltRenderModalGaleria3() {
-  if (!ltPropActual) return;
-  let gal = ltPropActual.tipo === "posada" ? (ltObtenerHabitacionActual()?.galeria || []).slice(0, LT_MAX_FOTOS_TIRAS) : [];
-  if (!gal.length) gal = ((ltPropActual.galeria && ltPropActual.galeria.length) ? ltPropActual.galeria : [ltPropActual.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_TIRAS);
-  ltModalFotoIdx = ((ltModalFotoIdx % gal.length) + gal.length) % gal.length;
-  document.getElementById("modalGallery").innerHTML = gal.map((u, i) => `<img src="${u}" class="${i === ltModalFotoIdx ? "active" : ""}" onclick="ltModalFotoIdx=${i};ltRenderModalGaleria3();" />`).join("");
+  const el = document.getElementById("modalGallery");
+  if (el) el.innerHTML = "";
 }
 
 function ltRenderOpcionesHabitacionesModal() {
