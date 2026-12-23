@@ -65,6 +65,13 @@ body {
   color: var(--navy);
   cursor: pointer;
 }
+.brand-logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 155px;
+  object-fit: contain;
+  display: block;
+}
 .brand-icon {
   width: 38px;
   height: 38px;
@@ -542,7 +549,10 @@ body {
 .lt-rec-watermark small { display: block; font-size: 16px; letter-spacing: 4px; color: #F07B16; }
 .lt-rec-content { position: relative; z-index: 1; }
 .lt-rec-header { background: #F8F1F4; border: 1px solid #2A222D; border-top: 4px solid #D1007F; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.lt-rec-logo { height: 58px; width: auto; max-width: 185px; object-fit: contain; display: block; background: #fff; padding: 2px 6px; border-radius: 6px; border: 1px solid #E5DAE0; }
 .lt-rec-badge { border: 2px solid #D1007F; color: #D1007F; font-weight: 900; padding: 6px 10px; border-radius: 8px; font-size: 13px; background: #fff; }
+.lt-rec-metodo-wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lt-rec-ref-pill { background: #F1E7EC; border: 1px solid #2A222D; border-radius: 5px; padding: 2px 8px; font-family: "Courier New", monospace; font-weight: 800; font-size: 11px; color: #1A161D; }
 table.lt-rec-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
 table.lt-rec-table th, table.lt-rec-table td { border: 1px solid #2A222D; padding: 5px 7px; vertical-align: middle; }
 table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: center; }
@@ -574,7 +584,8 @@ table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: cente
 <header class="topbar">
   <div class="topbar-inner">
     <a href="javascript:void(0)" class="brand" onclick="ltAbrirModalAdmin()" title="Abrir menú administrador">
-      <div class="brand-icon">LT</div>
+      <img id="portalBrandLogo" class="brand-logo-img" src="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3" alt="LOVE TRAVEL" onerror="this.style.display='none';document.getElementById('portalBrandFallback').style.display='grid';" />
+      <div id="portalBrandFallback" class="brand-icon" style="display:none;">LT</div>
       <div class="brand-text">
         <strong>lovetravel.lat</strong>
         <span>Tu portal de posadas en Venezuela</span>
@@ -950,6 +961,13 @@ table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: cente
 
           <div class="modal-grid" style="margin-top:10px;">
             <div style="display:grid;gap:8px;">
+              <div class="field">
+                <label for="recLogoInput">Logo del recibo y portal (opcional: reemplaza el predeterminado)</label>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <input id="recLogoInput" type="file" accept="image/*" onchange="ltCargarLogoPersonalizado(this)" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="ltRestaurarLogoDefault()">Restaurar</button>
+                </div>
+              </div>
               <input type="hidden" id="recCotId" />
               <div class="form-row">
                 <div class="field"><label for="recNum">N.º Factura / Recibo</label><input id="recNum" type="text" readonly oninput="ltActualizarVistaRecibo()" /></div>
@@ -1005,6 +1023,8 @@ const LT_TASA_EURO_KEY = "LT_TASA_EURO_BCV";
 const LT_COMODIDADES_KEY = "LT_COMODIDADES_CUSTOM_V1";
 const LT_COMODIDADES_ACTIVAS_KEY = "LT_COMODIDADES_LISTA_V2";
 const LT_METODOS_PAGO_KEY = "LT_METODOS_PAGO_CUSTOM_V1";
+const LT_LOGO_DEFAULT_URL = "https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3";
+const LT_LOGO_STORAGE_KEY = "LT_CUSTOM_LOGO_V1";
 const LT_ADMIN_ATTEMPTS_KEY = "LT_ADMIN_ATTEMPTS_V1";
 const LT_ADMIN_LOCK_KEY = "LT_ADMIN_LOCK_UNTIL_V1";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
@@ -1164,6 +1184,43 @@ let ltRecServicios = [];
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function ltObtenerLogoActivo() {
+  try {
+    return localStorage.getItem(LT_LOGO_STORAGE_KEY) || LT_LOGO_DEFAULT_URL;
+  } catch (_) {
+    return LT_LOGO_DEFAULT_URL;
+  }
+}
+
+function ltAplicarLogoPortal() {
+  const img = document.getElementById("portalBrandLogo");
+  const fb = document.getElementById("portalBrandFallback");
+  if (!img) return;
+  img.style.display = "block";
+  if (fb) fb.style.display = "none";
+  img.src = ltObtenerLogoActivo();
+}
+
+function ltCargarLogoPersonalizado(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    try { localStorage.setItem(LT_LOGO_STORAGE_KEY, String(reader.result || "")); } catch (_) {}
+    ltAplicarLogoPortal();
+    ltActualizarVistaRecibo();
+  };
+  reader.readAsDataURL(file);
+}
+
+function ltRestaurarLogoDefault() {
+  try { localStorage.removeItem(LT_LOGO_STORAGE_KEY); } catch (_) {}
+  const inp = document.getElementById("recLogoInput");
+  if (inp) inp.value = "";
+  ltAplicarLogoPortal();
+  ltActualizarVistaRecibo();
 }
 
 function ltGuardarListaComodidades() {
@@ -2035,6 +2092,13 @@ function ltObtenerDatosRecibo() {
 }
 
 function ltConstruirHtmlInternoRecibo(d) {
+  const logoSrc = ltObtenerLogoActivo();
+  const brandLeft = logoSrc
+    ? `<img src="${ltEscapeAttr(logoSrc)}" alt="LOVE TRAVEL" class="lt-rec-logo" />`
+    : `<div class="lt-rec-badge">LOVE TRAVEL</div>`;
+  const refHtml = d.ref
+    ? `<span class="lt-rec-ref-pill">REF: ${ltEscapeAttr(d.ref)}</span>`
+    : `<span style="font-size:10px;color:#635866;">REF: —</span>`;
   const rowsSrv = ltRecServicios.map(s => { const sub = s.units * s.price; const qtyLabel = (s.units > 1 && !s.qty.toLowerCase().includes("x")) ? `${s.units} x ${s.qty}` : s.qty; return `<tr><td style="text-align:center;">${(qtyLabel || "1").toUpperCase()}</td><td><strong>${(s.desc || "SERVICIO TURÍSTICO").toUpperCase()}</strong></td><td style="text-align:right;">${ltFmtUsdRec(s.price)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(sub)}</strong></td></tr>`; }).join("");
   const received = d.abono > 0 ? d.abono : d.total;
   const resumen = ltRecServicios.map(s => s.desc.trim()).filter(Boolean).join("; ") || "servicios contratados";
@@ -2044,16 +2108,16 @@ function ltConstruirHtmlInternoRecibo(d) {
   return `
     <div class="lt-rec-watermark">LOVE TRAVEL<small>RIF J-507463699</small></div>
     <div class="lt-rec-content">
-      <div class="lt-rec-header"><div class="lt-rec-badge">LOVE TRAVEL</div><div style="text-align:right;"><div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div><div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div><div style="font-size:10px;color:#A00061;font-weight:700;">RIF: ${LT_REC_CONFIG.agencyRif} · TEL: ${LT_REC_CONFIG.agencyTel}</div></div></div>
+      <div class="lt-rec-header"><div>${brandLeft}</div><div style="text-align:right;"><div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div><div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div><div style="font-size:10px;color:#A00061;font-weight:700;">RIF: ${LT_REC_CONFIG.agencyRif} · TEL: ${LT_REC_CONFIG.agencyTel}</div></div></div>
       <table class="lt-rec-table"><tr><td style="width:120px;"><strong>CLIENTE:</strong></td><td colspan="3"><strong>${d.cliente || "—"}</strong></td></tr><tr><td><strong>RIF O CÉDULA:</strong></td><td>${d.rif}</td><td style="width:48px;"><strong>TEL:</strong></td><td>${d.tel}</td></tr></table>
-      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><strong>MÉTODO: ${d.metodo.toUpperCase()}${d.ref ? " · REF: " + d.ref : ""}</strong></td><td><strong>FECHA: ${d.fecha}</strong></td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#FAF6F8;"><td colspan="2" style="color:#A00061;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#FAF6F8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
+      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><div class="lt-rec-metodo-wrap"><span><strong>MÉTODO:</strong> ${ltEscapeAttr(d.metodo.toUpperCase())}</span>${refHtml}</div></td><td><strong>FECHA:</strong> ${d.fecha}</td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#FAF6F8;"><td colspan="2" style="color:#A00061;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#FAF6F8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
       <table class="lt-rec-table"><thead><tr><th style="width:115px;">CANTIDAD</th><th>DESCRIPCIÓN</th><th style="width:86px;">PRECIO</th><th style="width:92px;">TOTAL</th></tr></thead><tbody>${rowsSrv}</tbody><tfoot><tr style="background:#F1E7EC;font-weight:800;"><td style="text-align:center;">MONTO TOTAL</td><td>${ltRecServicios.length} servicio(s) incluido(s)</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td></tr><tr><td style="text-align:center;"><strong>ABONO</strong></td><td>Pagado (${d.metodo})${d.montoBs > 0 ? " " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " Ref: " + d.ref : ""}</td><td style="text-align:right;">${ltFmtUsdRec(d.abono)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.abono)}</strong></td></tr><tr class="${d.pagado ? "lt-rec-paid" : "lt-rec-pending"}"><td style="text-align:center;"><strong>RESTA</strong></td><td>${d.pagado ? "PAGADO EN SU TOTALIDAD" : "SALDO PENDIENTE POR PAGAR"}</td><td style="text-align:right;">${ltFmtUsdRec(d.resta)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.resta)}</strong></td></tr></tfoot></table>
       <div class="lt-rec-box">${constancia}</div><div class="lt-rec-box">${compromiso}</div><div style="text-align:center;font-size:10px;color:#635866;margin-top:10px;">LOVE TRAVEL · RIF ${LT_REC_CONFIG.agencyRif} · Gracias por preferirnos</div>
     </div>`;
 }
 
 function ltActualizarVistaRecibo() { const box = document.getElementById("ltReciboPreviewBox"); if (box) box.innerHTML = ltConstruirHtmlInternoRecibo(ltObtenerDatosRecibo()); }
-function ltConstruirHtmlRecibo() { const d = ltObtenerDatosRecibo(); return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;color:#1A161D;padding:22px;margin:0;}.lt-rec-sheet{position:relative;border:1px solid #2A222D;padding:22px;max-width:720px;margin:auto;}.lt-rec-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);font-size:50px;font-weight:900;color:#D1007F;opacity:0.12;text-align:center;white-space:nowrap;}.lt-rec-watermark small{display:block;font-size:16px;color:#F07B16;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F8F1F4;border:1px solid #2A222D;border-top:4px solid #D1007F;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:#fff;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;}table.lt-rec-table th{background:#F1E7EC;font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;}.lt-rec-paid{background:#EBF8F1;font-weight:700;}.lt-rec-pending{background:#FFF6E5;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`; }
+function ltConstruirHtmlRecibo() { const d = ltObtenerDatosRecibo(); return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;color:#1A161D;padding:22px;margin:0;}.lt-rec-sheet{position:relative;border:1px solid #2A222D;padding:22px;max-width:720px;margin:auto;}.lt-rec-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);font-size:50px;font-weight:900;color:#D1007F;opacity:0.12;text-align:center;white-space:nowrap;}.lt-rec-watermark small{display:block;font-size:16px;color:#F07B16;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F8F1F4;border:1px solid #2A222D;border-top:4px solid #D1007F;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}.lt-rec-logo{height:58px;width:auto;max-width:185px;object-fit:contain;display:block;background:#fff;padding:2px 6px;border-radius:6px;border:1px solid #E5DAE0;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:#fff;}.lt-rec-metodo-wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}.lt-rec-ref-pill{background:#F1E7EC;border:1px solid #2A222D;border-radius:5px;padding:2px 8px;font-family:"Courier New",monospace;font-weight:800;font-size:11px;color:#1A161D;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;}table.lt-rec-table th{background:#F1E7EC;font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;}.lt-rec-paid{background:#EBF8F1;font-weight:700;}.lt-rec-pending{background:#FFF6E5;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`; }
 function ltImprimirReciboPreview() { const w = window.open("", "_blank"); w.document.write(ltConstruirHtmlRecibo()); w.document.close(); w.print(); }
 
 function ltEnviarReciboWhatsApp() {
@@ -2104,7 +2168,8 @@ function ltEliminarPropiedad(id) { ltPropiedades = ltPropiedades.filter(p => p.i
 function ltLimpiarTodoCatalogo() { ltPropiedades = []; ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
 function ltRenderAdminLista() { const box = document.getElementById("admListaPropiedades"); const q = (document.getElementById("admBuscarProv")?.value || "").trim().toLowerCase(); const editId = document.getElementById("admEditId")?.value || ""; const items = ltPropiedades.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.zona}`.toLowerCase().includes(q)); box.innerHTML = items.length ? items.map(({ p, idx }) => `<div class="admin-item ${p.id === editId ? "editing" : ""}"><div><strong style="font-size:13px;">${p.nombre}</strong><div style="font-size:11px;color:var(--muted);">${p.estado || "La Guaira"} / ${p.zona}</div></div><div class="admin-item-actions"><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},-1)">↑</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},1)">↓</button><button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin proveedores.</div>`; }
 
-ltPoblarGeoSelects(); ltCargarTodo(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
+ltPoblarGeoSelects(); ltCargarTodo(); ltAplicarLogoPortal(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
 </script>
 </body>
 </html>
+```[cite: 4]
