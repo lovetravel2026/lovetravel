@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>lovetravel.lat — Las Mejores Posadas en Venezuela</title>
+<meta name="description" content="Encuentra y alquila las mejores casas vacacionales y posadas en Venezuela con disponibilidad en tiempo real y reserva directa en lovetravel.lat." />
 <style>
 :root {
   --primary: #e87755; --primary-hover: #d46543; --teal: #3f9ca8; --navy: #1f2937;
@@ -283,15 +284,15 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="javascript:void(0)" class="brand" onclick="ltAbrirModalAdmin()" title="Abrir menú administrador">
-      <img id="portalBrandLogo" class="brand-logo-img" src="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3" alt="LOVE TRAVEL" onerror="this.style.display='none';document.getElementById('portalBrandFallback').style.display='grid';" />
+    <a href="#admin" class="brand" onclick="event.preventDefault(); ltAbrirModalAdmin()" title="Abrir menú administrador">
+      <img id="portalBrandLogo" class="brand-logo-img" width="165" height="44" src="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3=w320" alt="LOVE TRAVEL" onerror="this.style.display='none';document.getElementById('portalBrandFallback').style.display='grid';" />
       <div id="portalBrandFallback" class="brand-icon" style="display:none;">LT</div>
       <div class="brand-text"><strong>lovetravel.lat</strong><span>Tu portal de posadas en Venezuela</span></div>
     </a>
     <nav class="nav-links" id="mainNavLinks">
-      <a href="javascript:void(0)" data-view="viewInicio" class="active" onclick="ltCambiarVista('viewInicio', this)">Inicio</a>
-      <a href="javascript:void(0)" data-view="viewReserva" onclick="ltCambiarVista('viewReserva', this)">Cómo reservar</a>
-      <a href="javascript:void(0)" data-view="viewSocios" onclick="ltCambiarVista('viewSocios', this)">Asóciate con nosotros</a>
+      <a href="#inicio" data-view="viewInicio" class="active" onclick="event.preventDefault(); ltCambiarVista('viewInicio', this)">Inicio</a>
+      <a href="#como-reservar" data-view="viewReserva" onclick="event.preventDefault(); ltCambiarVista('viewReserva', this)">Cómo reservar</a>
+      <a href="#asociate" data-view="viewSocios" onclick="event.preventDefault(); ltCambiarVista('viewSocios', this)">Asóciate con nosotros</a>
     </nav>
     <div class="topbar-right"><span class="pill-meta" id="tasaPill">EUR BCV: 1180.00 · USD</span></div>
   </div>
@@ -362,7 +363,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
           <div>
             <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Opciones / Tipos de Habitación</h3>
             <div class="room-card selected" id="demoRoomCard">
-              <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" alt="Proveedor demo" />
+              <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" width="118" height="82" alt="Proveedor demo" />
               <div><div style="font-size:13px;font-weight:700;">Casa Completa · 3 días / 2 noches (10 personas)</div><div style="font-size:12px;font-weight:700;margin-top:4px;">$290</div></div>
             </div>
             <div class="quote-box">
@@ -522,6 +523,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
     <button type="button" class="btn btn-primary" style="min-width:140px;" onclick="ltCerrarExitoCot()">Aceptar</button>
   </div>
 </div>
+
 <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target===this) ltCerrarModalAdmin()">
   <div class="modal" role="dialog" aria-modal="true">
     <button type="button" class="modal-close" onclick="ltCerrarModalAdmin()">&times;</button>
@@ -711,7 +713,6 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
     </div>
   </div>
 </div>
-
 <script>
 const LT_API_URL = "https://script.google.com/macros/s/AKfycbzuOc6WzmLcdPExPJdeRr3ucnll87YoK23YH9nEcJhV9PcW-epK8vvmys4QRoVZKcG3LQ/exec";
 const LT_KEYS = {
@@ -777,6 +778,7 @@ let ltZoomScrollTimer = null, ltAdminLockTimer = null, ltVistaTimer = null, ltDe
 
 const $ = (id) => document.getElementById(id);
 const ltEscapeAttr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}` : String(u || "");
 const ltSaveLS = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (_) {} };
 const ltLoadLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
 const ltApiPost = async (payload) => (await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })).json();
@@ -786,7 +788,7 @@ const ltObtenerLogoActivo = () => { try { return localStorage.getItem(LT_KEYS.lo
 function ltSincronizarInputsLogo() { const inp = $("admLogoUrlInput"); if (inp && document.activeElement !== inp) inp.value = ltObtenerLogoActivo(); }
 function ltAplicarLogoPortal() {
   const img = $("portalBrandLogo"), fb = $("portalBrandFallback");
-  if (img) { img.style.display = "block"; if (fb) fb.style.display = "none"; img.src = ltObtenerLogoActivo(); }
+  if (img) { img.style.display = "block"; if (fb) fb.style.display = "none"; img.src = ltImgUrl(ltObtenerLogoActivo(), 320); }
   ltSincronizarInputsLogo();
 }
 function ltAplicarLogoUrlManual(val) { ltSaveLS(LT_KEYS.logo, String(val || "").trim() || LT_LOGO_DEFAULT_URL); ltAplicarLogoPortal(); ltActualizarVistaRecibo(); }
@@ -883,7 +885,7 @@ async function ltIniciarDemoReserva(veces = 2) {
   const resUsd = prop.contrato?.reservaTipo === "fijo" ? Number(prop.contrato.reservaValor || 50) : Number(((Number(paq.precioUsd || 0) * (Number(prop.contrato?.reservaValor || 50) / 100))).toFixed(2));
   const metodo = prop.tasasPagos?.[0] || "Pago Móvil (Tasa Euro BCV)", hIn = prop.horarioEntrada || "8:00 AM", hOut = prop.horarioSalida || "4:00 PM";
   const imgDemo = document.querySelector("#demoRoomCard img"), tDemo = document.querySelector("#demoRoomCard div > div:first-child"), pDemo = document.querySelector("#demoRoomCard div > div:last-child");
-  if (imgDemo) imgDemo.src = prop.imagen || prop.galeria?.[0] || "";
+  if (imgDemo) imgDemo.src = ltImgUrl(prop.imagen || prop.galeria?.[0] || "", 320);
   if (tDemo) tDemo.textContent = `${prop.nombre} · ${paq.label}`;
   if (pDemo) pDemo.textContent = `$${Number(paq.precioUsd || 0)}`;
   if ($("demoPaquete")) $("demoPaquete").innerHTML = `<option>${ltEscapeAttr(paq.label)} — $${Number(paq.precioUsd || 0)}</option>`;
@@ -1097,7 +1099,7 @@ const ltHtmlFilaPlanHabitacion = (p) => `<div class="room-plan-row"><div class="
 
 function ltRenderHabFotosThumbs(habId) {
   const box = document.querySelector(`.room-editor-card[data-hab-id="${habId}"] .hab-fotos-thumbs`); if (!box) return;
-  box.innerHTML = (ltHabFotosMap.get(habId) || []).slice(0, LT_MAX_FOTOS_TIRAS).map((u, i) => `<div class="avif-thumb" style="width:74px;"><img src="${u}" style="height:42px;" /><div class="avif-thumb-actions"><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoHab('${habId}',${i})">×</button></div></div>`).join("");
+  box.innerHTML = (ltHabFotosMap.get(habId) || []).slice(0, LT_MAX_FOTOS_TIRAS).map((u, i) => `<div class="avif-thumb" style="width:74px;"><img src="${ltImgUrl(u, 200)}" style="height:42px;" /><div class="avif-thumb-actions"><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoHab('${habId}',${i})">×</button></div></div>`).join("");
 }
 function ltQuitarFotoHab(habId, idx) { const arr = (ltHabFotosMap.get(habId) || []).slice(); arr.splice(idx, 1); ltHabFotosMap.set(habId, arr); ltRenderHabFotosThumbs(habId); }
 async function ltSubirFotosHab(habId, input) {
@@ -1131,7 +1133,7 @@ function ltMoverFotoBorrador(i, d) { const t = i + d; if (t >= 0 && t < ltBorrad
 function ltQuitarFotoBorrador(i) { ltBorradorFotos.splice(i, 1); ltRenderThumbsBorrador(); }
 function ltRenderThumbsBorrador() {
   const th = $("admAvifThumbs"); if (!th) return;
-  th.innerHTML = ltBorradorFotos.map((u, i) => `<div class="avif-thumb"><img src="${u}" alt="Foto ${i + 1}" /><div>${i === 0 ? "Portada activa" : "#" + (i + 1)}</div><div class="avif-thumb-actions"><button type="button" class="btn btn-outline btn-sm btn-cover ${i === 0 ? "is-cover" : ""}" onclick="ltSetPortadaBorrador(${i})">${i === 0 ? "Portada" : "Hacer portada"}</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},-1)">←</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},1)">→</button><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})">×</button></div></div>`).join("");
+  th.innerHTML = ltBorradorFotos.map((u, i) => `<div class="avif-thumb"><img src="${ltImgUrl(u, 220)}" alt="Foto ${i + 1}" /><div>${i === 0 ? "Portada activa" : "#" + (i + 1)}</div><div class="avif-thumb-actions"><button type="button" class="btn btn-outline btn-sm btn-cover ${i === 0 ? "is-cover" : ""}" onclick="ltSetPortadaBorrador(${i})">${i === 0 ? "Portada" : "Hacer portada"}</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},-1)">←</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverFotoBorrador(${i},1)">→</button><button type="button" class="btn btn-danger btn-sm" onclick="ltQuitarFotoBorrador(${i})">×</button></div></div>`).join("");
 }
 async function ltConvertirAvifDesdeInput() {
   const inp = $("admFotosInput"), files = Array.from(inp?.files || []), st = $("admAvifStatus");
@@ -1189,7 +1191,7 @@ function ltMapearBeneficios(h) {
 function ltAbrirZoomImagenDirecta(url, titulo) {
   if (!url) return; ltZoomFotoIdx = 0; ltZoomActivo = false;
   $("zoomTitle").textContent = titulo || "Documento adjunto";
-  $("zoomTrack").innerHTML = `<div class="zoom-slide"><img src="${ltEscapeAttr(url)}" alt="${ltEscapeAttr(titulo || "Documento")}" onclick="ltToggleZoom(this)" /></div>`;
+  $("zoomTrack").innerHTML = `<div class="zoom-slide"><img src="${ltEscapeAttr(ltImgUrl(url, 1400))}" alt="${ltEscapeAttr(titulo || "Documento")}" decoding="async" onclick="ltToggleZoom(this)" /></div>`;
   $("zoomThumbs").innerHTML = ""; $("zoomCounter").textContent = "1 / 1"; $("zoomBackdrop").classList.add("open");
 }
 function ltAbrirZoom(propId, fotoIdx) {
@@ -1197,8 +1199,8 @@ function ltAbrirZoom(propId, fotoIdx) {
   const gal = (p.galeria?.length ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL); if (!gal.length) return;
   ltZoomFotoIdx = Math.max(0, Math.min(gal.length - 1, fotoIdx || 0)); ltZoomActivo = false;
   $("zoomTitle").textContent = p.nombre;
-  $("zoomTrack").innerHTML = gal.map((u, i) => `<div class="zoom-slide"><img src="${u}" alt="${ltEscapeAttr(p.nombre)} ${i + 1}" onclick="ltToggleZoom(this)" /></div>`).join("");
-  $("zoomThumbs").innerHTML = gal.map((u, i) => `<img src="${u}" class="${i === ltZoomFotoIdx ? "active" : ""}" onclick="ltIrFotoZoom(${i})" />`).join("");
+  $("zoomTrack").innerHTML = gal.map((u, i) => `<div class="zoom-slide"><img src="${ltImgUrl(u, 1400)}" alt="${ltEscapeAttr(p.nombre)} ${i + 1}" decoding="async" onclick="ltToggleZoom(this)" /></div>`).join("");
+  $("zoomThumbs").innerHTML = gal.map((u, i) => `<img src="${ltImgUrl(u, 160)}" width="68" height="48" class="${i === ltZoomFotoIdx ? "active" : ""}" onclick="ltIrFotoZoom(${i})" />`).join("");
   $("zoomBackdrop").classList.add("open"); requestAnimationFrame(() => ltIrFotoZoom(ltZoomFotoIdx, false));
 }
 function ltIrFotoZoom(idx, smooth = true) {
@@ -1270,7 +1272,7 @@ function ltRenderCatalogo(lista, presupuestoMax = 0) {
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
     const skills = (p.habilidades || []).map(s => `<button type="button" class="skill-pill ${ltComodidadFiltro && String(s).toLowerCase() === ltComodidadFiltro.toLowerCase() ? "active" : ""}" onclick="event.stopPropagation();ltToggleComodidadFiltro('${ltEscapeAttr(s)}')">${ltEscapeAttr(s)}</button>`).join("");
     const ubicHtml = p.ubicacionUrl ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>` : `${p.distancia || p.zona}`;
-    const slidesHtml = gal.map((u, i) => `<img src="${u}" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" onclick="ltAbrirZoom('${p.id}', ${i})" />`).join("");
+    const slidesHtml = gal.map((u, i) => `<img src="${ltImgUrl(u, 800)}" width="400" height="185" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" decoding="async" onclick="ltAbrirZoom('${p.id}', ${i})" />`).join("");
     const navHtml = gal.length > 1 ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button><button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button><div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>` : "";
     const planes = p.paquetes?.length ? p.paquetes : (p.habitaciones || []).flatMap(h => h.planes?.length ? h.planes : [{ precioUsd: h.precio || p.precioNoche || 0 }]);
     const precios = planes.map(pl => Number(pl.precioUsd || 0)).filter(n => n > 0), minP = precios.length ? Math.min(...precios) : Number(p.precioNoche || 0);
@@ -1349,10 +1351,10 @@ function ltRenderOpcionesHabitacionesModal() {
   const box = $("roomsList"); if (!box || !ltPropActual) return;
   if (ltPropActual.tipo === "casa") {
     const img0 = (ltPropActual.galeria?.[0]) || ltPropActual.imagen, selVal = $("cotPaquete")?.value || "0";
-    box.innerHTML = ltObtenerPaquetesActivos().map((pl, i) => `<div class="room-card ${String(i) === selVal ? "selected" : ""}" data-paq-idx="${i}" onclick="ltSeleccionarPlanCasaModal(${i})"><img src="${img0}" /><div><div style="font-size:13px;font-weight:700;">Casa Completa · ${pl.label}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">$${pl.precioUsd}</div></div></div>`).join("");
+    box.innerHTML = ltObtenerPaquetesActivos().map((pl, i) => `<div class="room-card ${String(i) === selVal ? "selected" : ""}" data-paq-idx="${i}" onclick="ltSeleccionarPlanCasaModal(${i})"><img src="${ltImgUrl(img0, 320)}" width="118" height="82" alt="${ltEscapeAttr(pl.label)}" /><div><div style="font-size:13px;font-weight:700;">Casa Completa · ${pl.label}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">$${pl.precioUsd}</div></div></div>`).join("");
     return;
   }
-  box.innerHTML = (ltPropActual.habitaciones || []).map(h => `<div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')"><img src="${h.imagen || ltPropActual.imagen}" /><div><div style="font-size:13px;font-weight:700;">${h.nombre}</div><div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div></div></div>`).join("");
+  box.innerHTML = (ltPropActual.habitaciones || []).map(h => `<div class="room-card ${h.id === ltHabActualId ? "selected" : ""}" data-hab-id="${ltEscapeAttr(h.id)}" onclick="ltSeleccionarHabitacionModal('${ltEscapeAttr(h.id)}')"><img src="${ltImgUrl(h.imagen || ltPropActual.imagen, 320)}" width="118" height="82" alt="${ltEscapeAttr(h.nombre)}" /><div><div style="font-size:13px;font-weight:700;">${h.nombre}</div><div style="font-size:11px;color:var(--muted);">${h.detalle || ""}</div><div style="font-size:12px;font-weight:700;margin-top:4px;">Desde $${h.precio}</div></div></div>`).join("");
 }
 function ltSeleccionarPlanCasaModal(i) { if ($("cotPaquete")) $("cotPaquete").value = String(i); document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.paqIdx === String(i))); ltRenderCotizacion(); }
 function ltSeleccionarHabitacionModal(id) { ltHabActualId = id; document.querySelectorAll("#roomsList .room-card").forEach(el => el.classList.toggle("selected", el.dataset.habId === id)); ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderCotizacion(); }
@@ -1644,7 +1646,7 @@ function ltRenderDocumentosAdmin() {
   const list = $("admListaDocumentos"); if (!list) return;
   list.innerHTML = filtrados.length ? filtrados.map(d => {
     const src = d.driveUrl || d.dataUrl || "", esPdf = String(d.mime || "").includes("pdf") || String(d.archivo || "").toLowerCase().endsWith(".pdf");
-    const media = esPdf ? `<div class="doc-pdf-box">PDF</div>` : `<img src="${ltEscapeAttr(src)}" alt="${ltEscapeAttr(d.archivo)}" onclick="ltAbrirZoomImagenDirecta('${ltEscapeAttr(src)}', '${ltEscapeAttr((d.acompanante || d.cliente) + " · " + d.archivo)}')" />`;
+    const media = esPdf ? `<div class="doc-pdf-box">PDF</div>` : `<img src="${ltEscapeAttr(ltImgUrl(src, 320))}" alt="${ltEscapeAttr(d.archivo)}" onclick="ltAbrirZoomImagenDirecta('${ltEscapeAttr(src)}', '${ltEscapeAttr((d.acompanante || d.cliente) + " · " + d.archivo)}')" />`;
     return `<div class="doc-card">${media}<div><strong>${ltEscapeAttr(d.acompanante || d.cliente)}</strong><div style="color:var(--muted);font-size:10px;">Titular: ${ltEscapeAttr(d.cliente)}</div><div style="color:var(--muted);font-size:10px;word-break:break-all;">${ltEscapeAttr(d.archivo)}</div></div><div style="display:flex;gap:4px;flex-wrap:wrap;">${esPdf ? `<a class="btn btn-outline btn-sm" href="${ltEscapeAttr(src)}" target="_blank" rel="noopener">Abrir</a>` : `<button type="button" class="btn btn-outline btn-sm" onclick="ltAbrirZoomImagenDirecta('${ltEscapeAttr(src)}', '${ltEscapeAttr((d.acompanante || d.cliente) + " · " + d.archivo)}')">Ver</button>`}<button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div></div>`;
   }).join("") : `<div style="font-size:12px;color:var(--muted);grid-column:1/-1;">Sin documentos adjuntos para este filtro.</div>`;
 }
