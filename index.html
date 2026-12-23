@@ -23,8 +23,8 @@
   --low-text: #92400e;
   --sold-bg: #fee2e2;
   --sold-text: #dc2626;
-  --sel-bg: #3b9aa6;
-  --preview-bg: rgba(59, 154, 166, 0.22);
+  --sel-bg: #16a34a;
+  --preview-bg: rgba(22, 163, 74, 0.20);
   --radius: 14px;
   --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
@@ -471,15 +471,18 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; user-select: none; transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-.day-cell:not(.empty):not(.sold):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(59, 154, 166, 0.45); }
+.day-cell:not(.empty):not(.sold):hover { transform: scale(1.06); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.45); }
 .day-cell.empty { cursor: default; }
 .day-cell.avail { background: var(--avail-bg); color: var(--avail-text); }
 .day-cell.low { background: var(--low-bg); color: var(--low-text); }
-.day-cell.sold { background: var(--sold-bg); color: var(--sold-text); text-decoration: line-through; cursor: not-allowed; }
-.day-cell.preview { background: var(--preview-bg) !important; color: var(--navy) !important; }
+.day-cell.sold { background: #dc2626; color: #fff; text-decoration: line-through; cursor: not-allowed; }
+.day-cell.preview { background: var(--preview-bg) !important; color: #14532d !important; }
 .day-cell.selected { background: var(--sel-bg) !important; color: #fff !important; }
-.day-cell.endpoint { box-shadow: inset 0 0 0 2px #0f172a; }
-.date-summary-bar { margin-top: 12px; background: var(--primary); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
+.day-cell.endpoint { box-shadow: inset 0 0 0 2px #052e16; }
+.day-cell.admin-avail { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.day-cell.admin-sold { background: #dc2626; color: #fff; font-weight: 800; border: 1px solid #991b1b; }
+
+.date-summary-bar { margin-top: 12px; background: var(--sel-bg); color: #fff; text-align: center; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
 .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: var(--muted); }
 .legend-item { display: inline-flex; align-items: center; gap: 5px; }
 .leg-box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
@@ -542,6 +545,11 @@ body {
 .admin-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .admin-item.editing { border-color: var(--primary); background: #fffaf8; }
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.doc-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-top: 10px; }
+.doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #f8fafc; display: grid; gap: 6px; font-size: 11px; }
+.doc-card img { width: 100%; height: 105px; object-fit: cover; border-radius: 7px; cursor: zoom-in; background: #e2e8f0; }
+.doc-pdf-box { height: 105px; border-radius: 7px; background: #fee2e2; color: #991b1b; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
 
 /* Estilos Recibos LOVE TRAVEL (Carta limpia + marca de agua con logo) */
 @page { size: letter portrait; margin: 10mm; }
@@ -661,13 +669,13 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
         <div class="search-field"><div><label for="municipioFilter">Municipio</label><select id="municipioFilter" onchange="ltOnMunicipioChange()" disabled><option value="">Todos los municipios</option></select></div></div>
         <div class="search-field"><div><label for="daysFilter">Días</label><select id="daysFilter" onchange="ltAplicarFiltros()"><option value="">Cualquiera</option><option value="1">1 día</option><option value="2">2 días</option><option value="3">3 días</option><option value="4">4+ días</option></select></div></div>
         <div class="search-field"><div><label for="budgetFilter">Presupuesto (USD)</label><input id="budgetFilter" type="number" min="1" step="10" placeholder="Ej: 300" oninput="ltAplicarFiltros()" /></div></div>
-        <div class="search-field" onclick="ltToggleHeroCalendario(event)"><div><label for="heroFechasBtn">Fechas (40 días)</label><input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" /></div></div>
+        <div class="search-field" onclick="ltToggleHeroCalendario(event)"><div><label for="heroFechasBtn">Fechas (2 meses)</label><input id="heroFechasBtn" type="text" readonly value="Cualquier fecha" /></div></div>
         <div class="search-field"><div><label for="guestsInput">Huéspedes</label><select id="guestsInput" onchange="ltAplicarFiltros()"><option value="1" selected>1+ huéspedes</option><option value="4">4+ huéspedes</option><option value="7">7+ huéspedes</option><option value="10">10+ huéspedes</option><option value="12">12+ huéspedes</option></select></div></div>
         <button type="submit" class="btn btn-primary">Buscar</button>
 
         <div class="hero-cal-pop" id="heroCalPop" onclick="event.stopPropagation()">
           <div class="hero-cal-top">
-            <strong id="heroCalResumen">Selecciona entrada y salida (próximos 40 días)</strong>
+            <strong id="heroCalResumen">Selecciona entrada y salida (próximos 2 meses)</strong>
             <div style="display:flex;gap:6px;">
               <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltroFechas()">Cualquier fecha</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="ltCerrarHeroCalendario()">Listo</button>
@@ -696,9 +704,9 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
     </section>
     <main class="container">
       <div class="steps-grid">
-        <article class="guide-card"><div class="guide-num">1</div><h3>Explora y cotiza en la página</h3><p>Elige tu casa o posada, toca las fotos para verlas en zoom y pulsa <strong>Cotizar</strong> para seleccionar fechas, personas y método de pago.</p></article>
+        <article class="guide-card"><div class="guide-num">1</div><h3>Explora y cotiza en la página</h3><p>Elige tu casa o posada, toca las fotos para verlas en zoom y pulsa <strong>Cotizar</strong> para seleccionar fechas, personas, documento y método de pago.</p></article>
         <article class="guide-card"><div class="guide-num">2</div><h3>Conversa con la administración</h3><p>Al enviar la solicitud, Kathe desde la administración de lovetravel.lat te contacta por WhatsApp para validar disponibilidad.</p></article>
-        <article class="guide-card"><div class="guide-num">3</div><h3>Realiza el abono de reserva</h3><p>Bloquea tu fecha enviando el abono correspondiente y comparte el comprobante por el mismo chat.</p></article>
+        <article class="guide-card"><div class="guide-num">3</div><h3>Realiza el abono de reserva</h3><p>Bloquea tu fecha enviando el abono correspondiente y comparte el comprobante y cédulas/pasaportes por el mismo chat.</p></article>
         <article class="guide-card"><div class="guide-num">4</div><h3>Recibe tu recibo en PDF</h3><p>Una vez verificado el pago, te enviamos el recibo oficial de LOVE TRAVEL en PDF con su correlativo.</p></article>
       </div>
 
@@ -717,7 +725,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
         <div class="modal-grid" style="margin-top:12px;">
           <div class="cal-panel">
             <div class="cal-header-row">
-              <h3>Consulta de Disponibilidad: Próximos 40 días</h3>
+              <h3>Consulta de Disponibilidad: Próximos 2 meses</h3>
               <span class="pill-meta" id="demoRangoBadge">21/12/2026 → 23/12/2026 (3 días)</span>
             </div>
             <div class="date-summary-bar" id="demoDateBar">21/12/2026 → 23/12/2026 (3 días)</div>
@@ -749,7 +757,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
                 <div class="field"><label for="demoPersonas">Personas</label><input id="demoPersonas" type="text" readonly value="10" /></div>
               </div>
               <div class="field"><label for="demoPago">Moneda / Método de pago del proveedor</label><input id="demoPago" type="text" readonly value="Pago Móvil (Tasa Euro BCV)" /></div>
-              <div class="field"><label for="demoNombre">Tu nombre (obligatorio)</label><input id="demoNombre" type="text" readonly placeholder="Ej: José Pérez" /></div>
+              <div class="field"><label for="demoNombre">Tu nombre y documento (obligatorio)</label><input id="demoNombre" type="text" readonly placeholder="Ej: José Pérez" /></div>
               <div class="form-row">
                 <div class="field"><label for="demoPais">País (código)</label><input id="demoPais" type="text" readonly value="🇻🇪 Venezuela (+58)" /></div>
                 <div class="field"><label for="demoWhatsApp">Tu WhatsApp (máx. 10 dígitos)</label><input id="demoWhatsApp" type="text" readonly placeholder="Ej: 4141234567" /></div>
@@ -824,13 +832,13 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
 
     <div class="modal-grid">
       <div class="cal-panel">
-        <div class="cal-header-row"><h3>Consulta de Disponibilidad: Próximos 40 días</h3><button type="button" class="btn btn-outline btn-sm" onclick="ltResetRango()">Limpiar rango</button></div>
+        <div class="cal-header-row"><h3>Consulta de Disponibilidad: Próximos 2 meses</h3><button type="button" class="btn btn-outline btn-sm" onclick="ltResetRango()">Limpiar rango</button></div>
         <div class="months-grid" id="monthsContainer" onmouseleave="ltHoverFecha(null)"></div>
         <div class="date-summary-bar" id="dateSummaryBar">Selecciona fechas</div>
         <div class="cal-legend">
           <span class="legend-item"><i class="leg-box" style="background:var(--avail-bg);"></i> Disponible</span>
           <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);"></i> Hold / Últimas</span>
-          <span class="legend-item"><i class="leg-box" style="background:var(--sold-bg);"></i> Reservado</span>
+          <span class="legend-item"><i class="leg-box" style="background:#dc2626;"></i> Ocupado / Reservado</span>
         </div>
         <div class="info-box" id="modalAmenitiesBox"></div>
         <div class="info-box" id="modalContratoBox"></div>
@@ -846,7 +854,20 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
             <div class="field"><label for="cotHuespedes">Personas</label><input id="cotHuespedes" type="number" min="1" max="40" value="10" onchange="ltRenderCotizacion()" /></div>
           </div>
           <div class="field"><label for="cotTasa">Moneda / Método de pago del proveedor</label><select id="cotTasa" onchange="ltRenderCotizacion()"></select></div>
-          <div class="field"><label for="cotNombre">Tu nombre (obligatorio)</label><input id="cotNombre" type="text" placeholder="Ej: José Pérez" /></div>
+          <div class="field"><label for="cotNombre">Tu nombre completo (obligatorio)</label><input id="cotNombre" type="text" placeholder="Ej: José Pérez" /></div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cotDocTipo">Documento de identidad (obligatorio)</label>
+              <select id="cotDocTipo" onchange="ltOnChangeTipoDocCot()">
+                <option value="Cédula" selected>Cédula de Identidad</option>
+                <option value="Pasaporte">Pasaporte</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cotDocNum"><span id="cotDocLabel">Número de Cédula (obligatorio)</span></label>
+              <input id="cotDocNum" type="text" placeholder="Ej: V-20749523" oninput="this.value=this.value.toUpperCase()" />
+            </div>
+          </div>
           <div class="form-row">
             <div class="field">
               <label for="cotPais">País (código)</label>
@@ -875,6 +896,37 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
           <button type="button" class="btn btn-primary" id="btnEnviarCot" onclick="ltEnviarSolicitudCotizacion()">Enviar Solicitud de Cotización</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Administrador: Calendario de Disponibilidad por Proveedor (2 meses) -->
+<div class="modal-backdrop" id="adminCalBackdrop" style="z-index:170;" onclick="if(event.target === this) ltCerrarCalendarioAdminProveedor()">
+  <div class="modal" style="max-width:780px;" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" onclick="ltCerrarCalendarioAdminProveedor()">&times;</button>
+    <div class="modal-head">
+      <div>
+        <h2 id="admCalTitulo">Calendario del Proveedor</h2>
+        <div class="modal-head-sub" id="admCalSubtitulo">Haz clic sobre cualquier día para marcarlo en ROJO (Ocupado) o volverlo a VERDE (Disponible).</div>
+      </div>
+      <span class="pill-meta" id="admCalContador">0 días ocupados</span>
+    </div>
+
+    <div class="cal-panel">
+      <div class="cal-header-row">
+        <strong>Vista de 2 meses de anticipación (60 días)</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarBloqueosAdminProveedor()">Liberar todo (Verde)</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarCalendarioAdminProveedor()">Guardar Fechas Ocupadas</button>
+        </div>
+      </div>
+      <div class="months-grid" id="admCalMonthsContainer"></div>
+      <div class="cal-legend" style="margin-top:12px;">
+        <span class="legend-item"><i class="leg-box" style="background:#16a34a;"></i> Disponible (Cliente lo ve verde)</span>
+        <span class="legend-item"><i class="leg-box" style="background:#dc2626;"></i> Ocupado manual (Cliente lo ve bloqueado en rojo)</span>
+        <span class="legend-item"><i class="leg-box" style="background:var(--low-bg);"></i> Hold / Reserva web</span>
+      </div>
+      <div id="admCalStatus" style="font-size:12px;color:var(--muted);font-weight:600;margin-top:8px;"></div>
     </div>
   </div>
 </div>
@@ -937,7 +989,13 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
           </aside>
 
           <form class="form-box" onsubmit="event.preventDefault(); ltGuardarPropiedadAdmin();">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><h3 style="font-size:16px;" id="admFormTitulo">1. Registrar Proveedor</h3><button type="submit" class="btn btn-primary">Guardar Proveedor</button></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:16px;" id="admFormTitulo">1. Registrar Proveedor</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnAbrirCalEdit" style="display:none;" onclick="ltAbrirCalendarioAdminProveedor(document.getElementById('admEditId').value)">Calendario (2 meses)</button>
+                <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
+              </div>
+            </div>
             <input type="hidden" id="admEditId" />
             <div class="admin-steps" id="admStepsNav">
               <button type="button" class="step-btn active" data-step="stepDatos" onclick="ltCambiarPasoAdmin(this)">1. Proveedor y Ubicación</button>
@@ -946,7 +1004,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
               <button type="button" class="step-btn" data-step="stepCondiciones" onclick="ltCambiarPasoAdmin(this)">4. Condiciones</button>
             </div>
             <div class="step-card active" id="stepDatos">
-              <div class="form-row"><div class="field"><label for="admTipo">Categoría</label><select id="admTipo" onchange="ltToggleSeccionHabitacionesAdmin()"><option value="casa">Casa Completa</option><option value="posada">Posada (hasta 5 hab. con planes)</option></select></div><div class="field"><label for="admNombre">Nombre del proveedor / propiedad</label><input id="admNombre" required /></div></div>
+              <div class="form-row"><div class="field"><label for="admTipo">Categoría</label><select id="admTipo" onchange="ltToggleSeccionHabitacionesAdmin()"><option value="casa">Casa Completa (1 reserva a la vez)</option><option value="posada">Posada (hasta 5 hab. con planes)</option></select></div><div class="field"><label for="admNombre">Nombre del proveedor / propiedad</label><input id="admNombre" required /></div></div>
               <div class="form-row-3"><div class="field"><label for="admEstado">Estado</label><select id="admEstado" onchange="ltOnAdminEstadoChange()"></select></div><div class="field"><label for="admMunicipio">Municipio</label><select id="admMunicipio" onchange="ltOnAdminMunicipioChange()"></select></div><div class="field"><label for="admZona">Sector / Zona</label><input id="admZona" required /></div></div>
               <div class="form-row"><div class="field"><label for="admUbicacionRef">Ubicación / Referencia exacta</label><input id="admUbicacionRef" /></div><div class="field"><label for="admUbicacionUrl">URL de ubicación (Google Maps)</label><input id="admUbicacionUrl" type="url" /></div></div>
               <div class="field"><label for="admFotosInput">Fotos del carrusel (hasta 20)</label><input id="admFotosInput" type="file" accept="image/*" multiple /><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="ltConvertirAvifDesdeInput()">Sumar y convertir a AVIF</button><span id="admAvifStatus" style="font-size:11px;color:var(--muted);"></span></div><div class="avif-thumbs" id="admAvifThumbs"></div></div>
@@ -1028,7 +1086,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
               </div>
               <div class="field"><label for="recCliente">Nombre del cliente *</label><input id="recCliente" type="text" oninput="ltActualizarVistaRecibo()" /></div>
               <div class="form-row">
-                <div class="field"><label for="recRif">RIF o Cédula</label><input id="recRif" type="text" placeholder="V-20.749.523" oninput="ltActualizarVistaRecibo()" /></div>
+                <div class="field"><label for="recRif">RIF o Cédula / Pasaporte</label><input id="recRif" type="text" placeholder="V-20.749.523" oninput="ltActualizarVistaRecibo()" /></div>
                 <div class="field"><label for="recTel">Teléfono</label><input id="recTel" type="text" oninput="ltActualizarVistaRecibo()" /></div>
               </div>
               <div class="form-row">
@@ -1055,13 +1113,20 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
 
       <div id="tabDocumentos" class="tab-pane">
         <div class="form-box">
-          <h3 style="font-size:15px;">Subir Documentos del Cliente</h3>
-          <div class="form-row">
-            <div class="field"><label for="docClienteSel">Cotización / Cliente</label><select id="docClienteSel"></select></div>
-            <div class="field"><label for="docFileInput">Documento (cédula / comprobante)</label><input id="docFileInput" type="file" accept="image/*,.pdf" /></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 style="font-size:15px;">Documentos de Titular y Acompañantes (Compresión Ligera + Historial Visual)</h3>
+            <span class="pill-meta" id="docTotalBadge">0 archivo(s)</span>
           </div>
-          <button type="button" class="btn btn-primary" onclick="ltGuardarDocumentoCliente()">Adjuntar Documento</button>
-          <div id="admListaDocumentos" style="display:grid;gap:8px;margin-top:8px;"></div>
+          <div class="form-row-3">
+            <div class="field"><label for="docClienteSel">Cotización / Cliente</label><select id="docClienteSel" onchange="ltRenderDocumentosAdmin()"></select></div>
+            <div class="field"><label for="docAcompananteNombre">Nombre del acompañante / etiqueta</label><input id="docAcompananteNombre" type="text" placeholder="Ej: Acompañante 1 - María López" /></div>
+            <div class="field"><label for="docFileInput">Documentos (Cédula / Pasaporte / Comprobante)</label><input id="docFileInput" type="file" accept="image/*,.pdf" multiple /></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="ltGuardarDocumentoCliente()">Comprimir y Adjuntar al Historial</button>
+            <span id="docStatusMsg" style="font-size:12px;color:var(--muted);font-weight:600;">Las fotos se comprimen automáticamente en formato ligero para verse rápido en el historial.</span>
+          </div>
+          <div id="admListaDocumentos" class="doc-gallery-grid"></div>
         </div>
       </div>
     </div>
@@ -1083,7 +1148,7 @@ const LT_ADMIN_LOCK_KEY = "LT_ADMIN_LOCK_UNTIL_V1";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
 const LT_ADMIN_MAX_ATTEMPTS = 3;
 const LT_ADMIN_LOCK_MS = 15 * 60 * 1000;
-const LT_VENTANA_DIAS = 40;
+const LT_VENTANA_DIAS = 60; // 2 meses completos de anticipación
 const LT_MAX_FOTOS_TIRAS = 3;
 const LT_MAX_FOTOS_CARRUSEL = 20;
 
@@ -1172,8 +1237,9 @@ const LT_DEMOS_INICIALES = [
       "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
     ],
-    diasAgotados: [4, 5, 6, 18, 19, 32],
-    diasUltimas: [8, 22, 23],
+    bloqueosManuales: [],
+    diasAgotados: [],
+    diasUltimas: [],
     habitaciones: [
       {
         id: "CASA-FULL",
@@ -1210,6 +1276,8 @@ let ltFechaInicio = null;
 let ltFechaFin = null;
 let ltFechaHover = null;
 let ltBloqueosRemotos = new Map();
+let ltAdminCalPropId = null;
+let ltAdminCalSet = new Set();
 let ltBorradorFotos = [];
 let ltHabFotosMap = new Map();
 let ltFiltroCheckin = null;
@@ -1365,6 +1433,14 @@ function ltCambiarVista(viewId, linkEl) {
   }));
 }
 
+function ltOnChangeTipoDocCot() {
+  const tipo = document.getElementById("cotDocTipo")?.value || "Cédula";
+  const lbl = document.getElementById("cotDocLabel");
+  const inp = document.getElementById("cotDocNum");
+  if (lbl) lbl.textContent = tipo === "Pasaporte" ? "Número de Pasaporte (obligatorio)" : "Número de Cédula (obligatorio)";
+  if (inp) inp.placeholder = tipo === "Pasaporte" ? "Ej: P12345678" : "Ej: V-20749523";
+}
+
 function ltOnChangePaisCot() {
   const cod = document.getElementById("cotPais")?.value || "58";
   const cfg = LT_PAISES_TEL[cod] || { max: 10 };
@@ -1471,8 +1547,8 @@ async function ltIniciarDemoReserva(veces = 2) {
     if (!await ltEscribirCampoDemoAsync("demoPersonas", String(prop.capacidadMax || 10), runId)) return;
     if (!await ltEscribirCampoDemoAsync("demoPago", metodo, runId)) return;
 
-    if (paso) paso.textContent = "3/5 Escribiendo nombre del cliente...";
-    if (!await ltEscribirCampoDemoAsync("demoNombre", "Kevin", runId)) return;
+    if (paso) paso.textContent = "3/5 Escribiendo nombre y documento del cliente...";
+    if (!await ltEscribirCampoDemoAsync("demoNombre", "Kevin (Cédula V-20749523)", runId)) return;
 
     if (paso) paso.textContent = "4/5 Validando país (+58) y WhatsApp...";
     if (!await ltEscribirCampoDemoAsync("demoPais", "🇻🇪 Venezuela (+58)", runId)) return;
@@ -1486,6 +1562,7 @@ async function ltIniciarDemoReserva(veces = 2) {
     if (prev) {
       prev.textContent =
         `Hola Kevin, te escribimos de lovetravel.lat por tu cotización:\n` +
+        `• Documento: Cédula V-20749523\n` +
         `• Proveedor: ${prop.nombre}\n` +
         `• Personas: ${prop.capacidadMax || 10}\n` +
         `• Horario: Entrada ${hIn} / Salida ${hOut}\n` +
@@ -1498,13 +1575,13 @@ async function ltIniciarDemoReserva(veces = 2) {
     const m3 = document.getElementById("chatMsg3");
     const m4 = document.getElementById("chatMsg4");
 
-    if (m1) { m1.textContent = `Cliente (Kevin): Coticé ${prop.nombre} (${paq.label}). ¿Está disponible?`; m1.classList.add("visible"); }
+    if (m1) { m1.textContent = `Cliente (Kevin · V-20749523): Coticé ${prop.nombre} (${paq.label}). ¿Está disponible?`; m1.classList.add("visible"); }
     if (!await ltEsperarDemo(900, runId)) return;
 
     if (m2) { m2.textContent = `Kathe (LOVE TRAVEL): ¡Hola Kevin! Sí, disponible. Para bloquear la fecha abonas $${reservaUsd.toFixed(2)} por ${metodo}.`; m2.classList.add("visible"); }
     if (!await ltEsperarDemo(950, runId)) return;
 
-    if (m3) { m3.textContent = `Cliente (Kevin): Listo, envío el comprobante del abono de $${reservaUsd.toFixed(2)}.`; m3.classList.add("visible"); }
+    if (m3) { m3.textContent = `Cliente (Kevin): Listo, envío el comprobante del abono de $${reservaUsd.toFixed(2)} y las cédulas de mis acompañantes.`; m3.classList.add("visible"); }
     if (!await ltEsperarDemo(950, runId)) return;
 
     if (m4) {
@@ -1521,7 +1598,7 @@ async function ltIniciarDemoReserva(veces = 2) {
 function ltIsoLocal(dateObj) { return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`; }
 function ltParseIsoLocal(iso) { const [y, m, d] = String(iso).split("-").map(Number); const dt = new Date(y, (m || 1) - 1, d || 1); dt.setHours(0, 0, 0, 0); return dt; }
 function ltHoyStart() { const h = new Date(); h.setHours(0, 0, 0, 0); return h; }
-function ltEnVentana40Dias(dt) { const hoy = ltHoyStart(); const lim = new Date(hoy.getTime() + (LT_VENTANA_DIAS - 1) * 86400000); return dt >= hoy && dt <= lim; }
+function ltEnVentana60Dias(dt) { const hoy = ltHoyStart(); const lim = new Date(hoy.getTime() + (LT_VENTANA_DIAS - 1) * 86400000); return dt >= hoy && dt <= lim; }
 
 function ltDedupReglas(reglas, edadNinos) {
   const seen = new Set();
@@ -1635,7 +1712,12 @@ async function ltSincronizarCatalogoRemoto() {
       if (Array.isArray(data.config.metodos_pago_custom)) { ltMetodosPagoCustom = data.config.metodos_pago_custom; localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom)); }
       ltRenderAdminComodidadesYPagos();
     }
-    if (Array.isArray(data.propiedades) && data.propiedades.length) { ltPropiedades = data.propiedades; ltGuardarCatalogo(); ltAplicarFiltros(); }
+    if (Array.isArray(data.propiedades) && data.propiedades.length) {
+      ltPropiedades = data.propiedades;
+      ltGuardarCatalogo();
+      ltAplicarFiltros();
+      ltRenderAdminLista();
+    }
   } catch (_) {}
 }
 
@@ -1769,7 +1851,7 @@ async function ltConvertirAvifDesdeInput() {
 function ltToggleHeroCalendario(ev) { ev.stopPropagation(); const pop = document.getElementById("heroCalPop"); pop.classList.toggle("open"); if (pop.classList.contains("open")) ltRenderHeroCalendario(); }
 function ltCerrarHeroCalendario() { document.getElementById("heroCalPop").classList.remove("open"); }
 function ltLimpiarFiltroFechas() { ltFiltroCheckin = null; ltFiltroCheckout = null; document.getElementById("heroFechasBtn").value = "Cualquier fecha"; ltRenderHeroCalendario(); ltAplicarFiltros(); }
-function ltPickFiltroFecha(iso) { const dt = ltParseIsoLocal(iso); if (!ltEnVentana40Dias(dt)) return; if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) { ltFiltroCheckin = dt; ltFiltroCheckout = null; } else ltFiltroCheckout = dt; const f1 = ltFiltroCheckin ? ltFiltroCheckin.toLocaleDateString("es-VE") : ""; const f2 = ltFiltroCheckout ? ltFiltroCheckout.toLocaleDateString("es-VE") : ""; document.getElementById("heroFechasBtn").value = f1 && f2 ? `${f1} - ${f2}` : (f1 || "Cualquier fecha"); ltRenderHeroCalendario(); ltAplicarFiltros(); }
+function ltPickFiltroFecha(iso) { const dt = ltParseIsoLocal(iso); if (!ltEnVentana60Dias(dt)) return; if (!ltFiltroCheckin || (ltFiltroCheckin && ltFiltroCheckout) || dt < ltFiltroCheckin) { ltFiltroCheckin = dt; ltFiltroCheckout = null; } else ltFiltroCheckout = dt; const f1 = ltFiltroCheckin ? ltFiltroCheckin.toLocaleDateString("es-VE") : ""; const f2 = ltFiltroCheckout ? ltFiltroCheckout.toLocaleDateString("es-VE") : ""; document.getElementById("heroFechasBtn").value = f1 && f2 ? `${f1} - ${f2}` : (f1 || "Cualquier fecha"); ltRenderHeroCalendario(); ltAplicarFiltros(); }
 function ltRenderHeroCalendario() {
   const cont = document.getElementById("heroMonthsContainer"); if (!cont) return; const hoy = ltHoyStart(); const mesesMap = new Map();
   for (let i = 0; i < LT_VENTANA_DIAS; i++) { const d = new Date(hoy.getTime() + i * 86400000); const mk = `${d.getFullYear()}-${d.getMonth()}`; if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() }); }
@@ -1779,7 +1861,7 @@ function ltRenderHeroCalendario() {
     let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
     for (let day = 1; day <= total; day++) {
       const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
-      if (!ltEnVentana40Dias(dObj)) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
+      if (!ltEnVentana60Dias(dObj)) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
       const k = ltIsoLocal(dObj);
       let cls = "avail";
       if (ltFiltroCheckin && !ltFiltroCheckout && dObj.getTime() === ltFiltroCheckin.getTime()) cls = "selected endpoint";
@@ -1792,6 +1874,16 @@ function ltRenderHeroCalendario() {
 document.addEventListener("click", () => ltCerrarHeroCalendario());
 
 function ltMapearBeneficios(habilidades) { const t = (habilidades || []).join(" ").toLowerCase(); const out = []; if (t.includes("piscina")) out.push("piscina"); if (t.includes("cocina") || t.includes("parrillera")) out.push("cocina"); if (t.includes("pet") || t.includes("mascota")) out.push("mascotas"); if (t.includes("wifi") || t.includes("wi-fi")) out.push("wifi"); if (t.includes("frente al mar")) out.push("frente_mar"); if (t.includes("playa") || t.includes("río") || t.includes("rio")) out.push("cerca_playa"); return out; }
+
+function ltAbrirZoomImagenDirecta(url, titulo) {
+  if (!url) return;
+  ltZoomPropId = null; ltZoomFotoIdx = 0; ltZoomActivo = false;
+  document.getElementById("zoomTitle").textContent = titulo || "Documento adjunto";
+  document.getElementById("zoomTrack").innerHTML = `<div class="zoom-slide"><img src="${ltEscapeAttr(url)}" alt="${ltEscapeAttr(titulo || "Documento")}" onclick="ltToggleZoom(this)" /></div>`;
+  document.getElementById("zoomThumbs").innerHTML = "";
+  document.getElementById("zoomCounter").textContent = "1 / 1";
+  document.getElementById("zoomBackdrop").classList.add("open");
+}
 
 function ltAbrirZoom(propId, fotoIdx) {
   const p = ltPropiedades.find(x => x.id === propId); if (!p) return;
@@ -1815,10 +1907,43 @@ function ltMoverCardCarrusel(ev, id, dir) { ev.stopPropagation(); const wrap = d
 function ltSincronizarDotsCarrusel(id, idx) { const d = document.getElementById("dots_" + id); if (d) d.querySelectorAll(".carousel-dot").forEach((el, i) => el.classList.toggle("active", i === idx)); }
 function ltOnCardScroll(id, wrap) { const w = wrap.clientWidth || 1; const total = wrap.querySelectorAll("img").length; if (total <= 1) return; const idx = Math.max(0, Math.min(total - 1, Math.round(wrap.scrollLeft / w))); ltCardFotoIdx.set(id, idx); ltSincronizarDotsCarrusel(id, idx); }
 
+function ltPropiedadDisponibleEnRango(p, dIni, dFin) {
+  if (!dIni) return true;
+  const fin = dFin && dFin >= dIni ? dFin : dIni;
+  const manualSet = new Set(Array.isArray(p.bloqueosManuales) ? p.bloqueosManuales : []);
+  const resSet = new Set();
+
+  ltCotizaciones.forEach(c => {
+    if (!c || c.propiedadId !== p.id) return;
+    const est = String(c.estado || "").toUpperCase();
+    if (est === "CANCELADA") return;
+    if (p.tipo === "casa" || est === "ABONADO" || est === "COMPLETADO" || est === "RESERVADA" || est === "CONCRETADA") {
+      const c1 = parseIsoSafe(c.checkin);
+      const c2 = parseIsoSafe(c.checkout || c.checkin);
+      if (c1 && c2) {
+        for (let d = new Date(c1.getTime()); d <= c2; d = new Date(d.getTime() + 86400000)) {
+          resSet.add(ltIsoLocal(d));
+        }
+      }
+    }
+  });
+
+  for (let d = new Date(dIni.getTime()); d <= fin; d = new Date(d.getTime() + 86400000)) {
+    const iso = ltIsoLocal(d);
+    if (manualSet.has(iso) || resSet.has(iso)) return false;
+  }
+  return true;
+}
+
+function parseIsoSafe(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(String(iso))) return null;
+  return ltParseIsoLocal(String(iso).slice(0, 10));
+}
+
 function ltRenderCatalogo(lista, presupuestoMax = 0) {
   document.getElementById("resultCount").textContent = `Mostrando ${lista.length}`;
   const grid = document.getElementById("posadasGrid");
-  if (!lista.length) { grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias.</strong></div>`; return; }
+  if (!lista.length) { grid.innerHTML = `<div class="empty-state"><strong>Catálogo vacío o sin coincidencias para las fechas seleccionadas.</strong></div>`; return; }
   grid.innerHTML = lista.map(p => {
     const gal = ((p.galeria && p.galeria.length) ? p.galeria : [p.imagen].filter(Boolean)).slice(0, LT_MAX_FOTOS_CARRUSEL);
     const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
@@ -1849,6 +1974,7 @@ function ltAplicarFiltros() {
     if (ltFiltroActivo === "semana" && !p.disponibleEstaSemana) return false;
     if (ltZonaActiva && (p.zona || "").toLowerCase() !== ltZonaActiva.toLowerCase()) return false;
     if (ltComodidadFiltro && !(p.habilidades || []).some(h => String(h || "").trim().toLowerCase() === ltComodidadFiltro.toLowerCase())) return false;
+    if (ltFiltroCheckin && !ltPropiedadDisponibleEnRango(p, ltFiltroCheckin, ltFiltroCheckout)) return false;
     const planesProp = (p.paquetes && p.paquetes.length) ? p.paquetes : (p.habitaciones || []).flatMap(h => (h.planes && h.planes.length) ? h.planes : [{ noches: 1, precioUsd: h.precio || p.precioNoche || 0 }]);
     if (diasFiltro > 0) {
       const okDias = diasFiltro >= 4 ? planesProp.some(pl => Number(pl.noches || 1) >= 3) || (p.contrato?.permiteExtendida !== false) : planesProp.some(pl => Number(pl.noches || 1) === diasFiltro || Number(pl.noches || 1) + 1 === diasFiltro);
@@ -1894,12 +2020,40 @@ function ltRenderCotizacion() {
 
 async function ltSincronizarBloqueosRemotos(idPosada) {
   ltBloqueosRemotos = new Map();
+  const prop = ltPropiedades.find(p => p.id === idPosada);
+  // Cargar bloqueos manuales locales del proveedor
+  if (prop && Array.isArray(prop.bloqueosManuales)) {
+    prop.bloqueosManuales.forEach(f => { if (f) ltBloqueosRemotos.set(String(f), "sold"); });
+  }
+  // Cruzar reservas locales activas del mismo proveedor (Casa completa = 1 reserva a la vez)
+  ltCotizaciones.forEach(c => {
+    if (!c || c.propiedadId !== idPosada) return;
+    const est = String(c.estado || "").toUpperCase();
+    if (est === "CANCELADA") return;
+    const c1 = parseIsoSafe(c.checkin);
+    const c2 = parseIsoSafe(c.checkout || c.checkin);
+    if (!c1 || !c2) return;
+    const esOcupadoFirme = (prop?.tipo === "casa") || est === "ABONADO" || est === "COMPLETADO" || est === "RESERVADA" || est === "CONCRETADA";
+    for (let d = new Date(c1.getTime()); d <= c2; d = new Date(d.getTime() + 86400000)) {
+      const iso = ltIsoLocal(d);
+      if (esOcupadoFirme) ltBloqueosRemotos.set(iso, "sold");
+      else if (!ltBloqueosRemotos.has(iso)) ltBloqueosRemotos.set(iso, "low");
+    }
+  });
+  if (ltPropActual?.id === idPosada) ltRenderCalendario60Dias();
+
   try {
     const res = await fetch(`${LT_API_URL}?action=disponibilidad&id_posada=${encodeURIComponent(idPosada)}`);
     const data = await res.json();
     if (data?.ok && Array.isArray(data.bloqueos)) {
-      data.bloqueos.forEach(b => { if (b.fecha) ltBloqueosRemotos.set(String(b.fecha), String(b.estado || "").toUpperCase() === "RESERVADO" ? "sold" : "low"); });
-      if (ltPropActual?.id === idPosada) ltRenderCalendario40Dias();
+      data.bloqueos.forEach(b => {
+        if (!b.fecha) return;
+        const nuevo = String(b.estado || "").toUpperCase() === "RESERVADO" ? "sold" : "low";
+        if (nuevo === "sold" || !ltBloqueosRemotos.has(String(b.fecha))) {
+          ltBloqueosRemotos.set(String(b.fecha), nuevo);
+        }
+      });
+      if (ltPropActual?.id === idPosada) ltRenderCalendario60Dias();
     }
   } catch (_) {}
 }
@@ -1923,9 +2077,9 @@ function ltAbrirModal(id) {
   ltPropActual = ltPropiedades.find(p => p.id === id); if (!ltPropActual) return;
   ltHabActualId = ltPropActual.habitaciones?.[0]?.id || null; ltModalFotoIdx = 0;
   const hoy = ltHoyStart();
-  if (ltFiltroCheckin && ltEnVentana40Dias(ltFiltroCheckin)) {
+  if (ltFiltroCheckin && ltEnVentana60Dias(ltFiltroCheckin)) {
     ltFechaInicio = new Date(ltFiltroCheckin.getTime());
-    ltFechaFin = (ltFiltroCheckout && ltEnVentana40Dias(ltFiltroCheckout) && ltFiltroCheckout >= ltFechaInicio) ? new Date(ltFiltroCheckout.getTime()) : new Date(ltFechaInicio.getTime());
+    ltFechaFin = (ltFiltroCheckout && ltEnVentana60Dias(ltFiltroCheckout) && ltFiltroCheckout >= ltFechaInicio) ? new Date(ltFiltroCheckout.getTime()) : new Date(ltFechaInicio.getTime());
   } else {
     ltFechaInicio = new Date(hoy.getTime() + 86400000);
     ltFechaFin = new Date(hoy.getTime() + 3 * 86400000);
@@ -1937,6 +2091,7 @@ function ltAbrirModal(id) {
   document.getElementById("modalSubtitle").innerHTML = `${ltPropActual.ubicacion}${mapLink} · Entrada ${ltPropActual.horarioEntrada || "2:00 PM"} · Salida ${ltPropActual.horarioSalida || "12:00 PM"}`;
   document.getElementById("cotMsg").textContent = "";
   document.getElementById("cotConflictBox").classList.remove("open");
+  ltOnChangeTipoDocCot();
   ltOnChangePaisCot();
   document.getElementById("cotHuespedes").value = ltPropActual.capacidadMax || 10;
   ltActualizarUiTasaEuro();
@@ -1944,19 +2099,41 @@ function ltAbrirModal(id) {
   document.getElementById("modalAmenitiesBox").innerHTML = `<div><strong>Todas las comodidades (${amenities.length}):</strong></div><div class="amenities-chips-modal">${amenities.map(a => `<span class="skill-pill">${ltEscapeAttr(a)}</span>`).join("")}</div>`;
   const edadNinos = ltPropActual.contrato?.edadNinosAdulto ?? 5;
   document.getElementById("modalContratoBox").innerHTML = `<div><strong>Condiciones:</strong></div><div>• Niños mayores de ${edadNinos} años cotizan como adultos · Extra: $${ltPropActual.contrato?.recargoExtraUsd || 30} por persona adicional al plan</div>${ltDedupReglas(ltPropActual.reglas || [], edadNinos).map(r => `<div>• ${r}</div>`).join("")}`;
-  ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderOpcionesHabitacionesModal(); ltRenderCalendario40Dias(); ltRenderCotizacion();
+  ltPoblarSelectorPaquetes(false); ltSincronizarPlanPorDias(); ltRenderOpcionesHabitacionesModal(); ltRenderCalendario60Dias(); ltRenderCotizacion();
   document.getElementById("modalBackdrop").classList.add("open");
   ltSincronizarBloqueosRemotos(ltPropActual.id);
 }
 function ltCerrarModal() { ltFechaHover = null; document.getElementById("modalBackdrop").classList.remove("open"); }
 function ltCerrarExitoCot() { document.getElementById("cotExitoBackdrop")?.classList.remove("open"); }
-function ltResetRango() { const hoy = ltHoyStart(); ltFechaInicio = new Date(hoy.getTime() + 86400000); ltFechaFin = null; ltFechaHover = null; ltRenderCalendario40Dias(); ltRenderCotizacion(); }
-function ltHoverFecha(iso) { if (!ltFechaInicio || ltFechaFin || ltFechaHover === iso) return; ltFechaHover = iso; ltRenderCalendario40Dias(); }
+function ltResetRango() { const hoy = ltHoyStart(); ltFechaInicio = new Date(hoy.getTime() + 86400000); ltFechaFin = null; ltFechaHover = null; ltRenderCalendario60Dias(); ltRenderCotizacion(); }
+function ltHoverFecha(iso) { if (!ltFechaInicio || ltFechaFin || ltFechaHover === iso) return; ltFechaHover = iso; ltRenderCalendario60Dias(); }
 
-function ltRenderCalendario40Dias() {
+function ltRangoTieneFechaOcupada(d1, d2) {
+  const minD = d1 <= d2 ? d1 : d2;
+  const maxD = d1 <= d2 ? d2 : d1;
+  for (let d = new Date(minD.getTime()); d <= maxD; d = new Date(d.getTime() + 86400000)) {
+    const k = ltIsoLocal(d);
+    if (ltBloqueosRemotos.get(k) === "sold") return true;
+  }
+  return false;
+}
+
+function ltRenderCalendario60Dias() {
   const cont = document.getElementById("monthsContainer"); if (!cont || !ltPropActual) return;
   const hoy = ltHoyStart(); const diasMap = new Map(); const mesesMap = new Map();
-  for (let i = 0; i < LT_VENTANA_DIAS; i++) { const d = new Date(hoy.getTime() + i * 86400000); const k = ltIsoLocal(d); let estado = (ltPropActual.diasAgotados || []).includes(i) ? "sold" : ((ltPropActual.diasUltimas || []).includes(i) ? "low" : "avail"); if (ltBloqueosRemotos.has(k)) { const rem = ltBloqueosRemotos.get(k); if (rem === "sold") estado = "sold"; else if (estado === "avail") estado = "low"; } diasMap.set(k, { d, estado }); const mk = `${d.getFullYear()}-${d.getMonth()}`; if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() }); }
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
+    const d = new Date(hoy.getTime() + i * 86400000);
+    const k = ltIsoLocal(d);
+    let estado = (ltPropActual.diasAgotados || []).includes(i) ? "sold" : ((ltPropActual.diasUltimas || []).includes(i) ? "low" : "avail");
+    if (ltBloqueosRemotos.has(k)) {
+      const rem = ltBloqueosRemotos.get(k);
+      if (rem === "sold") estado = "sold";
+      else if (estado === "avail") estado = "low";
+    }
+    diasMap.set(k, { d, estado });
+    const mk = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
+  }
   const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
   const finEfectivo = ltFechaFin || (ltFechaHover ? ltParseIsoLocal(ltFechaHover) : null);
   cont.innerHTML = Array.from(mesesMap.values()).slice(0, 2).map(m => {
@@ -1967,36 +2144,167 @@ function ltRenderCalendario40Dias() {
       if (!info) { cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`; continue; }
       let selCls = "";
       if (ltFechaInicio && !ltFechaFin && dObj.getTime() === ltFechaInicio.getTime()) selCls = "selected endpoint";
-      else if (ltFechaInicio && finEfectivo) { const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo; const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio; if (dObj >= minD && dObj <= maxD) { selCls = ltFechaFin ? "selected" : "preview"; if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint"; } }
+      else if (ltFechaInicio && finEfectivo && info.estado !== "sold") {
+        const minD = ltFechaInicio <= finEfectivo ? ltFechaInicio : finEfectivo;
+        const maxD = ltFechaInicio <= finEfectivo ? finEfectivo : ltFechaInicio;
+        if (dObj >= minD && dObj <= maxD) {
+          selCls = ltFechaFin ? "selected" : "preview";
+          if (dObj.getTime() === minD.getTime() || dObj.getTime() === maxD.getTime()) selCls += " endpoint";
+        }
+      }
       cells += `<div class="day-cell ${info.estado} ${selCls}" ${info.estado === "sold" ? "" : `onclick="ltPickFecha('${k}','${info.estado}')" onmouseenter="ltHoverFecha('${k}')"`}>${day}</div>`;
     }
     return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
   }).join("");
   const bar = document.getElementById("dateSummaryBar");
-  bar.textContent = !ltFechaInicio ? "Selecciona fechas (próximos 40 días)" : (!ltFechaFin ? `${ltFechaInicio.toLocaleDateString("es-VE")} → Elige salida` : `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`);
+  bar.textContent = !ltFechaInicio ? "Selecciona fechas (próximos 2 meses)" : (!ltFechaFin ? `${ltFechaInicio.toLocaleDateString("es-VE")} → Elige salida` : `${ltFechaInicio.toLocaleDateString("es-VE")} → ${ltFechaFin.toLocaleDateString("es-VE")} (${ltDiasRangoSeleccionado()} días)`);
 }
 
 function ltPickFecha(iso, estado) {
-  if (estado === "sold") return; const dt = ltParseIsoLocal(iso); if (!ltEnVentana40Dias(dt)) return;
-  if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) { ltFechaInicio = dt; ltFechaFin = null; ltFechaHover = null; }
-  else { ltFechaFin = dt; ltFechaHover = null; ltSincronizarPlanPorDias(); if (ltPropActual?.tipo === "casa") ltRenderOpcionesHabitacionesModal(); }
-  ltRenderCalendario40Dias(); ltRenderCotizacion();
+  if (estado === "sold") return; const dt = ltParseIsoLocal(iso); if (!ltEnVentana60Dias(dt)) return;
+  if (!ltFechaInicio || (ltFechaInicio && ltFechaFin) || dt < ltFechaInicio) {
+    ltFechaInicio = dt; ltFechaFin = null; ltFechaHover = null;
+  } else {
+    if (ltRangoTieneFechaOcupada(ltFechaInicio, dt)) {
+      document.getElementById("cotMsg").textContent = "El rango incluye días ocupados en rojo. Elige otras fechas disponibles.";
+      return;
+    }
+    document.getElementById("cotMsg").textContent = "";
+    ltFechaFin = dt; ltFechaHover = null;
+    ltSincronizarPlanPorDias();
+    if (ltPropActual?.tipo === "casa") ltRenderOpcionesHabitacionesModal();
+  }
+  ltRenderCalendario60Dias(); ltRenderCotizacion();
+}
+
+/* Calendario del Administrador por Proveedor (2 meses, marca ocupados en ROJO de una vez) */
+function ltAbrirCalendarioAdminProveedor(propId) {
+  const p = ltPropiedades.find(x => x.id === propId);
+  if (!p) { alert("Primero guarda el proveedor para gestionar su calendario."); return; }
+  ltAdminCalPropId = p.id;
+  ltAdminCalSet = new Set(Array.isArray(p.bloqueosManuales) ? p.bloqueosManuales : []);
+  document.getElementById("admCalTitulo").textContent = `Calendario · ${p.nombre}`;
+  document.getElementById("admCalStatus").textContent = "";
+  ltRenderCalendarioAdminProveedor();
+  document.getElementById("adminCalBackdrop").classList.add("open");
+}
+
+function ltCerrarCalendarioAdminProveedor() {
+  document.getElementById("adminCalBackdrop").classList.remove("open");
+}
+
+function ltToggleDiaAdminProveedor(iso) {
+  if (!iso) return;
+  if (ltAdminCalSet.has(iso)) ltAdminCalSet.delete(iso);
+  else ltAdminCalSet.add(iso);
+  ltRenderCalendarioAdminProveedor();
+}
+
+function ltLimpiarBloqueosAdminProveedor() {
+  ltAdminCalSet.clear();
+  ltRenderCalendarioAdminProveedor();
+}
+
+function ltRenderCalendarioAdminProveedor() {
+  const cont = document.getElementById("admCalMonthsContainer");
+  const badge = document.getElementById("admCalContador");
+  if (!cont) return;
+  if (badge) badge.textContent = `${ltAdminCalSet.size} día(s) ocupado(s) en rojo`;
+
+  const hoy = ltHoyStart();
+  const mesesMap = new Map();
+  const diasMap = new Map();
+  for (let i = 0; i < LT_VENTANA_DIAS; i++) {
+    const d = new Date(hoy.getTime() + i * 86400000);
+    const k = ltIsoLocal(d);
+    diasMap.set(k, d);
+    const mk = `${d.getFullYear()}-${d.getMonth()}`;
+    if (!mesesMap.has(mk)) mesesMap.set(mk, { year: d.getFullYear(), month: d.getMonth() });
+  }
+
+  const nombres = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  cont.innerHTML = Array.from(mesesMap.values()).slice(0, 2).map(m => {
+    const firstDow = new Date(m.year, m.month, 1).getDay();
+    const total = new Date(m.year, m.month + 1, 0).getDate();
+    let cells = Array(firstDow).fill(`<div class="day-cell empty"></div>`).join("");
+    for (let day = 1; day <= total; day++) {
+      const dObj = new Date(m.year, m.month, day); dObj.setHours(0, 0, 0, 0);
+      const k = ltIsoLocal(dObj);
+      if (!diasMap.has(k)) {
+        cells += `<div class="day-cell empty" style="color:#cbd5e1;">${day}</div>`;
+        continue;
+      }
+      const ocupado = ltAdminCalSet.has(k);
+      cells += `<div class="day-cell ${ocupado ? "admin-sold" : "admin-avail"}" onclick="ltToggleDiaAdminProveedor('${k}')" title="${ocupado ? "Ocupado (clic para liberar)" : "Disponible (clic para marcar ocupado)"}">${day}</div>`;
+    }
+    return `<div class="month-box"><h4>${nombres[m.month]} ${m.year}</h4><div class="dow-row"><span>D</span><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span></div><div class="days-grid">${cells}</div></div>`;
+  }).join("");
+}
+
+async function ltGuardarCalendarioAdminProveedor() {
+  const p = ltPropiedades.find(x => x.id === ltAdminCalPropId);
+  if (!p) return;
+  const fechas = Array.from(ltAdminCalSet).sort();
+  p.bloqueosManuales = fechas;
+  ltGuardarCatalogo();
+  ltRenderAdminLista();
+  ltAplicarFiltros();
+  if (ltPropActual?.id === p.id) await ltSincronizarBloqueosRemotos(p.id);
+
+  const st = document.getElementById("admCalStatus");
+  if (st) st.textContent = "Guardando fechas ocupadas en Sheets...";
+  try {
+    const res = await fetch(LT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "guardarBloqueosProveedor",
+        pin: LT_ADMIN_KEY_TEMP,
+        id_posada: p.id,
+        bloqueos_manuales: fechas
+      })
+    });
+    const data = await res.json();
+    if (st) st.textContent = data?.ok
+      ? `Listo: ${fechas.length} fecha(s) ocupada(s) sincronizadas con el portal.`
+      : `Guardado local (Sheets: ${data?.error || "error"}).`;
+  } catch (err) {
+    if (st) st.textContent = `Guardado local; error de red: ${err.message || err}`;
+  }
 }
 
 async function ltEnviarSolicitudCotizacion() {
   const nombre = document.getElementById("cotNombre").value.trim();
+  const docTipo = document.getElementById("cotDocTipo")?.value || "Cédula";
+  const docNum = (document.getElementById("cotDocNum")?.value || "").trim().toUpperCase();
   const codPais = document.getElementById("cotPais")?.value || "58";
   const cfgPais = LT_PAISES_TEL[codPais] || { max: 10 };
   ltSanitizarTelCot();
   const waLocal = document.getElementById("cotWhatsApp").value.trim();
   const msgEl = document.getElementById("cotMsg");
-  if (!nombre || !waLocal) { msgEl.textContent = "Completa tu nombre y WhatsApp."; return; }
+  if (!nombre || !docNum || !waLocal) {
+    msgEl.textContent = "Completa tu nombre, número de cédula o pasaporte y WhatsApp.";
+    return;
+  }
+  if (docNum.length < 5) {
+    msgEl.textContent = `Ingresa un número de ${docTipo.toLowerCase()} válido.`;
+    return;
+  }
   if (waLocal.length < Math.min(8, cfgPais.max)) { msgEl.textContent = `Ingresa un número válido para +${codPais}.`; return; }
   if (!ltFechaInicio) { msgEl.textContent = "Selecciona fechas."; return; }
   const finEfectivo = ltFechaFin || ltFechaInicio;
+  if (ltRangoTieneFechaOcupada(ltFechaInicio, finEfectivo)) {
+    msgEl.textContent = "Las fechas seleccionadas ya están ocupadas. Elige fechas disponibles en verde.";
+    return;
+  }
   const c = ltCalcularCotizacion(ltPropActual);
   const nueva = {
-    id: "COT-" + Date.now(), fecha: new Date().toLocaleString("es-VE"), nombre, codigoPais: codPais,
+    id: "COT-" + Date.now(), fecha: new Date().toLocaleString("es-VE"), nombre,
+    documentoTipo: docTipo,
+    documentoNumero: docNum,
+    documentoCompleto: `${docTipo}: ${docNum}`,
+    rifCliente: docNum,
+    codigoPais: codPais,
     whatsapp: `${codPais}${waLocal}`, whatsappOriginal: `+${codPais} ${waLocal}`,
     propiedadId: ltPropActual.id, propiedadNombre: ltPropActual.nombre, habitacionId: ltHabActualId || "", habitacionNombre: c.habitacionNombre || "",
     ubicacionUrl: ltPropActual.ubicacionUrl || "", horarioEntrada: ltPropActual.horarioEntrada || "2:00 PM", horarioSalida: ltPropActual.horarioSalida || "12:00 PM",
@@ -2013,6 +2321,7 @@ async function ltEnviarSolicitudCotizacion() {
   ltCotizaciones.unshift(nueva); ltGuardarCotizaciones(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin();
   await ltSincronizarBloqueosRemotos(ltPropActual.id);
   document.getElementById("cotNombre").value = "";
+  document.getElementById("cotDocNum").value = "";
   document.getElementById("cotWhatsApp").value = "";
   ltCerrarModal();
   ltCambiarVista("viewInicio", document.querySelector('#mainNavLinks a[data-view="viewInicio"]'));
@@ -2028,14 +2337,16 @@ function ltLinkWhatsAppCotizacion(c) {
   if (cod === "58" && local.startsWith("0")) local = local.slice(1);
   local = local.slice(-maxDig);
   const prop = ltPropiedades.find(p => p.id === c.propiedadId);
+  const docLinea = c.documentoCompleto || (c.documentoNumero ? `${c.documentoTipo || "Documento"}: ${c.documentoNumero}` : "");
   const texto = [
     `Hola ${c.nombre}, te escribimos de lovetravel.lat por tu cotización:`,
+    docLinea ? `• ${docLinea}` : null,
     `• Proveedor: ${c.propiedadNombre}${c.habitacionNombre ? " (" + c.habitacionNombre + ")" : ""}`,
     `• Personas: ${c.huespedes || 1}`,
     `• Estadía: ${c.dias || 1} día(s) · ${c.checkinLabel || c.checkin} (${c.horarioEntrada || prop?.horarioEntrada || "2:00 PM"}) al ${c.checkoutLabel || c.checkout} (${c.horarioSalida || prop?.horarioSalida || "12:00 PM"})`,
     `• Método de pago: ${c.abonoMetodo || c.tasaKey || "Por confirmar"}`,
     c.aCotizarAsesor ? "• Plan extendido (por cotizar por asesor)" : `• Total $${Number(c.totalUsd || 0).toFixed(2)} (Reserva $${Number(c.reservaUsd || 0).toFixed(2)})`
-  ].join("\n");
+  ].filter(Boolean).join("\n");
   return `https://wa.me/${cod}${local}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -2066,6 +2377,14 @@ function ltIrAReciboDesdeCliente(id) {
   document.getElementById("reciboEditorBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function ltIrADocumentosDesdeCliente(id) {
+  const tabDoc = document.querySelector('.tab-btn[data-tab="tabDocumentos"]');
+  if (tabDoc) ltCambiarTabAdmin(tabDoc);
+  const sel = document.getElementById("docClienteSel");
+  if (sel) sel.value = id;
+  ltRenderDocumentosAdmin();
+}
+
 function ltRenderCotizacionesAdmin() {
   const box = document.getElementById("admListaCotizaciones"); if (!box) return;
   const metodos = ltObtenerTodosMetodosPago();
@@ -2075,20 +2394,26 @@ function ltRenderCotizacionesAdmin() {
     const esAbonado = estadoActual === "Abonado";
     const metodoActual = c.abonoMetodo || c.tasaKey || metodos[0]?.nombre || "";
     const refActual = c.abonoRef || c.facturaRef || "";
+    const docTxt = c.documentoCompleto || (c.documentoNumero ? `${c.documentoTipo || "Doc"}: ${c.documentoNumero}` : "Sin doc.");
+    const docsCount = ltDocumentos.filter(d => d.cotId === c.id).length;
     const bloqueAbonado = esAbonado ? `
       <div style="margin-top:8px;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);display:grid;gap:8px;">
         <div class="form-row">
           <div class="field"><label for="cliMet_${c.id}">Método de pago del abono</label><select id="cliMet_${c.id}" onchange="ltGuardarPagoCliente('${c.id}')">${metodos.map(m => `<option value="${ltEscapeAttr(m.nombre)}" ${metodoActual === m.nombre ? "selected" : ""}>${ltEscapeAttr(m.nombre)}</option>`).join("")}</select></div>
           <div class="field"><label for="cliRef_${c.id}">Referencia (Pago Móvil / Transferencia / Comprobante)</label><input id="cliRef_${c.id}" type="text" value="${ltEscapeAttr(refActual)}" placeholder="Ej: 341470 (si divisas en efectivo, dejar vacío)" oninput="ltGuardarPagoCliente('${c.id}')" /></div>
         </div>
-        <div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-primary btn-sm" onclick="ltIrAReciboDesdeCliente('${c.id}')">Ir a recibo de abono →</button></div>
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="ltIrADocumentosDesdeCliente('${c.id}')">Docs / Acompañantes (${docsCount})</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="ltIrAReciboDesdeCliente('${c.id}')">Ir a recibo de abono →</button>
+        </div>
       </div>` : "";
     return `
       <div class="admin-item" style="flex-direction:column;align-items:stretch;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div><strong>${ltEscapeAttr(c.nombre)}</strong> · ${ltEscapeAttr(c.propiedadNombre)}<div style="font-size:11px;color:var(--muted);">${c.dias || 1} día(s) · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes || 1} pers. · ${ltEscapeAttr(metodoActual)}</div></div>
+          <div><strong>${ltEscapeAttr(c.nombre)}</strong> <span class="pill-meta">${ltEscapeAttr(docTxt)}</span> · ${ltEscapeAttr(c.propiedadNombre)}<div style="font-size:11px;color:var(--muted);">${c.dias || 1} día(s) · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout} · ${c.huespedes || 1} pers. · ${ltEscapeAttr(metodoActual)}</div></div>
           <div class="admin-item-actions" style="align-items:center;">
             <select onchange="ltOnChangeEstadoCliente('${c.id}', this.value)" style="border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;">${estados.map(st => `<option value="${st}" ${estadoActual === st ? "selected" : ""}>${st}</option>`).join("")}</select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ltIrADocumentosDesdeCliente('${c.id}')">Docs (${docsCount})</button>
             <a class="btn btn-wa btn-sm" href="${ltLinkWhatsAppCotizacion(c)}" target="_blank" rel="noopener">WhatsApp</a>
             <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarCotizacion('${c.id}')">Borrar</button>
           </div>
@@ -2149,7 +2474,7 @@ function ltRenderFacturacionAdmin() {
   const qAbono = qAbonoRaw !== "" ? Number(qAbonoRaw) : null;
   const filtradas = ltCotizaciones.filter(c => {
     const abono = Number(c.reciboAbonoUsd ?? c.reservaUsd ?? 0);
-    if (qPersona && !String(c.nombre || "").toLowerCase().includes(qPersona) && !String(c.reciboNro || "").toLowerCase().includes(qPersona)) return false;
+    if (qPersona && !String(c.nombre || "").toLowerCase().includes(qPersona) && !String(c.reciboNro || "").toLowerCase().includes(qPersona) && !String(c.documentoNumero || "").toLowerCase().includes(qPersona)) return false;
     if (qPosada && !`${c.propiedadNombre || ""} ${c.habitacionNombre || ""}`.toLowerCase().includes(qPosada)) return false;
     if (!ltCoincideFechaFiltro(c, qFecha)) return false;
     if (qAbono !== null && !isNaN(qAbono) && Math.abs(abono - qAbono) > 0.009) return false;
@@ -2169,7 +2494,7 @@ function ltAbrirEditorRecibo(id) {
   document.getElementById("recFecha").value = hoyIso;
   document.getElementById("recNum").value = c.reciboNro || ltGenerarNumeroTicket(hoyIso, c.id);
   document.getElementById("recCliente").value = c.nombre || "";
-  document.getElementById("recRif").value = c.rifCliente || "";
+  document.getElementById("recRif").value = c.rifCliente || c.documentoNumero || "";
   document.getElementById("recTel").value = c.whatsappOriginal || (c.whatsapp ? `+${c.whatsapp}` : "");
   document.getElementById("recEntrada").value = `${c.checkinLabel || c.checkin} · ${c.horarioEntrada || "2:00 PM"}`;
   document.getElementById("recSalida").value = `${c.checkoutLabel || c.checkout} · ${c.horarioSalida || "12:00 PM"}`;
@@ -2261,11 +2586,135 @@ async function ltGenerarYGuardarReciboDrive() {
   } catch (err) { st.textContent = `Error de red: ${err.message || err}`; }
 }
 
-function ltRenderDocumentosAdmin() { const sel = document.getElementById("docClienteSel"); if (!sel) return; sel.innerHTML = ltCotizaciones.length ? ltCotizaciones.map(c => `<option value="${c.id}">${c.nombre} — ${c.propiedadNombre}</option>`).join("") : `<option value="">Sin cotizaciones</option>`; const list = document.getElementById("admListaDocumentos"); if (!list) return; list.innerHTML = ltDocumentos.length ? ltDocumentos.map(d => `<div class="admin-item"><div><strong>${d.cliente}</strong> · ${d.archivo}</div><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin documentos.</div>`; }
-function ltGuardarDocumentoCliente() { const cotId = document.getElementById("docClienteSel").value; const file = document.getElementById("docFileInput").files?.[0]; if (!cotId || !file) return; const cot = ltCotizaciones.find(c => c.id === cotId); const rd = new FileReader(); rd.onload = () => { ltDocumentos.unshift({ id: "DOC-" + Date.now(), cotId, cliente: cot ? cot.nombre : "Cliente", archivo: file.name, dataUrl: rd.result }); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }; rd.readAsDataURL(file); }
-function ltEliminarDoc(id) { ltDocumentos = ltDocumentos.filter(d => d.id !== id); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); }
+/* Documentos de titular y acompañantes (comprimidos en ligero + visibles en historial) */
+async function ltComprimirDocumentoLigero(file) {
+  if (!file) return { dataUrl: "", mime: "", esImagen: false };
+  if (!String(file.type || "").startsWith("image/")) {
+    const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(file); });
+    return { dataUrl, mime: file.type || "application/pdf", esImagen: false };
+  }
+  const bmp = await createImageBitmap(file);
+  const maxDim = 1050;
+  const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bmp.width * scale));
+  canvas.height = Math.max(1, Math.round(bmp.height * scale));
+  canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
 
-function ltNuevoFormularioAdmin() { document.getElementById("admEditId").value = ""; document.getElementById("admNombre").value = ""; document.getElementById("admZona").value = ""; ltBorradorFotos = []; ltRenderThumbsBorrador(); ltRenderAdminLista(); }
+  let blob = await new Promise(r => canvas.toBlob(r, "image/avif", 0.62));
+  let mime = "image/avif";
+  if (!blob || blob.size === 0) {
+    blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.72));
+    mime = "image/jpeg";
+  }
+  const dataUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(blob); });
+  return { dataUrl, mime, esImagen: true };
+}
+
+function ltRenderDocumentosAdmin() {
+  const sel = document.getElementById("docClienteSel");
+  const prevSel = sel ? sel.value : "";
+  if (sel) {
+    sel.innerHTML = ltCotizaciones.length
+      ? `<option value="">Todos los clientes (${ltDocumentos.length})</option>` + ltCotizaciones.map(c => `<option value="${c.id}">${ltEscapeAttr(c.nombre)} (${ltEscapeAttr(c.documentoNumero || "S/D")}) — ${ltEscapeAttr(c.propiedadNombre)}</option>`).join("")
+      : `<option value="">Sin cotizaciones</option>`;
+    if (prevSel && Array.from(sel.options).some(o => o.value === prevSel)) sel.value = prevSel;
+  }
+
+  const filtroCotId = sel ? sel.value : "";
+  const filtrados = filtroCotId ? ltDocumentos.filter(d => d.cotId === filtroCotId) : ltDocumentos;
+  const badge = document.getElementById("docTotalBadge");
+  if (badge) badge.textContent = `${filtrados.length} archivo(s)`;
+
+  const list = document.getElementById("admListaDocumentos");
+  if (!list) return;
+  list.innerHTML = filtrados.length ? filtrados.map(d => {
+    const src = d.driveUrl || d.dataUrl || "";
+    const esPdf = String(d.mime || "").includes("pdf") || String(d.archivo || "").toLowerCase().endsWith(".pdf");
+    const mediaHtml = esPdf
+      ? `<div class="doc-pdf-box">PDF</div>`
+      : `<img src="${ltEscapeAttr(src)}" alt="${ltEscapeAttr(d.archivo)}" onclick="ltAbrirZoomImagenDirecta('${ltEscapeAttr(src)}', '${ltEscapeAttr((d.acompanante || d.cliente) + " · " + d.archivo)}')" />`;
+    return `
+      <div class="doc-card">
+        ${mediaHtml}
+        <div>
+          <strong>${ltEscapeAttr(d.acompanante || d.cliente)}</strong>
+          <div style="color:var(--muted);font-size:10px;">Titular: ${ltEscapeAttr(d.cliente)}</div>
+          <div style="color:var(--muted);font-size:10px;word-break:break-all;">${ltEscapeAttr(d.archivo)}</div>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          ${esPdf ? `<a class="btn btn-outline btn-sm" href="${ltEscapeAttr(src)}" target="_blank" rel="noopener">Abrir</a>` : `<button type="button" class="btn btn-outline btn-sm" onclick="ltAbrirZoomImagenDirecta('${ltEscapeAttr(src)}', '${ltEscapeAttr((d.acompanante || d.cliente) + " · " + d.archivo)}')">Ver</button>`}
+          <button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarDoc('${d.id}')">Quitar</button>
+        </div>
+      </div>`;
+  }).join("") : `<div style="font-size:12px;color:var(--muted);grid-column:1/-1;">Sin documentos adjuntos para este filtro.</div>`;
+}
+
+async function ltGuardarDocumentoCliente() {
+  const cotId = document.getElementById("docClienteSel").value;
+  const files = Array.from(document.getElementById("docFileInput").files || []);
+  const acomp = (document.getElementById("docAcompananteNombre")?.value || "").trim();
+  const st = document.getElementById("docStatusMsg");
+  if (!cotId) { if (st) st.textContent = "Selecciona primero un cliente específico en el desplegable."; return; }
+  if (!files.length) { if (st) st.textContent = "Selecciona uno o varios archivos (cédula, pasaporte, comprobante)."; return; }
+
+  const cot = ltCotizaciones.find(c => c.id === cotId);
+  if (st) st.textContent = "Comprimiendo y adjuntando documentos...";
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const comp = await ltComprimirDocumentoLigero(file);
+    const etiqueta = acomp || (files.length > 1 ? `Acompañante ${i + 1}` : "Titular / Acompañante");
+    let driveUrl = "";
+    try {
+      const res = await fetch(LT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "subirDocumentoCliente",
+          pin: LT_ADMIN_KEY_TEMP,
+          base64Data: comp.dataUrl,
+          mimeType: comp.mime,
+          fileName: `${cotId}_${etiqueta.replace(/[^a-zA-Z0-9_-]/g, "_")}_${file.name}`
+        })
+      });
+      const data = await res.json();
+      if (data?.ok && data.url) driveUrl = data.url;
+    } catch (_) {}
+
+    ltDocumentos.unshift({
+      id: "DOC-" + Date.now() + "-" + i,
+      cotId,
+      cliente: cot ? cot.nombre : "Cliente",
+      acompanante: etiqueta,
+      archivo: file.name,
+      mime: comp.mime,
+      dataUrl: comp.dataUrl,
+      driveUrl
+    });
+  }
+
+  ltGuardarDocumentos();
+  document.getElementById("docFileInput").value = "";
+  if (document.getElementById("docAcompananteNombre")) document.getElementById("docAcompananteNombre").value = "";
+  ltRenderDocumentosAdmin();
+  ltRenderCotizacionesAdmin();
+  if (st) st.textContent = `${files.length} documento(s) comprimido(s) y guardado(s) en el historial.`;
+}
+
+function ltEliminarDoc(id) { ltDocumentos = ltDocumentos.filter(d => d.id !== id); ltGuardarDocumentos(); ltRenderDocumentosAdmin(); ltRenderCotizacionesAdmin(); }
+
+function ltNuevoFormularioAdmin() {
+  document.getElementById("admEditId").value = "";
+  document.getElementById("admFormTitulo").textContent = "1. Registrar Proveedor";
+  document.getElementById("admNombre").value = "";
+  document.getElementById("admZona").value = "";
+  const btnCal = document.getElementById("btnAbrirCalEdit");
+  if (btnCal) btnCal.style.display = "none";
+  ltBorradorFotos = [];
+  ltRenderThumbsBorrador();
+  ltRenderAdminLista();
+}
 
 async function ltGuardarPropiedadAdmin() {
   const editId = document.getElementById("admEditId").value.trim(); const tipo = document.getElementById("admTipo").value; const estado = document.getElementById("admEstado")?.value || "La Guaira"; const municipio = document.getElementById("admMunicipio")?.value || "Vargas"; const zona = document.getElementById("admZona").value.trim();
@@ -2276,18 +2725,49 @@ async function ltGuardarPropiedadAdmin() {
   const tasasPagos = Array.from(document.querySelectorAll("#admPagosChecks input:checked")).map(i => i.value);
   const existente = editId ? ltPropiedades.find(x => x.id === editId) : null;
   const fotosFinal = (ltBorradorFotos.length ? ltBorradorFotos.slice() : (existente?.galeria || [LT_DEMOS_INICIALES[0].imagen])).slice(0, LT_MAX_FOTOS_CARRUSEL);
-  const prop = { id: editId || ("PROP-" + Date.now()), tipo, estado, municipio, nombre: document.getElementById("admNombre").value.trim(), zona, ubicacion: document.getElementById("admUbicacionRef").value.trim() || `${zona}, ${municipio}, ${estado}`, ubicacionUrl: document.getElementById("admUbicacionUrl").value.trim(), distancia: document.getElementById("admUbicacionRef").value.trim() || zona, distribucion: { habitaciones: document.getElementById("admHabitacionesNum").value.trim(), banos: document.getElementById("admBanosNum").value.trim(), camas: document.getElementById("admCamasDetalle").value.trim() }, rating: existente?.rating || 4.9, resenas: existente?.resenas || 1, capacidadMax: Number(document.getElementById("admCapBase").value) || 10, disponibleEstaSemana: true, badge: { tipo: "ok", texto: "Disponible hoy" }, contrato: { capacidadBase: Number(document.getElementById("admCapBase").value) || 10, minGrupoSinDesc: Number(document.getElementById("admMinGrupo").value) || 7, edadNinosAdulto: Number(document.getElementById("admEdadNinos").value) || 5, recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30, aplicaRecargoSobreBase: true, reservaTipo: document.getElementById("admReservaTipo").value, reservaValor: Number(document.getElementById("admReservaValor").value) || 50, minimoNoches: 1 }, paquetes, tasasPagos, reglas: ltDedupReglas(document.getElementById("admReglas").value.split("\n"), Number(document.getElementById("admEdadNinos").value) || 5), habilidades, beneficios: ltMapearBeneficios(habilidades), horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM", horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM", precioNoche: paquetes[0]?.precioUsd || 80, imagen: fotosFinal[0], galeria: fotosFinal, diasAgotados: [], diasUltimas: [], habitaciones: existente?.habitaciones || LT_DEMOS_INICIALES[0].habitaciones };
+  const prop = { id: editId || ("PROP-" + Date.now()), tipo, estado, municipio, nombre: document.getElementById("admNombre").value.trim(), zona, ubicacion: document.getElementById("admUbicacionRef").value.trim() || `${zona}, ${municipio}, ${estado}`, ubicacionUrl: document.getElementById("admUbicacionUrl").value.trim(), distancia: document.getElementById("admUbicacionRef").value.trim() || zona, distribucion: { habitaciones: document.getElementById("admHabitacionesNum").value.trim(), banos: document.getElementById("admBanosNum").value.trim(), camas: document.getElementById("admCamasDetalle").value.trim() }, rating: existente?.rating || 4.9, resenas: existente?.resenas || 1, capacidadMax: Number(document.getElementById("admCapBase").value) || 10, disponibleEstaSemana: true, badge: { tipo: "ok", texto: "Disponible hoy" }, contrato: { capacidadBase: Number(document.getElementById("admCapBase").value) || 10, minGrupoSinDesc: Number(document.getElementById("admMinGrupo").value) || 7, edadNinosAdulto: Number(document.getElementById("admEdadNinos").value) || 5, recargoExtraUsd: Number(document.getElementById("admRecargo").value) || 30, aplicaRecargoSobreBase: true, reservaTipo: document.getElementById("admReservaTipo").value, reservaValor: Number(document.getElementById("admReservaValor").value) || 50, minimoNoches: 1 }, paquetes, tasasPagos, reglas: ltDedupReglas(document.getElementById("admReglas").value.split("\n"), Number(document.getElementById("admEdadNinos").value) || 5), habilidades, beneficios: ltMapearBeneficios(habilidades), horarioEntrada: document.getElementById("admEntrada").value.trim() || "2:00 PM", horarioSalida: document.getElementById("admSalida").value.trim() || "12:00 PM", precioNoche: paquetes[0]?.precioUsd || 80, imagen: fotosFinal[0], galeria: fotosFinal, bloqueosManuales: existente?.bloqueosManuales || [], diasAgotados: [], diasUltimas: [], habitaciones: existente?.habitaciones || LT_DEMOS_INICIALES[0].habitaciones };
   let syncMsg = "Guardado local.";
   try { const res = await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "guardarPropiedad", pin: LT_ADMIN_KEY_TEMP, propiedad: prop }) }); const data = await res.json(); if (data?.ok) { if (data.proveedor_token) prop.proveedor_token = data.proveedor_token; if (Array.isArray(data.galeria) && data.galeria.length) prop.galeria = data.galeria; if (data.imagen) prop.imagen = data.imagen; syncMsg = "Guardado en Sheets/Drive."; } } catch (err) { syncMsg = `Guardado local; error Sheets: ${err.message || err}`; }
   const idx = ltPropiedades.findIndex(x => x.id === prop.id); if (idx >= 0) ltPropiedades[idx] = prop; else ltPropiedades.unshift(prop);
   ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); ltNuevoFormularioAdmin(); alert(syncMsg);
 }
 
-function ltEditarPropiedadAdmin(id) { const p = ltPropiedades.find(x => x.id === id); if (!p) return; document.getElementById("admEditId").value = p.id; document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`; document.getElementById("admTipo").value = p.tipo || "casa"; document.getElementById("admEstado").value = p.estado || "La Guaira"; ltOnAdminEstadoChange(); document.getElementById("admMunicipio").value = p.municipio || "Vargas"; document.getElementById("admZona").value = p.zona || ""; document.getElementById("admNombre").value = p.nombre || ""; document.getElementById("admUbicacionRef").value = p.ubicacion || ""; document.getElementById("admUbicacionUrl").value = p.ubicacionUrl || ""; ltRenderPlanesEditor(p.paquetes || []); ltRenderHabitacionesEditor(p.habitaciones || LT_DEMOS_INICIALES[0].habitaciones); ltToggleSeccionHabitacionesAdmin(); ltRenderComodidadesChecks(new Set(p.habilidades || [])); ltRenderPagosChecks(new Set(p.tasasPagos || ltObtenerTodosMetodosPago().map(m => m.nombre))); ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_CARRUSEL); ltRenderThumbsBorrador(); ltRenderAdminLista(); }
+function ltEditarPropiedadAdmin(id) {
+  const p = ltPropiedades.find(x => x.id === id); if (!p) return;
+  document.getElementById("admEditId").value = p.id;
+  document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`;
+  const btnCal = document.getElementById("btnAbrirCalEdit");
+  if (btnCal) btnCal.style.display = "inline-flex";
+  document.getElementById("admTipo").value = p.tipo || "casa";
+  document.getElementById("admEstado").value = p.estado || "La Guaira";
+  ltOnAdminEstadoChange();
+  document.getElementById("admMunicipio").value = p.municipio || "Vargas";
+  document.getElementById("admZona").value = p.zona || "";
+  document.getElementById("admNombre").value = p.nombre || "";
+  document.getElementById("admUbicacionRef").value = p.ubicacion || "";
+  document.getElementById("admUbicacionUrl").value = p.ubicacionUrl || "";
+  ltRenderPlanesEditor(p.paquetes || []);
+  ltRenderHabitacionesEditor(p.habitaciones || LT_DEMOS_INICIALES[0].habitaciones);
+  ltToggleSeccionHabitacionesAdmin();
+  ltRenderComodidadesChecks(new Set(p.habilidades || []));
+  ltRenderPagosChecks(new Set(p.tasasPagos || ltObtenerTodosMetodosPago().map(m => m.nombre)));
+  ltBorradorFotos = (p.galeria || []).slice(0, LT_MAX_FOTOS_CARRUSEL);
+  ltRenderThumbsBorrador();
+  ltRenderAdminLista();
+}
 function ltMoverPropiedad(idx, dir) { const t = idx + dir; if (t < 0 || t >= ltPropiedades.length) return; [ltPropiedades[idx], ltPropiedades[t]] = [ltPropiedades[t], ltPropiedades[idx]]; ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
 function ltEliminarPropiedad(id) { ltPropiedades = ltPropiedades.filter(p => p.id !== id); ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
 function ltLimpiarTodoCatalogo() { ltPropiedades = []; ltGuardarCatalogo(); ltAplicarFiltros(); ltRenderAdminLista(); }
-function ltRenderAdminLista() { const box = document.getElementById("admListaPropiedades"); const q = (document.getElementById("admBuscarProv")?.value || "").trim().toLowerCase(); const editId = document.getElementById("admEditId")?.value || ""; const items = ltPropiedades.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.zona}`.toLowerCase().includes(q)); box.innerHTML = items.length ? items.map(({ p, idx }) => `<div class="admin-item ${p.id === editId ? "editing" : ""}"><div><strong style="font-size:13px;">${p.nombre}</strong><div style="font-size:11px;color:var(--muted);">${p.estado || "La Guaira"} / ${p.zona}</div></div><div class="admin-item-actions"><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},-1)">↑</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},1)">↓</button><button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button></div></div>`).join("") : `<div style="font-size:12px;color:var(--muted);">Sin proveedores.</div>`; }
+function ltRenderAdminLista() {
+  const box = document.getElementById("admListaPropiedades");
+  const q = (document.getElementById("admBuscarProv")?.value || "").trim().toLowerCase();
+  const editId = document.getElementById("admEditId")?.value || "";
+  const items = ltPropiedades.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.nombre} ${p.estado || ""} ${p.zona}`.toLowerCase().includes(q));
+  box.innerHTML = items.length ? items.map(({ p, idx }) => {
+    const bloqCount = Array.isArray(p.bloqueosManuales) ? p.bloqueosManuales.length : 0;
+    return `<div class="admin-item ${p.id === editId ? "editing" : ""}"><div><strong style="font-size:13px;">${ltEscapeAttr(p.nombre)}</strong><div style="font-size:11px;color:var(--muted);">${ltEscapeAttr(p.estado || "La Guaira")} / ${ltEscapeAttr(p.zona)} · ${bloqCount} día(s) bloq.</div></div><div class="admin-item-actions"><button type="button" class="btn btn-outline btn-sm" onclick="ltAbrirCalendarioAdminProveedor('${p.id}')">Calendario</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},-1)">↑</button><button type="button" class="btn btn-outline btn-sm" onclick="ltMoverPropiedad(${idx},1)">↓</button><button type="button" class="btn btn-outline btn-sm" onclick="ltEditarPropiedadAdmin('${p.id}')">Editar</button><button type="button" class="btn btn-danger btn-sm" onclick="ltEliminarPropiedad('${p.id}')">Eliminar</button></div></div>`;
+  }).join("") : `<div style="font-size:12px;color:var(--muted);">Sin proveedores.</div>`;
+}
 
 ltPoblarGeoSelects(); ltCargarTodo(); ltAplicarLogoPortal(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
 </script>
