@@ -68,7 +68,7 @@ body {
 .brand-logo-img {
   height: 44px;
   width: auto;
-  max-width: 155px;
+  max-width: 165px;
   object-fit: contain;
   display: block;
 }
@@ -543,25 +543,72 @@ body {
 .admin-item.editing { border-color: var(--primary); background: #fffaf8; }
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-/* Estilos Recibos LOVE TRAVEL (APK mirror) */
-.lt-rec-sheet { position: relative; background: #fff; border: 1px solid #2A222D; padding: 20px; overflow: hidden; border-radius: 10px; }
-.lt-rec-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-16deg); font-size: 46px; font-weight: 900; letter-spacing: 3px; color: #D1007F; opacity: 0.12; white-space: nowrap; pointer-events: none; text-align: center; z-index: 0; }
-.lt-rec-watermark small { display: block; font-size: 16px; letter-spacing: 4px; color: #F07B16; }
+/* Estilos Recibos LOVE TRAVEL (Carta limpia + marca de agua con logo) */
+@page { size: letter portrait; margin: 10mm; }
+.lt-rec-sheet {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 215.9mm;
+  min-height: 259mm;
+  margin: 0 auto;
+  padding: 10mm 12mm;
+  overflow: hidden;
+  border-radius: 4px;
+  color: #1a161d;
+}
+.lt-rec-watermark-img {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: 66%;
+  max-width: 460px;
+  transform: translate(-50%, -48%);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  object-fit: contain;
+}
 .lt-rec-content { position: relative; z-index: 1; }
-.lt-rec-header { background: #F8F1F4; border: 1px solid #2A222D; border-top: 4px solid #D1007F; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.lt-rec-logo { height: 58px; width: auto; max-width: 185px; object-fit: contain; display: block; background: #fff; padding: 2px 6px; border-radius: 6px; border: 1px solid #E5DAE0; }
-.lt-rec-badge { border: 2px solid #D1007F; color: #D1007F; font-weight: 900; padding: 6px 10px; border-radius: 8px; font-size: 13px; background: #fff; }
+.lt-rec-header {
+  background: #f6f0f3;
+  border-top: 4px solid #c81e78;
+  border-bottom: 1.5px solid #2a222d;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.lt-rec-logo {
+  height: 62px;
+  width: auto;
+  max-width: 195px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  mix-blend-mode: multiply;
+}
+.lt-rec-badge { border: 2px solid #d1007f; color: #d1007f; font-weight: 900; padding: 6px 10px; border-radius: 8px; font-size: 13px; background: transparent; }
 .lt-rec-metodo-wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.lt-rec-ref-pill { background: #F1E7EC; border: 1px solid #2A222D; border-radius: 5px; padding: 2px 8px; font-family: "Courier New", monospace; font-weight: 800; font-size: 11px; color: #1A161D; }
-table.lt-rec-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; }
-table.lt-rec-table th, table.lt-rec-table td { border: 1px solid #2A222D; padding: 5px 7px; vertical-align: middle; }
-table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: center; }
-.lt-rec-num { color: #C62828; font-family: "Courier New", monospace; font-weight: 800; font-size: 14px; text-align: center; }
-.lt-rec-box { border: 1px solid #2A222D; padding: 7px 9px; font-size: 10.5px; line-height: 1.4; margin-bottom: 7px; background: rgba(255,255,255,0.85); }
-.lt-rec-paid { background: #EBF8F1; font-weight: 700; }
-.lt-rec-pending { background: #FFF6E5; font-weight: 700; }
-.lt-rec-srv-row { background: #FAF6F8; border: 1px solid #E5DAE0; border-radius: 10px; padding: 8px; display: grid; gap: 6px; }
+.lt-rec-ref-pill { background: #f1e7ec; border: 1px solid #2a222d; border-radius: 5px; padding: 2px 8px; font-family: "Courier New", monospace; font-weight: 800; font-size: 11px; color: #1a161d; }
+table.lt-rec-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; background: transparent; }
+table.lt-rec-table th, table.lt-rec-table td { border: 1px solid #2a222d; padding: 5px 7px; vertical-align: middle; background: rgba(255,255,255,0.82); }
+table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; text-align: center; }
+.lt-rec-num { color: #c62828; font-family: "Courier New", monospace; font-weight: 800; font-size: 14px; text-align: center; }
+.lt-rec-box { border: 1px solid #2a222d; padding: 7px 9px; font-size: 10.5px; line-height: 1.4; margin-bottom: 7px; background: rgba(255,255,255,0.84); }
+.lt-rec-paid { background: rgba(235,248,241,0.92) !important; font-weight: 700; }
+.lt-rec-pending { background: rgba(247,235,217,0.92) !important; font-weight: 700; }
+.lt-rec-srv-row { background: #faf6f8; border: 1px solid #e5dae0; border-radius: 10px; padding: 8px; display: grid; gap: 6px; }
 .lt-rec-srv-grid { display: grid; grid-template-columns: 1.2fr 0.6fr 0.9fr auto; gap: 6px; align-items: end; }
+
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lt-rec-sheet { border: none; padding: 0; max-width: 100%; min-height: auto; }
+}
 
 @media (max-width: 1120px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
@@ -857,11 +904,17 @@ table.lt-rec-table th { background: #F1E7EC; font-weight: 800; text-align: cente
 
     <div id="adminPanelBox" style="display:none;">
       <div class="form-box" style="margin-top:10px;background:#f8fafc;">
-        <div class="form-row" style="align-items:end;">
+        <div class="form-row-3" style="align-items:end;">
           <div class="field"><label for="admTasaEuroBcv">Tasa Euro BCV del día (manual)</label><input id="admTasaEuroBcv" type="number" step="0.01" min="1" value="1180" /></div>
-          <div><button type="button" class="btn btn-primary" onclick="ltGuardarTasaEuroBcv()">Guardar Tasa del Día</button></div>
+          <div class="field"><label for="admLogoFileInput">Logo del portal y recibo (sube a Drive)</label><input id="admLogoFileInput" type="file" accept="image/*" onchange="ltCargarLogoPersonalizado(this)" /></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="ltGuardarTasaEuroBcv()">Guardar Tasa</button>
+            <button type="button" class="btn btn-outline" onclick="ltGuardarLogoRemoto()">Guardar Logo</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="ltRestaurarLogoDefault()">Restaurar</button>
+          </div>
         </div>
-        <div id="admTasaStatus" style="font-size:11px;color:var(--muted);">Se aplica automáticamente cuando el cliente paga en bolívares.</div>
+        <div class="field"><label for="admLogoUrlInput">URL del Logo (se sincroniza en cabecera, recibo y marca de agua)</label><input id="admLogoUrlInput" type="text" oninput="ltAplicarLogoUrlManual(this.value)" /></div>
+        <div id="admTasaStatus" style="font-size:11px;color:var(--muted);">Se aplica automáticamente cuando el cliente paga en bolívares y sincroniza el logo en Google Sheets/Drive.</div>
       </div>
 
       <div class="admin-tabs">
@@ -1194,13 +1247,35 @@ function ltObtenerLogoActivo() {
   }
 }
 
+function ltSincronizarInputsLogo() {
+  const url = ltObtenerLogoActivo();
+  const inp = document.getElementById("admLogoUrlInput");
+  if (inp && document.activeElement !== inp) inp.value = url;
+}
+
 function ltAplicarLogoPortal() {
   const img = document.getElementById("portalBrandLogo");
   const fb = document.getElementById("portalBrandFallback");
-  if (!img) return;
-  img.style.display = "block";
-  if (fb) fb.style.display = "none";
-  img.src = ltObtenerLogoActivo();
+  const url = ltObtenerLogoActivo();
+  if (img) {
+    img.style.display = "block";
+    if (fb) fb.style.display = "none";
+    img.src = url;
+  }
+  ltSincronizarInputsLogo();
+}
+
+function ltAplicarLogoUrlManual(val) {
+  const clean = String(val || "").trim() || LT_LOGO_DEFAULT_URL;
+  try { localStorage.setItem(LT_LOGO_STORAGE_KEY, clean); } catch (_) {}
+  const img = document.getElementById("portalBrandLogo");
+  const fb = document.getElementById("portalBrandFallback");
+  if (img) {
+    img.style.display = "block";
+    if (fb) fb.style.display = "none";
+    img.src = clean;
+  }
+  ltActualizarVistaRecibo();
 }
 
 function ltCargarLogoPersonalizado(input) {
@@ -1208,19 +1283,56 @@ function ltCargarLogoPersonalizado(input) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function () {
-    try { localStorage.setItem(LT_LOGO_STORAGE_KEY, String(reader.result || "")); } catch (_) {}
-    ltAplicarLogoPortal();
-    ltActualizarVistaRecibo();
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      const maxW = 540;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/png", 0.9);
+      try { localStorage.setItem(LT_LOGO_STORAGE_KEY, dataUrl); } catch (_) {}
+      ltAplicarLogoPortal();
+      ltActualizarVistaRecibo();
+      const st = document.getElementById("admTasaStatus");
+      if (st) st.textContent = "Logo cargado. Pulsa 'Guardar Logo' para subirlo a Drive y sincronizarlo.";
+    };
+    img.src = String(reader.result || "");
   };
   reader.readAsDataURL(file);
 }
 
 function ltRestaurarLogoDefault() {
   try { localStorage.removeItem(LT_LOGO_STORAGE_KEY); } catch (_) {}
-  const inp = document.getElementById("recLogoInput");
-  if (inp) inp.value = "";
+  ["recLogoInput", "admLogoFileInput"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
   ltAplicarLogoPortal();
   ltActualizarVistaRecibo();
+}
+
+async function ltGuardarLogoRemoto() {
+  const logo = ltObtenerLogoActivo();
+  const st = document.getElementById("admTasaStatus");
+  if (st) st.textContent = "Guardando logo en Google Drive y Sheets...";
+  try {
+    const res = await fetch(LT_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "guardarConfig", pin: LT_ADMIN_KEY_TEMP, config: { logo_url: logo } })
+    });
+    const data = await res.json();
+    if (data?.ok) {
+      const finalUrl = (data.config && data.config.logo_url) ? data.config.logo_url : logo;
+      try { localStorage.setItem(LT_LOGO_STORAGE_KEY, finalUrl); } catch (_) {}
+      ltAplicarLogoPortal();
+      ltActualizarVistaRecibo();
+      if (st) st.textContent = "Logo sincronizado correctamente en Sheets/Drive.";
+    } else if (st) {
+      st.textContent = `Error: ${data?.error || "no se pudo guardar el logo"}`;
+    }
+  } catch (err) {
+    if (st) st.textContent = `Error de red: ${err.message || err}`;
+  }
 }
 
 function ltGuardarListaComodidades() {
@@ -1518,6 +1630,7 @@ async function ltSincronizarCatalogoRemoto() {
     if (!data || !data.ok) return;
     if (data.config) {
       if (Number(data.config.tasa_bcv) > 0) { LT_TASAS.EURO = Number(data.config.tasa_bcv); localStorage.setItem(LT_TASA_EURO_KEY, String(LT_TASAS.EURO)); }
+      if (data.config.logo_url) { localStorage.setItem(LT_LOGO_STORAGE_KEY, String(data.config.logo_url).trim()); ltAplicarLogoPortal(); ltActualizarVistaRecibo(); }
       if (Array.isArray(data.config.comodidades_custom) && data.config.comodidades_custom.length) { LT_COMODIDADES_LISTA = Array.from(new Set(data.config.comodidades_custom)); ltGuardarListaComodidades(); }
       if (Array.isArray(data.config.metodos_pago_custom)) { ltMetodosPagoCustom = data.config.metodos_pago_custom; localStorage.setItem(LT_METODOS_PAGO_KEY, JSON.stringify(ltMetodosPagoCustom)); }
       ltRenderAdminComodidadesYPagos();
@@ -1569,6 +1682,7 @@ function ltRefrescarEstadoBloqueoAdmin() {
 function ltAbrirModalAdmin() {
   document.getElementById("adminBackdrop").classList.add("open");
   ltRefrescarEstadoBloqueoAdmin();
+  ltSincronizarInputsLogo();
   if (!document.querySelector("#admPlanesRows .plan-row-card")) ltRenderPlanesEditor([{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 }]);
   if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[0].habitaciones);
   ltToggleSeccionHabitacionesAdmin();
@@ -1592,6 +1706,7 @@ function ltVerificarClaveAdmin() {
   ltRefrescarEstadoBloqueoAdmin(); msg.textContent = "";
   document.getElementById("adminLoginBox").style.display = "none";
   document.getElementById("adminPanelBox").style.display = "block";
+  ltSincronizarInputsLogo();
   ltRenderAdminComodidadesYPagos(); ltRenderAdminLista(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin();
 }
 
@@ -2096,6 +2211,9 @@ function ltConstruirHtmlInternoRecibo(d) {
   const brandLeft = logoSrc
     ? `<img src="${ltEscapeAttr(logoSrc)}" alt="LOVE TRAVEL" class="lt-rec-logo" />`
     : `<div class="lt-rec-badge">LOVE TRAVEL</div>`;
+  const watermarkImg = logoSrc
+    ? `<img class="lt-rec-watermark-img" src="${ltEscapeAttr(logoSrc)}" alt="" />`
+    : "";
   const refHtml = d.ref
     ? `<span class="lt-rec-ref-pill">REF: ${ltEscapeAttr(d.ref)}</span>`
     : `<span style="font-size:10px;color:#635866;">REF: —</span>`;
@@ -2106,18 +2224,21 @@ function ltConstruirHtmlInternoRecibo(d) {
   const constancia = `Yo, ${LT_REC_CONFIG.repName}, titular de la cédula de identidad ${LT_REC_CONFIG.repId}, en representación de ${LT_REC_CONFIG.agencyName} (${LT_REC_CONFIG.agencySubtitle}, RIF ${LT_REC_CONFIG.agencyRif}), hace constar que ha recibido la cantidad de ${ltNumeroALetras(received)} (${ltFmtUsdRec(received)}) por parte del ciudadano(a) ${d.cliente || "NO ESPECIFICADO"}, titular de la cédula/RIF ${d.rif}, por concepto de: ${resumen}${periodo}.`;
   const compromiso = [d.pagado ? "COMPROBANTE CANCELADO EN SU TOTALIDAD. NO EXISTE SALDO PENDIENTE POR ESTA TRANSACCIÓN." : `EL CLIENTE SE COMPROMETE A REALIZAR EL PAGO POR LA CANTIDAD DE ${ltFmtUsdRec(d.resta)} RESTANTES PREVIO O AL MOMENTO DE LA PRESTACIÓN DEL SERVICIO.`, LT_REC_CONFIG.fixedTerms, d.obs ? `OBSERVACIONES: ${d.obs}` : ""].filter(Boolean).join("<br />");
   return `
-    <div class="lt-rec-watermark">LOVE TRAVEL<small>RIF J-507463699</small></div>
+    ${watermarkImg}
     <div class="lt-rec-content">
-      <div class="lt-rec-header"><div>${brandLeft}</div><div style="text-align:right;"><div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div><div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div><div style="font-size:10px;color:#A00061;font-weight:700;">RIF: ${LT_REC_CONFIG.agencyRif} · TEL: ${LT_REC_CONFIG.agencyTel}</div></div></div>
+      <div class="lt-rec-header"><div>${brandLeft}</div><div style="text-align:right;"><div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div><div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div><div style="font-size:10px;color:#c81e78;font-weight:700;">RIF: ${LT_REC_CONFIG.agencyRif} · TEL: ${LT_REC_CONFIG.agencyTel}</div></div></div>
       <table class="lt-rec-table"><tr><td style="width:120px;"><strong>CLIENTE:</strong></td><td colspan="3"><strong>${d.cliente || "—"}</strong></td></tr><tr><td><strong>RIF O CÉDULA:</strong></td><td>${d.rif}</td><td style="width:48px;"><strong>TEL:</strong></td><td>${d.tel}</td></tr></table>
-      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><div class="lt-rec-metodo-wrap"><span><strong>MÉTODO:</strong> ${ltEscapeAttr(d.metodo.toUpperCase())}</span>${refHtml}</div></td><td><strong>FECHA:</strong> ${d.fecha}</td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#FAF6F8;"><td colspan="2" style="color:#A00061;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#FAF6F8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
-      <table class="lt-rec-table"><thead><tr><th style="width:115px;">CANTIDAD</th><th>DESCRIPCIÓN</th><th style="width:86px;">PRECIO</th><th style="width:92px;">TOTAL</th></tr></thead><tbody>${rowsSrv}</tbody><tfoot><tr style="background:#F1E7EC;font-weight:800;"><td style="text-align:center;">MONTO TOTAL</td><td>${ltRecServicios.length} servicio(s) incluido(s)</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td></tr><tr><td style="text-align:center;"><strong>ABONO</strong></td><td>Pagado (${d.metodo})${d.montoBs > 0 ? " " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " Ref: " + d.ref : ""}</td><td style="text-align:right;">${ltFmtUsdRec(d.abono)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.abono)}</strong></td></tr><tr class="${d.pagado ? "lt-rec-paid" : "lt-rec-pending"}"><td style="text-align:center;"><strong>RESTA</strong></td><td>${d.pagado ? "PAGADO EN SU TOTALIDAD" : "SALDO PENDIENTE POR PAGAR"}</td><td style="text-align:right;">${ltFmtUsdRec(d.resta)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.resta)}</strong></td></tr></tfoot></table>
+      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><div class="lt-rec-metodo-wrap"><span><strong>MÉTODO:</strong> ${ltEscapeAttr(d.metodo.toUpperCase())}</span>${refHtml}</div></td><td><strong>FECHA:</strong> ${d.fecha}</td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#faf6f8;"><td colspan="2" style="color:#c81e78;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#faf6f8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
+      <table class="lt-rec-table"><thead><tr><th style="width:115px;">CANTIDAD</th><th>DESCRIPCIÓN</th><th style="width:86px;">PRECIO</th><th style="width:92px;">TOTAL</th></tr></thead><tbody>${rowsSrv}</tbody><tfoot><tr style="background:#f1e7ec;font-weight:800;"><td style="text-align:center;">MONTO TOTAL</td><td>${ltRecServicios.length} servicio(s) incluido(s)</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td></tr><tr><td style="text-align:center;"><strong>ABONO</strong></td><td>Pagado (${d.metodo})${d.montoBs > 0 ? " " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " Ref: " + d.ref : ""}</td><td style="text-align:right;">${ltFmtUsdRec(d.abono)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.abono)}</strong></td></tr><tr class="${d.pagado ? "lt-rec-paid" : "lt-rec-pending"}"><td style="text-align:center;"><strong>RESTA</strong></td><td>${d.pagado ? "PAGADO EN SU TOTALIDAD" : "SALDO PENDIENTE POR PAGAR"}</td><td style="text-align:right;">${ltFmtUsdRec(d.resta)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.resta)}</strong></td></tr></tfoot></table>
       <div class="lt-rec-box">${constancia}</div><div class="lt-rec-box">${compromiso}</div><div style="text-align:center;font-size:10px;color:#635866;margin-top:10px;">LOVE TRAVEL · RIF ${LT_REC_CONFIG.agencyRif} · Gracias por preferirnos</div>
     </div>`;
 }
 
 function ltActualizarVistaRecibo() { const box = document.getElementById("ltReciboPreviewBox"); if (box) box.innerHTML = ltConstruirHtmlInternoRecibo(ltObtenerDatosRecibo()); }
-function ltConstruirHtmlRecibo() { const d = ltObtenerDatosRecibo(); return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;color:#1A161D;padding:22px;margin:0;}.lt-rec-sheet{position:relative;border:1px solid #2A222D;padding:22px;max-width:720px;margin:auto;}.lt-rec-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-16deg);font-size:50px;font-weight:900;color:#D1007F;opacity:0.12;text-align:center;white-space:nowrap;}.lt-rec-watermark small{display:block;font-size:16px;color:#F07B16;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F8F1F4;border:1px solid #2A222D;border-top:4px solid #D1007F;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}.lt-rec-logo{height:58px;width:auto;max-width:185px;object-fit:contain;display:block;background:#fff;padding:2px 6px;border-radius:6px;border:1px solid #E5DAE0;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:#fff;}.lt-rec-metodo-wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}.lt-rec-ref-pill{background:#F1E7EC;border:1px solid #2A222D;border-radius:5px;padding:2px 8px;font-family:"Courier New",monospace;font-weight:800;font-size:11px;color:#1A161D;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;}table.lt-rec-table th{background:#F1E7EC;font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;}.lt-rec-paid{background:#EBF8F1;font-weight:700;}.lt-rec-pending{background:#FFF6E5;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`; }
+function ltConstruirHtmlRecibo() {
+  const d = ltObtenerDatosRecibo();
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>@page{size:letter portrait;margin:10mm;}body{font-family:Arial,sans-serif;color:#1A161D;padding:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.lt-rec-sheet{position:relative;width:100%;max-width:215.9mm;min-height:259mm;padding:10mm 12mm;margin:auto;background:#fff;overflow:hidden;box-sizing:border-box;}.lt-rec-watermark-img{position:absolute;top:52%;left:50%;width:66%;max-width:460px;transform:translate(-50%,-48%);opacity:0.12;pointer-events:none;z-index:0;object-fit:contain;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F6F0F3;border-top:4px solid #C81E78;border-bottom:1.5px solid #2A222D;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;}.lt-rec-logo{height:62px;width:auto;max-width:195px;object-fit:contain;display:block;background:transparent;border:none;padding:0;mix-blend-mode:multiply;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:transparent;}.lt-rec-metodo-wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}.lt-rec-ref-pill{background:#F1E7EC;border:1px solid #2A222D;border-radius:5px;padding:2px 8px;font-family:"Courier New",monospace;font-weight:800;font-size:11px;color:#1A161D;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;background:transparent;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;background:rgba(255,255,255,0.82);}table.lt-rec-table th{background:rgba(241,231,236,0.92);font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;background:rgba(255,255,255,0.84);}.lt-rec-paid{background:rgba(235,248,241,0.92)!important;font-weight:700;}.lt-rec-pending{background:rgba(247,235,217,0.92)!important;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`;
+}
 function ltImprimirReciboPreview() { const w = window.open("", "_blank"); w.document.write(ltConstruirHtmlRecibo()); w.document.close(); w.print(); }
 
 function ltEnviarReciboWhatsApp() {
@@ -2172,4 +2293,3 @@ ltPoblarGeoSelects(); ltCargarTodo(); ltAplicarLogoPortal(); ltActualizarUiTasaE
 </script>
 </body>
 </html>
-```[cite: 4]
