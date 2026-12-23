@@ -958,21 +958,13 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
   <div class="modal" role="dialog" aria-modal="true">
     <button type="button" class="modal-close" onclick="ltCerrarModalAdmin()">&times;</button>
     <div class="admin-header-bar">
-      <div><h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2><span style="font-size:12px;color:var(--muted);">Encargada: Kathe (Katherine S. Yanez) · RIF J-507463699</span></div>
+      <div><h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2></div>
     </div>
 
     <div id="adminLoginBox" class="form-box" style="max-width:420px;margin-top:12px;">
       <div class="field"><label for="admPin">Clave de Administrador</label><input id="admPin" type="password" placeholder="Haz clic para autocompletar" onclick="ltAutocompletarClaveTemp(this)" /></div>
       <button type="button" class="btn btn-primary" onclick="ltVerificarClaveAdmin()">Entrar</button>
       <div id="admLoginMsg" style="font-size:12px;color:#dc2626;font-weight:600;"></div>
-    </div>
-
-    <div id="adminMetaBox" class="form-box" style="display:none;margin-top:10px;background:#fffaf8;">
-      <div class="form-row-3">
-        <div class="field"><label for="admEncargada">Encargada</label><input id="admEncargada" type="text" oninput="ltGuardarDatosEncargada()" /></div>
-        <div class="field"><label for="admCedulaEncargada">Cédula encargada</label><input id="admCedulaEncargada" type="text" oninput="ltGuardarDatosEncargada()" /></div>
-        <div class="field"><label for="admTelAgencia">RIF / Teléfono</label><input id="admTelAgencia" type="text" oninput="ltGuardarDatosEncargada()" /></div>
-      </div>
     </div>
 
     <div id="adminPanelBox" style="display:none;">
@@ -1082,7 +1074,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
 
         <div id="reciboEditorBox" class="form-box" style="display:none;margin-top:14px;background:#FCF9FA;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div><h3 style="font-size:16px;color:#A00061;">Recibo de Abono · <span id="recEdTitulo"></span></h3><span style="font-size:11px;color:var(--muted);">LOVE TRAVEL · RIF J-507463699 · Encargada: Kathe</span></div>
+            <div><h3 style="font-size:16px;color:#A00061;">Recibo de Abono · <span id="recEdTitulo"></span></h3><span style="font-size:11px;color:var(--muted);">LOVE TRAVEL · RIF J-507463699 · Tel: 04241953260</span></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="btn btn-wa btn-sm" onclick="ltEnviarReciboWhatsApp()">WhatsApp</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="ltImprimirReciboPreview()">Imprimir / PDF</button>
@@ -1164,7 +1156,6 @@ const LT_COMODIDADES_ACTIVAS_KEY = "LT_COMODIDADES_LISTA_V2";
 const LT_METODOS_PAGO_KEY = "LT_METODOS_PAGO_CUSTOM_V1";
 const LT_LOGO_DEFAULT_URL = "https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3";
 const LT_LOGO_STORAGE_KEY = "LT_CUSTOM_LOGO_V1";
-const LT_ENCARGADA_STORAGE_KEY = "LT_ENCARGADA_META_V1";
 const LT_ADMIN_ATTEMPTS_KEY = "LT_ADMIN_ATTEMPTS_V1";
 const LT_ADMIN_LOCK_KEY = "LT_ADMIN_LOCK_UNTIL_V1";
 const LT_ADMIN_KEY_TEMP = "Lottravel2027";
@@ -1327,47 +1318,6 @@ let ltRecServicios = [];
 
 function ltEscapeAttr(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}
-
-function ltCargarDatosEncargadaAdmin() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(LT_ENCARGADA_STORAGE_KEY) || "null");
-    if (saved) {
-      if (saved.repName) LT_REC_CONFIG.repName = saved.repName;
-      if (saved.repId) LT_REC_CONFIG.repId = saved.repId;
-      if (saved.agencyRif) LT_REC_CONFIG.agencyRif = saved.agencyRif;
-      if (saved.agencyTel) LT_REC_CONFIG.agencyTel = saved.agencyTel;
-    }
-  } catch (_) {}
-  const meta = document.getElementById("adminMetaBox");
-  if (meta) meta.style.display = "grid";
-  const enc = document.getElementById("admEncargada");
-  const ced = document.getElementById("admCedulaEncargada");
-  const tel = document.getElementById("admTelAgencia");
-  if (enc) enc.value = LT_REC_CONFIG.repName;
-  if (ced) ced.value = LT_REC_CONFIG.repId;
-  if (tel) tel.value = `${LT_REC_CONFIG.agencyRif} · Tel: ${LT_REC_CONFIG.agencyTel}`;
-}
-
-function ltGuardarDatosEncargada() {
-  const enc = (document.getElementById("admEncargada")?.value || "").trim();
-  const ced = (document.getElementById("admCedulaEncargada")?.value || "").trim();
-  const telRif = (document.getElementById("admTelAgencia")?.value || "").trim();
-  if (enc) LT_REC_CONFIG.repName = enc;
-  if (ced) LT_REC_CONFIG.repId = ced;
-  const telMatch = telRif.match(/Tel:\s*([0-9+\s-]+)/i);
-  const rifMatch = telRif.match(/([JVGEP]-?\d[\d.-]*)/i);
-  if (rifMatch) LT_REC_CONFIG.agencyRif = rifMatch[1].trim();
-  if (telMatch) LT_REC_CONFIG.agencyTel = telMatch[1].trim();
-  try {
-    localStorage.setItem(LT_ENCARGADA_STORAGE_KEY, JSON.stringify({
-      repName: LT_REC_CONFIG.repName,
-      repId: LT_REC_CONFIG.repId,
-      agencyRif: LT_REC_CONFIG.agencyRif,
-      agencyTel: LT_REC_CONFIG.agencyTel
-    }));
-  } catch (_) {}
-  ltActualizarVistaRecibo();
 }
 
 function ltObtenerLogoActivo() {
@@ -1831,7 +1781,7 @@ function ltAbrirModalAdmin() {
   if (!document.querySelector("#admPlanesRows .plan-row-card")) ltRenderPlanesEditor([{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 2 }]);
   if (!document.querySelector("#admHabitacionesEditor .room-editor-card")) ltRenderHabitacionesEditor(LT_DEMOS_INICIALES[0].habitaciones);
   ltToggleSeccionHabitacionesAdmin();
-  if (document.getElementById("adminPanelBox")?.style.display === "block") { ltCargarDatosEncargadaAdmin(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin(); }
+  if (document.getElementById("adminPanelBox")?.style.display === "block") { ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin(); }
 }
 function ltCerrarModalAdmin() { document.getElementById("adminBackdrop").classList.remove("open"); }
 function ltAutocompletarClaveTemp(el) { if (el && !el.disabled && !el.value) el.value = LT_ADMIN_KEY_TEMP; }
@@ -1851,7 +1801,6 @@ function ltVerificarClaveAdmin() {
   ltRefrescarEstadoBloqueoAdmin(); msg.textContent = "";
   document.getElementById("adminLoginBox").style.display = "none";
   document.getElementById("adminPanelBox").style.display = "block";
-  ltCargarDatosEncargadaAdmin();
   ltSincronizarInputsLogo();
   ltRenderAdminComodidadesYPagos(); ltRenderAdminLista(); ltRenderCotizacionesAdmin(); ltRenderFacturacionAdmin(); ltRenderDocumentosAdmin();
 }
