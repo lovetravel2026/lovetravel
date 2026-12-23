@@ -105,7 +105,7 @@ body {
 .chip.active, .skill-pill.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
 .chip-divider { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-height: 420px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
 .card-media { position: relative; height: 185px; background: #e2e8f0; overflow: hidden; }
@@ -778,7 +778,7 @@ let ltZoomScrollTimer = null, ltAdminLockTimer = null, ltVistaTimer = null, ltDe
 
 const $ = (id) => document.getElementById(id);
 const ltEscapeAttr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}` : String(u || "");
+const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}-rw` : String(u || "");
 const ltSaveLS = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (_) {} };
 const ltLoadLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
 const ltApiPost = async (payload) => (await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })).json();
