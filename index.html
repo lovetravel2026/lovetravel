@@ -546,6 +546,18 @@ body {
 .admin-item.editing { border-color: var(--primary); background: #fffaf8; }
 .admin-item-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
+/* Vista compacta con scroll vertical para ~10 recibos en Facturación */
+#admListaFacturacion {
+  display: grid;
+  gap: 8px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#admListaFacturacion .admin-item {
+  padding: 8px 10px;
+}
+
 .doc-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-top: 10px; }
 .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: #f8fafc; display: grid; gap: 6px; font-size: 11px; }
 .doc-card img { width: 100%; height: 105px; object-fit: cover; border-radius: 7px; cursor: zoom-in; background: #e2e8f0; }
@@ -601,8 +613,6 @@ body {
   mix-blend-mode: multiply;
 }
 .lt-rec-badge { border: 2px solid #d1007f; color: #d1007f; font-weight: 900; padding: 6px 10px; border-radius: 8px; font-size: 13px; background: transparent; }
-.lt-rec-metodo-wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.lt-rec-ref-pill { background: #f1e7ec; border: 1px solid #2a222d; border-radius: 5px; padding: 2px 8px; font-family: "Courier New", monospace; font-weight: 800; font-size: 11px; color: #1a161d; }
 table.lt-rec-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px; background: transparent; }
 table.lt-rec-table th, table.lt-rec-table td { border: 1px solid #2a222d; padding: 5px 7px; vertical-align: middle; background: rgba(255,255,255,0.82); }
 table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; text-align: center; }
@@ -798,7 +808,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
 </div>
 
 <footer class="footer-bar">
-  <strong>lovetravel.lat</strong> · LOVE TRAVEL · RIF J-507463699 · Tel: 04241953260 · Encargada: Katherine S. Yanez.
+  <strong>lovetravel.lat</strong> · LOVE TRAVEL · RIF J-507463699 · Tel: 04241953260
 </footer>
 
 <div class="floating-social" aria-label="Redes y contacto">
@@ -913,9 +923,12 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
     </div>
 
     <div class="cal-panel">
-      <div class="cal-header-row">
-        <strong>Vista de 2 meses de anticipación (60 días)</strong>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="cal-header-row" style="margin-bottom:8px;">
+        <div class="field" style="min-width:240px;flex:1;">
+          <label for="admCalProvSel">Seleccionar proveedor / posada</label>
+          <select id="admCalProvSel" onchange="ltAbrirCalendarioAdminProveedor(this.value)"></select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-self:end;">
           <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarBloqueosAdminProveedor()">Liberar todo (Verde)</button>
           <button type="button" class="btn btn-primary btn-sm" onclick="ltGuardarCalendarioAdminProveedor()">Guardar Fechas Ocupadas</button>
         </div>
@@ -992,7 +1005,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <h3 style="font-size:16px;" id="admFormTitulo">1. Registrar Proveedor</h3>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" id="btnAbrirCalEdit" style="display:none;" onclick="ltAbrirCalendarioAdminProveedor(document.getElementById('admEditId').value)">Calendario (2 meses)</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAbrirCalEdit" onclick="ltAbrirCalendarioAdminProveedor(document.getElementById('admEditId').value || (ltPropiedades[0] && ltPropiedades[0].id))">Calendario (2 meses · Rojo = Ocupado)</button>
                 <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
               </div>
             </div>
@@ -1047,7 +1060,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
       <div id="tabFacturacion" class="tab-pane">
         <div class="form-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h3 style="font-size:15px;">Facturación y Recibos de Abono (LOVE TRAVEL)</h3>
+            <h3 style="font-size:15px;">Facturación y Recibos de Abono (LOVE TRAVEL) · <span id="facTotalRecibosBadge" class="pill-meta">0 recibos</span></h3>
             <button type="button" class="btn btn-outline btn-sm" onclick="ltLimpiarFiltrosRecibos()">Limpiar filtros</button>
           </div>
           <div class="form-row-3" style="grid-template-columns:repeat(4,1fr);">
@@ -1056,7 +1069,7 @@ table.lt-rec-table th { background: rgba(241,231,236,0.92); font-weight: 800; te
             <div class="field"><label for="facBuscarFecha">Fecha</label><input id="facBuscarFecha" type="date" onchange="ltRenderFacturacionAdmin()" /></div>
             <div class="field"><label for="facBuscarAbono">Monto abonado (USD)</label><input id="facBuscarAbono" type="number" step="0.01" min="0" placeholder="Ej: 50" oninput="ltRenderFacturacionAdmin()" /></div>
           </div>
-          <div id="admListaFacturacion" style="display:grid;gap:10px;"></div>
+          <div id="admListaFacturacion"></div>
         </div>
 
         <div id="reciboEditorBox" class="form-box" style="display:none;margin-top:14px;background:#FCF9FA;">
@@ -2021,11 +2034,9 @@ function ltRenderCotizacion() {
 async function ltSincronizarBloqueosRemotos(idPosada) {
   ltBloqueosRemotos = new Map();
   const prop = ltPropiedades.find(p => p.id === idPosada);
-  // Cargar bloqueos manuales locales del proveedor
   if (prop && Array.isArray(prop.bloqueosManuales)) {
     prop.bloqueosManuales.forEach(f => { if (f) ltBloqueosRemotos.set(String(f), "sold"); });
   }
-  // Cruzar reservas locales activas del mismo proveedor (Casa completa = 1 reserva a la vez)
   ltCotizaciones.forEach(c => {
     if (!c || c.propiedadId !== idPosada) return;
     const est = String(c.estado || "").toUpperCase();
@@ -2179,8 +2190,13 @@ function ltPickFecha(iso, estado) {
 
 /* Calendario del Administrador por Proveedor (2 meses, marca ocupados en ROJO de una vez) */
 function ltAbrirCalendarioAdminProveedor(propId) {
-  const p = ltPropiedades.find(x => x.id === propId);
-  if (!p) { alert("Primero guarda el proveedor para gestionar su calendario."); return; }
+  const sel = document.getElementById("admCalProvSel");
+  if (sel) {
+    sel.innerHTML = ltPropiedades.map(x => `<option value="${ltEscapeAttr(x.id)}">${ltEscapeAttr(x.nombre)} (${ltEscapeAttr(x.estado || "La Guaira")})</option>`).join("");
+  }
+  const p = ltPropiedades.find(x => x.id === propId) || ltPropiedades[0];
+  if (!p) { alert("Primero registra o guarda al menos un proveedor."); return; }
+  if (sel) sel.value = p.id;
   ltAdminCalPropId = p.id;
   ltAdminCalSet = new Set(Array.isArray(p.bloqueosManuales) ? p.bloqueosManuales : []);
   document.getElementById("admCalTitulo").textContent = `Calendario · ${p.nombre}`;
@@ -2480,6 +2496,8 @@ function ltRenderFacturacionAdmin() {
     if (qAbono !== null && !isNaN(qAbono) && Math.abs(abono - qAbono) > 0.009) return false;
     return true;
   });
+  const badge = document.getElementById("facTotalRecibosBadge");
+  if (badge) badge.textContent = `${filtradas.length} recibo(s)`;
   box.innerHTML = filtradas.length ? filtradas.map(c => {
     const abonoShow = Number(c.reciboAbonoUsd ?? c.reservaUsd ?? 0);
     return `<div class="admin-item"><div style="flex:1;"><strong>${ltEscapeAttr(c.nombre)}</strong> — ${ltEscapeAttr(c.propiedadNombre)}${c.reciboNro ? ` <span class="pill-meta">${ltEscapeAttr(c.reciboNro)}</span>` : ""}<div style="font-size:11px;color:var(--muted);">Total: $${Number(c.totalUsd || 0).toFixed(2)} · Abono: $${abonoShow.toFixed(2)} · ${c.checkinLabel || c.checkin} → ${c.checkoutLabel || c.checkout}${c.reciboUrl ? ` · <a href="${ltEscapeAttr(c.reciboUrl)}" target="_blank" rel="noopener">Ver PDF en Drive ↗</a>` : ""}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><input id="fac_${c.id}" value="${ltEscapeAttr(c.facturaRef || c.abonoRef || "")}" placeholder="N° ref bancaria" style="border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;flex:1;min-width:140px;" /><button type="button" class="btn btn-outline btn-sm" onclick="ltGuardarFactura('${c.id}')">Guardar Ref</button><button type="button" class="btn btn-primary btn-sm" onclick="ltAbrirEditorRecibo('${c.id}')">Recibo de Abono</button></div></div></div>`;
@@ -2539,9 +2557,7 @@ function ltConstruirHtmlInternoRecibo(d) {
   const watermarkImg = logoSrc
     ? `<img class="lt-rec-watermark-img" src="${ltEscapeAttr(logoSrc)}" alt="" />`
     : "";
-  const refHtml = d.ref
-    ? `<span class="lt-rec-ref-pill">REF: ${ltEscapeAttr(d.ref)}</span>`
-    : `<span style="font-size:10px;color:#635866;">REF: —</span>`;
+  const metodoLimpio = String(d.metodo || "PAGO MÓVIL").replace(/\s*\([^)]*\)\s*/g, "").trim().toUpperCase() || "PAGO MÓVIL";
   const rowsSrv = ltRecServicios.map(s => { const sub = s.units * s.price; const qtyLabel = (s.units > 1 && !s.qty.toLowerCase().includes("x")) ? `${s.units} x ${s.qty}` : s.qty; return `<tr><td style="text-align:center;">${(qtyLabel || "1").toUpperCase()}</td><td><strong>${(s.desc || "SERVICIO TURÍSTICO").toUpperCase()}</strong></td><td style="text-align:right;">${ltFmtUsdRec(s.price)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(sub)}</strong></td></tr>`; }).join("");
   const received = d.abono > 0 ? d.abono : d.total;
   const resumen = ltRecServicios.map(s => s.desc.trim()).filter(Boolean).join("; ") || "servicios contratados";
@@ -2553,7 +2569,7 @@ function ltConstruirHtmlInternoRecibo(d) {
     <div class="lt-rec-content">
       <div class="lt-rec-header"><div>${brandLeft}</div><div style="text-align:right;"><div style="font-size:18px;font-weight:900;">LOVE TRAVEL</div><div style="font-size:10px;color:#635866;">AGENCIA DE VIAJES Y TURISMO</div><div style="font-size:10px;color:#c81e78;font-weight:700;">RIF: ${LT_REC_CONFIG.agencyRif} · TEL: ${LT_REC_CONFIG.agencyTel}</div></div></div>
       <table class="lt-rec-table"><tr><td style="width:120px;"><strong>CLIENTE:</strong></td><td colspan="3"><strong>${d.cliente || "—"}</strong></td></tr><tr><td><strong>RIF O CÉDULA:</strong></td><td>${d.rif}</td><td style="width:48px;"><strong>TEL:</strong></td><td>${d.tel}</td></tr></table>
-      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><div class="lt-rec-metodo-wrap"><span><strong>MÉTODO:</strong> ${ltEscapeAttr(d.metodo.toUpperCase())}</span>${refHtml}</div></td><td><strong>FECHA:</strong> ${d.fecha}</td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#faf6f8;"><td colspan="2" style="color:#c81e78;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#faf6f8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
+      <table class="lt-rec-table"><tr><td colspan="2" style="text-align:center;font-size:14px;font-weight:900;">COMPROBANTE DE PAGO</td><td class="lt-rec-num" style="width:155px;">N.º ${d.num}</td></tr><tr><td colspan="2"><strong>MÉTODO:</strong> ${ltEscapeAttr(metodoLimpio)}</td><td><strong>FECHA:</strong> ${d.fecha}</td></tr>${(d.tasa > 0 || d.montoBs > 0) ? `<tr style="background:#faf6f8;"><td colspan="2" style="color:#c81e78;font-weight:700;">${d.tasa > 0 ? "TASA EURO BCV: " + ltFmtBsRec(d.tasa) : "PAGO EN BOLÍVARES"}</td><td style="font-weight:700;">${d.montoBs > 0 ? "ABONO BS.: " + ltFmtBsRec(d.montoBs) : "REF. BCV"}</td></tr>` : ""}${(d.entrada || d.salida) ? `<tr style="background:#faf6f8;"><td><strong>ENTRADA:</strong> ${d.entrada}</td><td colspan="2"><strong>SALIDA:</strong> ${d.salida}</td></tr>` : ""}</table>
       <table class="lt-rec-table"><thead><tr><th style="width:115px;">CANTIDAD</th><th>DESCRIPCIÓN</th><th style="width:86px;">PRECIO</th><th style="width:92px;">TOTAL</th></tr></thead><tbody>${rowsSrv}</tbody><tfoot><tr style="background:#f1e7ec;font-weight:800;"><td style="text-align:center;">MONTO TOTAL</td><td>${ltRecServicios.length} servicio(s) incluido(s)</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td><td style="text-align:right;">${ltFmtUsdRec(d.total)}</td></tr><tr><td style="text-align:center;"><strong>ABONO</strong></td><td>Pagado (${d.metodo})${d.montoBs > 0 ? " " + ltFmtBsRec(d.montoBs) : ""}${d.ref ? " Ref: " + d.ref : ""}</td><td style="text-align:right;">${ltFmtUsdRec(d.abono)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.abono)}</strong></td></tr><tr class="${d.pagado ? "lt-rec-paid" : "lt-rec-pending"}"><td style="text-align:center;"><strong>RESTA</strong></td><td>${d.pagado ? "PAGADO EN SU TOTALIDAD" : "SALDO PENDIENTE POR PAGAR"}</td><td style="text-align:right;">${ltFmtUsdRec(d.resta)}</td><td style="text-align:right;"><strong>${ltFmtUsdRec(d.resta)}</strong></td></tr></tfoot></table>
       <div class="lt-rec-box">${constancia}</div><div class="lt-rec-box">${compromiso}</div><div style="text-align:center;font-size:10px;color:#635866;margin-top:10px;">LOVE TRAVEL · RIF ${LT_REC_CONFIG.agencyRif} · Gracias por preferirnos</div>
     </div>`;
@@ -2562,7 +2578,7 @@ function ltConstruirHtmlInternoRecibo(d) {
 function ltActualizarVistaRecibo() { const box = document.getElementById("ltReciboPreviewBox"); if (box) box.innerHTML = ltConstruirHtmlInternoRecibo(ltObtenerDatosRecibo()); }
 function ltConstruirHtmlRecibo() {
   const d = ltObtenerDatosRecibo();
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>@page{size:letter portrait;margin:10mm;}body{font-family:Arial,sans-serif;color:#1A161D;padding:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.lt-rec-sheet{position:relative;width:100%;max-width:215.9mm;min-height:259mm;padding:10mm 12mm;margin:auto;background:#fff;overflow:hidden;box-sizing:border-box;}.lt-rec-watermark-img{position:absolute;top:52%;left:50%;width:66%;max-width:460px;transform:translate(-50%,-48%);opacity:0.12;pointer-events:none;z-index:0;object-fit:contain;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F6F0F3;border-top:4px solid #C81E78;border-bottom:1.5px solid #2A222D;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;}.lt-rec-logo{height:62px;width:auto;max-width:195px;object-fit:contain;display:block;background:transparent;border:none;padding:0;mix-blend-mode:multiply;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:transparent;}.lt-rec-metodo-wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}.lt-rec-ref-pill{background:#F1E7EC;border:1px solid #2A222D;border-radius:5px;padding:2px 8px;font-family:"Courier New",monospace;font-weight:800;font-size:11px;color:#1A161D;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;background:transparent;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;background:rgba(255,255,255,0.82);}table.lt-rec-table th{background:rgba(241,231,236,0.92);font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;background:rgba(255,255,255,0.84);}.lt-rec-paid{background:rgba(235,248,241,0.92)!important;font-weight:700;}.lt-rec-pending{background:rgba(247,235,217,0.92)!important;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>@page{size:letter portrait;margin:10mm;}body{font-family:Arial,sans-serif;color:#1A161D;padding:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.lt-rec-sheet{position:relative;width:100%;max-width:215.9mm;min-height:259mm;padding:10mm 12mm;margin:auto;background:#fff;overflow:hidden;box-sizing:border-box;}.lt-rec-watermark-img{position:absolute;top:52%;left:50%;width:66%;max-width:460px;transform:translate(-50%,-48%);opacity:0.12;pointer-events:none;z-index:0;object-fit:contain;}.lt-rec-content{position:relative;z-index:1;}.lt-rec-header{background:#F6F0F3;border-top:4px solid #C81E78;border-bottom:1.5px solid #2A222D;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;}.lt-rec-logo{height:62px;width:auto;max-width:195px;object-fit:contain;display:block;background:transparent;border:none;padding:0;mix-blend-mode:multiply;}.lt-rec-badge{border:2px solid #D1007F;color:#D1007F;font-weight:900;padding:6px 10px;border-radius:8px;background:transparent;}table.lt-rec-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;background:transparent;}table.lt-rec-table th,table.lt-rec-table td{border:1px solid #2A222D;padding:5px 7px;background:rgba(255,255,255,0.82);}table.lt-rec-table th{background:rgba(241,231,236,0.92);font-weight:800;}.lt-rec-num{color:#C62828;font-family:monospace;font-weight:800;font-size:14px;text-align:center;}.lt-rec-box{border:1px solid #2A222D;padding:7px 9px;font-size:10.5px;margin-bottom:7px;background:rgba(255,255,255,0.84);}.lt-rec-paid{background:rgba(235,248,241,0.92)!important;font-weight:700;}.lt-rec-pending{background:rgba(247,235,217,0.92)!important;font-weight:700;}</style></head><body><div class="lt-rec-sheet">${ltConstruirHtmlInternoRecibo(d)}</div></body></html>`;
 }
 function ltImprimirReciboPreview() { const w = window.open("", "_blank"); w.document.write(ltConstruirHtmlRecibo()); w.document.close(); w.print(); }
 
@@ -2709,8 +2725,6 @@ function ltNuevoFormularioAdmin() {
   document.getElementById("admFormTitulo").textContent = "1. Registrar Proveedor";
   document.getElementById("admNombre").value = "";
   document.getElementById("admZona").value = "";
-  const btnCal = document.getElementById("btnAbrirCalEdit");
-  if (btnCal) btnCal.style.display = "none";
   ltBorradorFotos = [];
   ltRenderThumbsBorrador();
   ltRenderAdminLista();
@@ -2736,8 +2750,6 @@ function ltEditarPropiedadAdmin(id) {
   const p = ltPropiedades.find(x => x.id === id); if (!p) return;
   document.getElementById("admEditId").value = p.id;
   document.getElementById("admFormTitulo").textContent = `Editando: ${p.nombre}`;
-  const btnCal = document.getElementById("btnAbrirCalEdit");
-  if (btnCal) btnCal.style.display = "inline-flex";
   document.getElementById("admTipo").value = p.tipo || "casa";
   document.getElementById("admEstado").value = p.estado || "La Guaira";
   ltOnAdminEstadoChange();
