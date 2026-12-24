@@ -779,7 +779,6 @@ let ltZoomScrollTimer = null, ltAdminLockTimer = null, ltVistaTimer = null, ltDe
 
 const $ = (id) => document.getElementById(id);
 const ltEscapeAttr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}` : String(u || "");
 const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}-rw` : String(u || "");
 const ltSaveLS = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (_) {} };
 const ltLoadLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
@@ -1705,4 +1704,4 @@ box.innerHTML = items.length ? items.map(({ p, idx }) => `<div class="admin-item
 ltPoblarGeoSelects(); ltCargarTodo(); ltAplicarLogoPortal(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
 </script>
 </body>
-</html>
+</html> 
