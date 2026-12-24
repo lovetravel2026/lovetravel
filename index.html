@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>lovetravel.lat — Las Mejores Posadas en Venezuela</title>
 <meta name="description" content="Encuentra y alquila las mejores casas vacacionales y posadas en Venezuela con disponibilidad en tiempo real y reserva directa en lovetravel.lat." />
+<link rel="icon" type="image/webp" href="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3=w64-rw" />
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=75" fetchpriority="high" />
 <style>
 :root {
 --primary: #e87755; --primary-hover: #d46543; --teal: #3f9ca8; --navy: #1f2937;
@@ -73,7 +75,7 @@ background: var(--bg); color: var(--text); line-height: 1.45;
 position: relative; min-height: 320px; display: flex; flex-direction: column; justify-content: center; align-items: center;
 text-align: center; padding: 46px 20px; color: #fff;
 background: linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.58) 100%),
-url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=75') center/cover no-repeat;
 }
 .hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; max-width: 780px; line-height: 1.15; }
 .hero p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.92); font-weight: 500; }
@@ -105,7 +107,6 @@ gap: 6px; box-shadow: 0 12px 35px rgba(0,0,0,0.22); position: relative;
 .chip.active, .skill-pill.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
 .chip-divider { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-height: 420px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1); }
@@ -286,7 +287,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 <header class="topbar">
 <div class="topbar-inner">
 <a href="#admin" class="brand" onclick="event.preventDefault(); ltAbrirModalAdmin()" title="Abrir menú administrador">
-<img id="portalBrandLogo" class="brand-logo-img" width="165" height="44" src="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3=w320" alt="LOVE TRAVEL" onerror="this.style.display='none';document.getElementById('portalBrandFallback').style.display='grid';" />
+<img id="portalBrandLogo" class="brand-logo-img" width="165" height="44" src="https://lh3.googleusercontent.com/d/1ZdP7cXDnoZqzLqV6lDQBjG2dVoPu5KT3=w320-rw" alt="LOVE TRAVEL" onerror="this.style.display='none';document.getElementById('portalBrandFallback').style.display='grid';" />
 <div id="portalBrandFallback" class="brand-icon" style="display:none;">LT</div>
 <div class="brand-text"><strong>lovetravel.lat</strong><span>Tu portal de posadas en Venezuela</span></div>
 </a>
@@ -364,7 +365,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 <div>
 <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Opciones / Tipos de Habitación</h3>
 <div class="room-card selected" id="demoRoomCard">
-<img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" width="118" height="82" alt="Proveedor demo" />
+<img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=450&q=70" width="118" height="82" alt="Proveedor demo" loading="lazy" decoding="async" />
 <div><div style="font-size:13px;font-weight:700;">Casa Completa · 3 días / 2 noches (10 personas)</div><div style="font-size:12px;font-weight:700;margin-top:4px;">$290</div></div>
 </div>
 <div class="quote-box">
@@ -420,7 +421,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 
 <div class="modal-backdrop" id="zoomBackdrop" style="z-index:160;" onclick="if(event.target===this) ltCerrarZoom()">
 <div class="modal zoom-modal" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarZoom()">&times;</button>
+<button type="button" class="modal-close" aria-label="Cerrar galería" onclick="ltCerrarZoom()">&times;</button>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-right:40px;margin-bottom:10px;flex-wrap:wrap;">
 <div><strong id="zoomTitle" style="font-size:17px;"></strong><span id="zoomCounter" style="font-size:12px;opacity:.8;margin-left:8px;"></span></div>
 </div>
@@ -431,7 +432,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) ltCerrarModal()">
 <div class="modal" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarModal()">&times;</button>
+<button type="button" class="modal-close" aria-label="Cerrar cotización" onclick="ltCerrarModal()">&times;</button>
 <div class="breadcrumb" id="modalBreadcrumb"></div>
 <div class="modal-head">
 <div><h2 id="modalTitle"></h2><div class="modal-head-sub" id="modalSubtitle"></div></div>
@@ -492,7 +493,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 
 <div class="modal-backdrop" id="adminCalBackdrop" style="z-index:170;" onclick="if(event.target===this) ltCerrarCalendarioAdminProveedor()">
 <div class="modal" style="max-width:780px;" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarCalendarioAdminProveedor()">&times;</button>
+<button type="button" class="modal-close" aria-label="Cerrar calendario" onclick="ltCerrarCalendarioAdminProveedor()">&times;</button>
 <div class="modal-head">
 <div><h2 id="admCalTitulo">Calendario del Proveedor</h2><div class="modal-head-sub" id="admCalSubtitulo">Haz clic sobre cualquier día para marcarlo en ROJO (Ocupado) o volverlo a VERDE (Disponible).</div></div>
 <span class="pill-meta" id="admCalContador">0 días ocupados</span>
@@ -527,7 +528,7 @@ body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: 
 
 <div class="modal-backdrop" id="adminBackdrop" onclick="if(event.target===this) ltCerrarModalAdmin()">
 <div class="modal" role="dialog" aria-modal="true">
-<button type="button" class="modal-close" onclick="ltCerrarModalAdmin()">&times;</button>
+<button type="button" class="modal-close" aria-label="Cerrar panel administrador" onclick="ltCerrarModalAdmin()">&times;</button>
 <div class="admin-header-bar"><div><h2 style="font-size:21px;font-weight:800;">Panel Administrador · lovetravel.lat</h2></div></div>
 
 <div id="adminLoginBox" class="form-box" style="max-width:420px;margin-top:12px;">
@@ -753,14 +754,14 @@ paquetes: [{ label: "3 días / 2 noches (10 personas)", precioUsd: 290, noches: 
 tasasPagos: ["Pago Móvil (Tasa Euro BCV)", "Divisas / Binance (USDT)"], reglas: ["Menos personas mantienen el mismo precio."],
 habilidades: ["Piscina","Área de parrillera","3 Habitaciones con A/A","2 Baños","Cocina equipada con utensilios","Wi-Fi","Pet friendly"],
 beneficios: ["piscina","cocina","mascotas","wifi","cerca_playa"], horarioEntrada: "8:00 AM", horarioSalida: "4:00 PM", precioNoche: 260,
-imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80",
-galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"],
+imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=450&q=70",
+galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=450&q=70","https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=450&q=70","https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=450&q=70"],
 bloqueosManuales: [], diasAgotados: [], diasUltimas: [],
 habitaciones: [{
 id: "CASA-FULL", nombre: "Casa Completa (Hasta 10 personas)", estado: "Disponible", estadoColor: "#166534",
 detalle: "3 Hab A/A · 2 Baños · Sala · Cocina equipada · Parrillera", precio: 290,
-imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80",
-galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80","https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=500&q=80","https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=500&q=80"],
+imagen: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=320&q=70",
+galeria: ["https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=320&q=70","https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=320&q=70","https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=320&q=70"],
 planes: []
 }]
 }];
@@ -779,7 +780,7 @@ let ltZoomScrollTimer = null, ltAdminLockTimer = null, ltVistaTimer = null, ltDe
 
 const $ = (id) => document.getElementById(id);
 const ltEscapeAttr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const ltImgUrl = (u, w = 800) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}-rw` : String(u || "");
+const ltImgUrl = (u, w = 400) => /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=]+$/.test(String(u || "")) ? `${u}=w${w}-rw` : String(u || "");
 const ltSaveLS = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v)); } catch (_) {} };
 const ltLoadLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
 const ltApiPost = async (payload) => (await fetch(LT_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })).json();
@@ -1273,8 +1274,8 @@ const gal = (p.galeria?.length ? p.galeria : [p.imagen].filter(Boolean)).slice(0
 const idx = (ltCardFotoIdx.get(p.id) || 0) % Math.max(1, gal.length);
 const skills = (p.habilidades || []).map(s => `<button type="button" class="skill-pill ${ltComodidadFiltro && String(s).toLowerCase() === ltComodidadFiltro.toLowerCase() ? "active" : ""}" onclick="event.stopPropagation();ltToggleComodidadFiltro('${ltEscapeAttr(s)}')">${ltEscapeAttr(s)}</button>`).join("");
 const ubicHtml = p.ubicacionUrl ? `<a href="${ltEscapeAttr(p.ubicacionUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${p.distancia || p.zona} ↗</a>` : `${p.distancia || p.zona}`;
-const slidesHtml = gal.map((u, i) => `<img src="${ltImgUrl(u, 800)}" width="400" height="185" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" decoding="async" onclick="ltAbrirZoom('${p.id}', ${i})" />`).join("");
-const navHtml = gal.length > 1 ? `<button type="button" class="carousel-btn prev" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button><button type="button" class="carousel-btn next" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button><div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>` : "";
+const slidesHtml = gal.map((u, i) => `<img src="${ltImgUrl(u, 400)}" width="400" height="185" alt="${ltEscapeAttr(p.nombre)}" loading="lazy" decoding="async" onclick="ltAbrirZoom('${p.id}', ${i})" />`).join("");
+const navHtml = gal.length > 1 ? `<button type="button" class="carousel-btn prev" aria-label="Foto anterior" onclick="ltMoverCardCarrusel(event,'${p.id}',-1)">‹</button><button type="button" class="carousel-btn next" aria-label="Foto siguiente" onclick="ltMoverCardCarrusel(event,'${p.id}',1)">›</button><div class="carousel-dots" id="dots_${p.id}">${gal.map((_, i) => `<span class="carousel-dot ${i === idx ? "active" : ""}"></span>`).join("")}</div>` : "";
 const planes = p.paquetes?.length ? p.paquetes : (p.habitaciones || []).flatMap(h => h.planes?.length ? h.planes : [{ precioUsd: h.precio || p.precioNoche || 0 }]);
 const precios = planes.map(pl => Number(pl.precioUsd || 0)).filter(n => n > 0), minP = precios.length ? Math.min(...precios) : Number(p.precioNoche || 0);
 const sug = (presupuestoMax > 0 && minP > presupuestoMax) ? `<span class="card-sug">Sugerencia (+$${(minP - presupuestoMax).toFixed(0)})</span>` : "";
@@ -1704,4 +1705,4 @@ box.innerHTML = items.length ? items.map(({ p, idx }) => `<div class="admin-item
 ltPoblarGeoSelects(); ltCargarTodo(); ltAplicarLogoPortal(); ltActualizarUiTasaEuro(); ltAplicarFiltros(); ltSincronizarCatalogoRemoto();
 </script>
 </body>
-</html> 
+</html>
